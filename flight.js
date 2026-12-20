@@ -1,11 +1,11 @@
-import * as THREE from './vendor/three.module.min.js'
+import * as THREE from './vendor/three.module.min.js?v=5'
 
 // Geographic units are zoom-10 Web Mercator tiles, relative to the DEM centre.
 // +X east, +Y up, +Z south. The heightfield stores 16 metres per sample unit.
 const W=448, H=768, rise=16*5.2/35800
 const {PI, sin, cos, atan2, hypot, min, max} = Math
 const {lerp, clamp, smoothstep} = THREE.MathUtils
-const url = name => new URL('./assets/'+name, import.meta.url).href
+const url = name => '/assets/'+name
 
 function point({lat,lng}, data) {
   const x = (lng+180)*1024/360 - 856.5
@@ -61,7 +61,7 @@ const terrainFS = `
     vec4 land=texture2D(island,b);
     float edge=min(min(b.x,b.y),min(1.-b.x,1.-b.y));
     land.a*=smoothstep(0.,.007,edge);
-    vec3 deep=vec3(.035,.31,.59);
+    vec3 deep=vec3(.71,.863,.84);
     vec3 blue=mix(deep,water.rgb,water.a);
     vec3 n=normalize(slope);
     vec3 sun=normalize(vec3(-.65,.92,-.48));
@@ -71,22 +71,22 @@ const terrainFS = `
     float light=dot(n,sun);
     vec3 grass=land.rgb*(.89+.16*light);
     grass+=vec3(.047,.032,.006)*max(0.,light);
-    grass+=vec3(.025,.082,.13)*max(0.,.45-light);
+    grass+=vec3(.025,.06,.04)*max(0.,.45-light);
     float coast=1.-smoothstep(.55,.97,land.a);
     grass=mix(grass,land.rgb,coast);
     vec3 base=mix(blue,grass,land.a);
     float shimmer=pow(max(0.,dot(normalize(sun+eye),vec3(0.,1.,0.))),16.);
     float ocean=(1.-land.a)*smoothstep(.05,.29,blue.b-blue.r);
-    base+=vec3(1.,.95,.80)*ocean*shimmer*.14;
+    base+=vec3(1.,.95,.80)*ocean*shimmer*.075;
     float haze=1.-exp(-.029*min(dist,9.)-.57*max(0.,dist/distanceToFocus-1.));
     haze=max(haze,1.-smoothstep(.03,.32,eye.y));
-    vec3 mist=vec3(.84,.936,.98);
+    vec3 mist=vec3(.983,.962,.896);
     vec3 col=mix(base,mist,clamp(haze,0.,1.));
     gl_FragColor=vec4(col,1.);
   }
 `
 
-// A camera-facing ribbon with a luminous core. Extruding in clip space keeps
+// A fine ink line on a cream underlay. Extruding in clip space keeps
 // the line weight consistent from the low pass to the overview.
 const routeVS = `
   uniform vec3 startPoint, endPoint;
@@ -104,7 +104,7 @@ const routeVS = `
     vec4 change=vp*vec4(tangent,0.);
     vec2 direction=normalize((change.xy*clip.w-clip.xy*change.w)*screen+vec2(.000001));
     vec2 side=vec2(-direction.y,direction.x);
-    clip.xy+=side*v.y*clip.w*30./screen;
+    clip.xy+=side*v.y*clip.w*6./screen;
     gl_Position=clip;
   }
 `
@@ -113,14 +113,11 @@ const routeFS = `
   varying vec2 v;
   void main(){
     float r=abs(v.y);
-    float ahead=smoothstep(progress-.025,progress+.012,v.x);
-    float trail=1.-smoothstep(.0,.18,abs(progress-v.x));
-    float core=1.-smoothstep(.055,.13,r);
-    float glow=exp(-r*4.7);
-    vec3 gold=vec3(1.,.67,.085);
-    vec3 color=mix(gold,vec3(1.,.996,.81),core*(.78+.22*trail));
-    float alpha=(.96*core+.76*glow+.27*trail*glow)*(1.-.54*ahead);
-    gl_FragColor=vec4(color,min(1.,alpha)*strength);
+    float ahead=smoothstep(progress-.009,progress+.009,v.x);
+    float ink=1.-smoothstep(.21,.42,r);
+    float paper=1.-smoothstep(.51,.79,r);
+    vec3 color=mix(vec3(1.,.988,.925),vec3(.133,.376,.322),ink);
+    gl_FragColor=vec4(color,paper*strength*(.95-.43*ahead));
   }
 `
 function ribbon(){
@@ -136,8 +133,7 @@ function ribbon(){
   return geometry
 }
 
-// Soft radial billboards below the moving light and a pair of expanding
-// ellipses in the tangent plane of each landmark.
+// A small ochre bead on the route and an ink ring at each stop.
 const beaconVS = `
   uniform vec2 screen;
   uniform float isHead;
@@ -147,9 +143,9 @@ const beaconVS = `
     vec4 center=modelViewMatrix*vec4(0.,0.,0.,1.);
     vec4 clip=projectionMatrix*center;
     float scale=clamp(min(screen.x,screen.y)/660.,.73,1.22);
-    if(isHead>.5) clip.xy+=v*clip.w*91.*scale/screen;
+    if(isHead>.5) clip.xy+=v*clip.w*21.*scale/screen;
     else {
-      float radius=clip.w*123.*scale/(screen.y*projectionMatrix[1][1]);
+      float radius=clip.w*39.*scale/(screen.y*projectionMatrix[1][1]);
       vec3 offset=vec3(v.x,0.,v.y)*radius;
       clip+=projectionMatrix*viewMatrix*vec4(offset,0.);
     }
@@ -157,19 +153,26 @@ const beaconVS = `
   }
 `
 const beaconFS = `
-  uniform float isHead, phase, amplitude;
+  uniform float isHead, amplitude;
   varying vec2 v;
   void main(){
     float d=length(v);
-    float core=1.-smoothstep(.092,.14,d);
-    float pulse=fract(phase*5.);
-    float ring=abs(d-.27);
-    float crest=abs(d-.29-.68*pulse);
-    float wave=(1.-smoothstep(.005,.038,crest))*(1.-pulse);
-    float outline=(1.-smoothstep(.012,.046,ring));
-    float alpha=core+.78*exp(-5.*d)+(1.-isHead)*(.94*outline+.84*wave);
-    vec3 tone=mix(vec3(1.,.66,.055),vec3(1.,1.,.89),core+.57*outline*(1.-isHead));
-    gl_FragColor=vec4(tone,min(1.,alpha)*amplitude);
+    vec3 paper=vec3(1.,.986,.925);
+    vec3 green=vec3(.133,.376,.322);
+    vec3 gold=vec3(.843,.573,.216);
+    float edge=max(.035,fwidth(d));
+    float inner=1.-smoothstep(.49-edge,.49+edge,d);
+    float bead=1.-smoothstep(.69-edge,.69+edge,d);
+    float dotInk=1.-smoothstep(.29-edge,.29+edge,d);
+    float dotPaper=1.-smoothstep(.41-edge,.41+edge,d);
+    float ring=1.-smoothstep(.028,.028+edge,abs(d-.79));
+    vec3 tone=mix(paper,green,max(dotInk,ring));
+    float alpha=max(dotPaper,.82*ring);
+    if(isHead>.5){
+      tone=mix(paper,gold,inner);
+      alpha=bead;
+    }
+    gl_FragColor=vec4(tone,alpha*amplitude);
   }
 `
 
@@ -208,10 +211,10 @@ export async function createFlight(container) {
   }
 
   try{
-    const [sea,island,heights]=await Promise.all([texture('ocean.webp'),texture('sunrise.webp'),elevation()])
-    const screen=new THREE.Vector2(), phase={value:0}, distanceToFocus={value:1}
-    const shared={screen:{value:screen},phase}
-    renderer.setClearColor(0xd6effa)
+    const [sea,island,heights]=await Promise.all([texture('coast.webp'),texture('island.webp'),elevation()])
+    const screen=new THREE.Vector2(), distanceToFocus={value:1}
+    const shared={screen:{value:screen}}
+    renderer.setClearColor(0xfbf5e5)
     canvas.style.cssText='width:100%;height:100%;display:block;pointer-events:none'
     canvas.setAttribute('aria-hidden','true')
     const compact=min(innerWidth,innerHeight)<600
@@ -276,7 +279,6 @@ export async function createFlight(container) {
       t=clamp(t,0,1)
       const progress=smoothstep(t,0,1), lift=sin(PI*t)**2
       const arc=route.altitude.value*4*progress*(1-progress)
-      phase.value=t
       route.progress.value=progress
       route.strength.value=smoothstep(length,.008,.16)
       origin.material.uniforms.amplitude.value=(1-.76*progress)*route.strength.value

@@ -1,6 +1,6 @@
-# Taiwan View · 台灣即時影像地圖
+# 島嶼此刻 · Taiwan View
 
-[即時地圖](https://taiwan-view.sectools.tw/) · [電影模式](https://taiwan-view.sectools.tw/?film=xiangshan) · [景點索引](https://taiwan-view.sectools.tw/places/) · [回報失效直播](https://github.com/stwater20/taiwan-view/issues)
+[繁體中文](https://taiwan-view.sectools.tw/) · [English](https://taiwan-view.sectools.tw/en/) · [日本語](https://taiwan-view.sectools.tw/ja/) · [電影模式](https://taiwan-view.sectools.tw/?film=xiangshan) · [景點索引](https://taiwan-view.sectools.tw/places/) · [回報失效直播](https://github.com/stwater20/taiwan-view/issues)
 
 探索 22 縣市的 63 處公開 YouTube 風景鏡頭。從台北象山出發，在地圖上找一段山脊、一條鐵道或一座港口，再走進每個景點的故事。
 
@@ -10,7 +10,7 @@
 - 點「電影模式」沿著航線跟飛、環繞、俯瞰。預設運鏡 8 秒，抵達後以靜音播放 24 秒，再前往下一站。可指定運鏡方式、調整速度、延長停留、只看地圖或暫停換站。直播的攝影機角度由原頻道控制。
 - 按 `/` 搜尋地名，台和臺都能找到。以左右鍵切換單一播放器的鏡頭或電影模式的站點，按 Esc 退出。
 - [象山故事頁](https://taiwan-view.sectools.tw/camera/xiangshan/)有位置、觀景提示、原始頻道與鄰近景點。可以從這裡[回地圖定位](https://taiwan-view.sectools.tw/?place=xiangshan)，或從象山開始巡遊。
-- 收藏、電視牆選擇與顯示設定存於瀏覽器 localStorage。沒有自設分析追蹤器。播放器與部分封面連線到 YouTube，切換至街道地圖會向 OpenStreetMap 要求圖磚。
+- 收藏和電視牆選擇存於瀏覽器 localStorage。沒有自設分析追蹤器。播放器與部分封面連線到 YouTube，切換至街道地圖會向 OpenStreetMap 要求圖磚。
 
 ## 維護
 
@@ -21,7 +21,11 @@ node scripts/build.mjs
 python3 -m http.server 8000
 ```
 
-編輯 [cameras.json](cameras.json) 後執行建置，連同產出的 `camera/`、`places/`、`sitemap.xml` 和 `robots.txt` 一起提交。建置程式檢查必填欄位與相片，產出各頁的標題、描述、正式網址、分享資訊、麵包屑及結構化資料。每個鏡頭有固定 slug。更換頻道直播時請保留 slug、核對授權並更新 id、source 與 uploadDate，同時更新首頁預載與 app.js 取得資料的版本參數。
+主資料在 [cameras.json](cameras.json)，英文與日文的景點名稱、鄉鎮區、影片提供者、標題、故事與提示分別在 [en/cameras.json](en/cameras.json) 和 [ja/cameras.json](ja/cameras.json)。三種語言的 slug 一一對應。建置時自動同步影片編號、位置、維護狀態與來源。
+
+首頁模板是 `scripts/map.html`。每一組雙大括號裡依序放入繁體中文、英文、日文，以直線分隔。互動功能的文字在 `language.js` 與 `movie.js`。建置後一起提交三語的首頁、`camera/`、`places/`，以及全站 `sitemap.xml` 和 `robots.txt`。全站共 261 個獨立網址，三語以 hreflang 互連。
+
+導覽、贊助與頁尾的 SecTools.tw 連結使用 `utm_source=taiwan-view`、`utm_medium=referral`。utm_campaign 區分地圖和景點頁及語系，utm_content 區分導覽、頁尾、關於和贊助。建置程式檢查必填欄位與相片，產出各頁的標題、描述、正式網址、分享資訊、麵包屑及結構化資料。每個鏡頭有固定 slug。更換頻道直播時請保留 slug、核對授權並更新 id、source 與 uploadDate，同時更新首頁預載與 app.js 取得資料的版本參數。
 
 地圖標示景點概略座標，三維模型為簡化並放大起伏的示意地形。直播來源可能受延遲、維護或地區限制影響。發現頻道維護時可設 `maintenance: true`，巡遊會跳過該站。恢復後移除此欄並重新建置。網站未持續監控頻道。
 
@@ -30,8 +34,8 @@ python3 -m http.server 8000
 - 影音由 [YouTube 嵌入播放器](https://developers.google.com/youtube/player_parameters)提供。作品屬各頻道，完整署名與連結見鏡頭清單。新北市觀光旅遊局 影像提供。合歡山武嶺亭直播由[台灣即時影像監視器](https://www.youtube.com/watch?v=2lVMTs_Fj0M)提供，標示 [CC BY 3.0 TW](https://creativecommons.org/licenses/by/3.0/tw/)。
 - 地形為內政部[數值地形模型](https://data.gov.tw/dataset/35430)衍生的分層設色及陰影圖，使用 [OsmHackTW/terrain-rgb](https://github.com/OsmHackTW/terrain-rgb) 整理的高程數據。[縣市界](https://data.gov.tw/dataset/7442)採用 [Taiwan Atlas](https://github.com/dkaoster/taiwan-atlas) 資料。街道圖 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
 - 示意封面取自交通部觀光署[景點－觀光資訊資料庫](https://data.gov.tw/dataset/7777)，[各圖原始連結與署名](assets/photo-credits.json)。政府資料依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。象山及分享封面採用 [george17168 的 Taipei Taiwan Skyline sunset 2017](https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg) (CC0)。無本機照片的景點顯示其 YouTube 影片封面。
-- 海底地形使用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，依[圖資署名說明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)列示如下。城市燈光由 [NASA Black Marble 2016](https://earthobservatory.nasa.gov/features/NightLights) 資料繪製。
+- 海底地形使用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，依[圖資署名說明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)列示如下。
   - Terrain Tiles was accessed on 2026-12-20 from https://registry.opendata.aws/terrain-tiles.
   - Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.
   - United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
-- 使用 Leaflet、Three.js、Lucide 與 Work Sans。授權文件收錄於 [vendor](vendor)。
+- 使用 Leaflet、Three.js、Lucide、Work Sans 與 Noto Serif TC 字型子集。授權文件收錄於 [vendor](vendor)。

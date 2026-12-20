@@ -1,167 +1,485 @@
-/* Shared shell for the server-rendered directory, county and watch pages. */
-body{background:radial-gradient(ellipse at 74% 0%,#0a2439,transparent 660px),var(--paper)}
-html{scroll-padding-top:20px}
-a{outline-offset:4px}
-a:hover{text-decoration:underline}
-img{display:block;object-fit:cover}
-header,footer,.heading,.next,.source,.jumplinks,.watch aside nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header{min-height:72px;padding:0 var(--edge);border-bottom:1px solid var(--line);background:#050e19ed}
-header nav,.trail,nav a,.eyebrow,h2,.source a,.map,footer a{display:flex;align-items:center;gap:8px}
-header nav{gap:clamp(16px,3.4vw,54px)}
-header nav a{color:var(--ink);font-weight:550;padding:12px 0}
-header nav a[aria-current]{color:var(--blue)}
-.skip{position:fixed;left:10px;top:10px;padding:14px;background:var(--panel);z-index:5}
-.skip:not(:focus){transform:translateY(-200%)}
-main,footer{width:min(calc(100% - 2 * var(--edge)),1240px);margin-inline:auto}
-main{padding-top:clamp(20px,2.1vw,34px)}
-footer{padding:24px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:clamp(44px,6vw,88px)}
-footer a{flex:none}
-.trail{flex-wrap:wrap;gap:5px;color:var(--muted);font-size:13px}
-.trail svg.ic{width:14px}
-.trail a{color:inherit;padding-block:4px}
-.trail span{color:var(--ink)}
-.eyebrow{font:600 13px/1.5 var(--font);letter-spacing:2.1px;color:var(--blue)}
-h1,h2,h3{line-height:1.35;letter-spacing:.015em;font-weight:680;text-wrap:balance}
-h1{font-size:clamp(30px,3vw,46px)}
-h1 span{display:inline-block;font-size:.53em;color:var(--muted);margin-left:.65em;font-weight:500;vertical-align:.1em}
-h2{font-size:clamp(21px,2vw,29px);gap:14px}
-h3{font-size:clamp(18px,1.55vw,22px)}
-.heading{margin:15px 0 26px}
-.heading .eyebrow{margin-bottom:8px}
-.heading a{flex:none}
-.heading a:hover{text-decoration:none}
-.primary:focus-visible{clip-path:none}
-.map{color:var(--blue);font-weight:600}
-.map:hover{color:var(--ink)}
-/* The camera and its controls come first at every width. */
-.watch{display:grid;grid-template-columns:minmax(0,2.48fr) minmax(272px,1fr);gap:clamp(22px,3vw,48px)}
-.watch>*,article>*,.count-1 .spot>*{min-width:0}
-iframe{width:100%;height:auto;aspect-ratio:16/9;min-height:200px;display:block;border:1px solid var(--line);background:#000}
-.source{font-size:14px;color:var(--muted);padding-top:12px;align-items:baseline}
-.source>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.source a{gap:5px;white-space:nowrap}
-.source svg.ic,article a svg.ic{width:14px;height:14px}
-.watch aside{position:relative;border-top:1px solid var(--line);padding-top:clamp(16px,2vw,32px);align-self:start}
-.watch aside:before,.zone:before{content:"";position:absolute;top:-1px;left:0;width:46px;height:2px;background:var(--blue)}
-.watch .eyebrow{font-size:16px;letter-spacing:.04em;flex-wrap:wrap}
-.coords{font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--muted);margin-top:7px}
-.tip{margin:clamp(18px,2.2vw,32px) 0;padding:clamp(18px,2.2vw,32px) 0;border-block:1px solid var(--line)}
-.tip h2{font-size:18px;gap:10px}
-.tip h2 svg{color:var(--blue);width:21px;height:21px}
-.tip p,article p{color:#d8e4ef;font-size:clamp(16px,1.3vw,18px);line-height:1.92;letter-spacing:.025em}
-.tip p{margin-top:12px}
-.watch nav{font-size:14px;font-weight:550}
-.watch nav a{padding:6px 0}
-article{display:grid;grid-template-columns:2fr 3fr;gap:clamp(28px,5vw,78px);align-items:start;margin-block:clamp(40px,5vw,72px);padding-block:clamp(36px,4vw,60px);border-block:1px solid var(--line)}
-article h2{display:block;margin-bottom:17px}
-article p{margin:0 0 1em}
-article a{font-size:14px}
-figure{margin:0}
-figure img{width:100%;height:auto;aspect-ratio:16/10}
-figcaption,figcaption a{margin-top:9px;color:var(--muted);font-size:13px}
-figcaption a{text-decoration:underline}
-.near h2 span{font-size:13px;font-weight:450;color:var(--muted);align-self:end;margin-bottom:4px}
-/* The index groups counties geographically. The photo links remain readable
-   without a hover state and wrap freely for long place names. */
-.banner{min-height:clamp(248px,24vw,332px);display:flex;align-items:center;position:relative;background:var(--panel);isolation:isolate;overflow:hidden}
-.banner img,.banner:after{position:absolute;inset:0 0 0 auto;width:63%;height:100%;z-index:-2;object-position:25% 44%}
-.banner:after{content:"";z-index:-1;background:linear-gradient(90deg,var(--panel),transparent 20%),linear-gradient(0deg,#06152352,transparent 55%)}
-.banner>div{padding:36px clamp(20px,3vw,56px)}
-.banner h1{font-size:clamp(36px,4.2vw,64px);margin:10px 0}
-.banner p:last-child{font-size:17px;letter-spacing:1px;color:#dceefa}
-.banner b{color:var(--blue);margin-inline:9px}
-.jumplinks{justify-content:flex-start;gap:clamp(20px,5vw,72px);margin-top:12px}
-.jumplinks a{padding-block:13px;color:var(--ink);font-weight:550}
-.jumplinks svg.ic{color:var(--blue);width:15px}
-.zone,.collection{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);position:relative}
-.jumplinks+.zone{margin-top:12px}
-.zone h2 span{letter-spacing:1px}
-.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(18px,2.25vw,30px);margin-top:22px}
-.counties{grid-template-columns:repeat(4,minmax(0,1fr))}
-.count-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.count-1{grid-template-columns:1fr}
-.count-1 .spot{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:6%}
-.count-1 h3{font-size:clamp(24px,2.5vw,36px)}
-.spot{color:var(--ink)}
-.spot:hover,.spot:focus-visible{text-decoration:none;color:var(--blue)}
-.crop{overflow:hidden;aspect-ratio:16/9;background:var(--panel);position:relative}
-.crop:after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
-.crop img{width:100%;height:100%;transition:transform .4s ease}
-.caption{margin-top:14px}
-.caption span{font-size:13px;letter-spacing:.04em;color:var(--muted)}
-.caption h3{margin-top:4px;display:flex;gap:12px;justify-content:space-between;align-items:center}
-.caption h3 svg.ic{color:var(--blue);width:22px;height:22px}
-.caption p{color:var(--muted);line-height:1.85;margin-top:10px}
-.counties .caption{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-top:12px}
-.counties .caption span{order:1}
-.counties h3{margin:0}
-.counties svg.ic{display:none}
-.next{margin-top:50px;padding-top:24px;border-top:1px solid var(--line)}
-.next a{padding:8px 0}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .spot:hover img{transform:scale(1.04)}
+/* Travel guide, regional index and live camera stories */
+:root {
+  --guide-width: 1280px;
+  --gutter: clamp(16px, 2vw, 30px);
+  --clay: #965128;
+  --photo-radius: 10px;
 }
-@media(max-width:960px){
-  .watch{grid-template-columns:minmax(0,1fr)}
-  .watch aside{display:grid;grid-template-columns:1fr 1.5fr;gap:4px 26px}
-  .watch .tip{grid-area:1 / 2 / 4 / 3;margin:0;border:0;padding:0 0 0 24px;border-left:1px solid var(--line)}
-  .watch nav{justify-content:flex-start;gap:22px}
-  article{grid-template-columns:1fr 1.55fr}
-  .counties{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .collection .spots:not(.count-1){grid-template-columns:repeat(2,minmax(0,1fr))}
+html { scroll-padding-top: 20px }
+html:lang(ja) {
+  --font: Work, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --serif: Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
 }
-@media(max-width:740px){
-  header{min-height:60px}
-  header nav{font-size:14px}
-  header nav svg.ic{display:none}
-  .heading{margin:12px 0 20px;flex-wrap:wrap;gap:10px}
-  h1{font-size:clamp(23px,5.7vw,32px)}
-  h1 span{font-size:16px}
-  .heading .primary{padding:9px 12px;gap:6px}
-  .watch aside{display:flex;flex-direction:column;gap:4px}
-  .watch .tip{border:0;padding:0;margin:14px 0}
-  .tip p{margin-top:6px}
-  .watch nav{width:100%;justify-content:space-between}
-  .coords{margin-top:0}
-  .source{font-size:13px}
-  article{grid-template-columns:1fr;gap:20px}
-  figure{order:1}
-  footer{display:block}
-  footer a{margin-top:16px}
-  .spots{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
-  .count-1 .spot{display:block}
-  .count-1 h3{font-size:20px}
-  .banner{min-height:248px;align-items:flex-end}
-  .banner>div{padding:18px 22px}
-  .banner img,.banner:after{width:100%;object-position:10% center}
-  .banner:after{background:linear-gradient(0deg,#050e19fa,#050e19b0 42%,transparent 94%)}
-  .banner h1{margin:5px 0}
-  .banner .eyebrow{font-size:11px}
-  .jumplinks{gap:10px;justify-content:space-between;font-size:14px}
-  .jumplinks a{gap:4px}
-  .zone{margin-top:32px;padding-top:18px}
-  .caption{margin-top:10px}
-  .next{font-size:14px;gap:8px}
+body { background: var(--paper); text-rendering: optimizeLegibility }
+a { outline-offset: 5px }
+img { display: block; object-fit: cover }
+a:hover { text-decoration: underline }
+a:is(.brand, .primary, .spot, .language):hover { text-decoration: none }
+main, footer {
+  width: min(calc(100% - var(--edge) * 2), var(--guide-width));
+  margin-inline: auto;
 }
-@media(max-width:540px){
-  .near .spots,.collection .spots:not(.count-1){grid-template-columns:1fr}
-  .near .spot{display:grid;grid-template-columns:35% 1fr;gap:16px;align-items:center}
-  .near .caption{margin-top:0}
-  .near .caption span{font-size:12px;letter-spacing:0}
-  .near h3{font-size:16px}
-  .near svg.ic{display:none}
-  .heading{gap:9px}
-  .heading h1 span{display:block;font-size:14px;margin:5px 0 0}
-  .counties .caption{gap:5px;margin-top:8px}
-  .counties .caption span{font-size:12px}
-  .trail{font-size:12px;gap:2px}
-  .trail svg.ic{width:12px}
+main { padding-top: clamp(18px, 2vw, 30px); overflow-wrap: anywhere }
+.skip {
+  position: fixed;
+  left: 10px;
+  top: 10px;
+  padding: 14px;
+  background: var(--panel);
+  z-index: 5;
 }
-@media(max-width:390px){
-  header nav{font-size:13px;gap:12px}
-  .brand strong{font-size:13px;letter-spacing:1.5px}
-  .jumplinks svg.ic{display:none}
-  .counties .caption{flex-wrap:wrap}
-  .next a{gap:4px}
-  .source,.source>div{gap:4px}
+.skip:not(:focus) { transform: translateY(-200%) }
+
+header, footer, .heading, .source, .watch aside nav, .next, .jumplinks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+header {
+  min-height: 76px;
+  padding-inline: max(var(--edge), (100vw - var(--guide-width)) / 2);
+  border-bottom: 1px solid var(--line);
+}
+header nav, .trail, nav a, .map, .source a, footer a, article > div > a, .eyebrow, h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header nav { gap: clamp(18px, 2.35vw, 38px) }
+header nav .language + .language { margin-left: -10px }
+header nav a {
+  min-height: 42px;
+  color: var(--ink);
+  font-weight: 550;
+  white-space: nowrap;
+}
+header nav a[aria-current] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+}
+header .partner { font-size: 14px; color: var(--muted); gap: 4px }
+.partner svg.ic, .source svg.ic, article svg.ic { width: 15px; height: 15px }
+header .language {
+  padding: 4px 12px;
+  min-height: 35px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+header .language:hover { color: var(--blue); background: var(--soft) }
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(44px, 6vw, 88px);
+  padding: 26px 0 max(40px, env(safe-area-inset-bottom));
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-size: 14px;
+  color: var(--muted);
+}
+footer p { flex: 1 1 360px; text-wrap: pretty }
+footer a { padding-block: 5px }
+.trail { flex-wrap: wrap; gap: 2px 6px; color: var(--muted); font-size: 13px }
+.trail svg.ic { width: 14px; height: 14px }
+.trail a { color: inherit; padding-block: 4px }
+.trail span { color: var(--ink) }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  line-height: 1.35;
+  letter-spacing: .025em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+:lang(en):is(h1, h2, h3) { line-height: 1.14; letter-spacing: -.018em }
+h1 { font-size: clamp(32px, 3.65vw, 54px) }
+h2 { font-size: clamp(24px, 2.25vw, 34px); gap: 14px }
+h3 { font-size: clamp(20px, 1.7vw, 25px) }
+h1 span {
+  display: inline-block;
+  font: 500 clamp(15px, 1.34vw, 19px)/1.55 var(--font);
+  color: var(--muted);
+  letter-spacing: .035em;
+  margin-left: 1em;
+  vertical-align: .2em;
+}
+.eyebrow {
+  font: 600 13px/1.55 var(--font);
+  letter-spacing: .145em;
+  color: var(--clay);
+}
+.heading { margin: 17px 0 28px }
+.heading .eyebrow { margin-bottom: 8px }
+.heading > a { flex: none }
+.map { color: var(--blue); font-weight: 600; padding-block: 10px }
+.primary:focus-visible { clip-path: none }
+
+/* Full-width skyline, keeping Taipei 101 clear of the type. */
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: clamp(300px, 29vw, 420px);
+  border-radius: 14px;
+  color: #fffbed;
+  background: #254338;
+}
+.banner img, .banner::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-position: 16% 34%;
+}
+.banner::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, transparent 12%, #172b230d 29%, #10271fd9 100%),
+              linear-gradient(0deg, #0a1b184d, transparent 60%);
+}
+.banner > div { width: 54%; padding: 40px clamp(28px, 4vw, 62px); text-align: right }
+.banner .eyebrow {
+  justify-content: flex-end;
+  font-size: 12px;
+  color: #fff7db;
+  letter-spacing: .18em;
+}
+.banner h1 {
+  margin: 13px 0 16px;
+  font-size: clamp(39px, 4.8vw, 70px);
+  color: inherit;
+}
+.banner p:last-child { font-size: clamp(16px, 1.4vw, 20px); text-wrap: balance }
+.banner b { margin-inline: .45em; color: #ffce92 }
+.jumplinks {
+  justify-content: center;
+  gap: clamp(24px, 6vw, 86px);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.jumplinks a {
+  padding-block: 13px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 550;
+}
+.jumplinks svg.ic { color: var(--blue); width: 15px; height: 15px }
+.zone, .collection { margin-top: clamp(34px, 4vw, 64px) }
+.jumplinks + .zone { margin-top: clamp(24px, 2.3vw, 36px) }
+.zone h2::after, .collection h2::after, .near h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-left: 6px;
+  background: var(--line);
+}
+.zone h2 span, .collection h2 span {
+  font: 600 .78em/1 var(--serif);
+  letter-spacing: .01em;
+  color: var(--clay);
+}
+.collection h2 { font-size: clamp(21px, 1.9vw, 27px) }
+.spots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 3.2vw, 46px) var(--gutter);
+  margin-top: clamp(18px, 1.7vw, 26px);
+}
+.spot { color: var(--ink); display: block; min-width: 0 }
+.spot:is(:hover, :focus-visible) { color: var(--blue) }
+.crop, figure img {
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  background: var(--soft);
+  border-radius: var(--photo-radius);
+}
+.crop img { width: 100%; height: 100% }
+.caption { margin-top: 15px }
+.caption span { font-size: 14px; color: var(--muted) }
+.caption h3 {
+  margin-top: 6px;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+}
+.caption h3 svg.ic { color: var(--blue); width: 22px; height: 22px }
+.caption p {
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 10px;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.caption p:lang(en) { line-height: 1.58 }
+.count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.count-1 { grid-template-columns: 1fr }
+.count-1 .spot { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 6% }
+.count-1 .caption { margin: 0 }
+.count-1 h3 { font-size: clamp(25px, 2.6vw, 38px) }
+.count-1 .crop, .count-2 .crop { aspect-ratio: 16/9 }
+.counties { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 26px }
+.counties .spot { grid-column: span 4 }
+.counties .caption {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.counties .caption span { order: 1; white-space: nowrap }
+.counties h3 { margin: 0 }
+.counties svg.ic { display: none }
+@media (min-width: 961px) {
+  /* Seven northern counties, five each in the centre and south, two in the east. */
+  #north .spot:nth-child(-n+4) { grid-column: span 3 }
+  #north .spot:nth-child(-n+4) .crop { aspect-ratio: 4/3 }
+  :is(#central, #south, #east) .spot:nth-last-child(-n+2) { grid-column: span 6 }
+  :is(#central, #south, #east) .spot:nth-last-child(-n+2) .crop { aspect-ratio: 2/1 }
+}
+.next {
+  margin-top: clamp(36px, 5vw, 68px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.next a { padding: 9px 0; text-wrap: balance }
+.next a:last-child { text-align: right }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .crop img, .caption h3 svg { transition: transform .45s ease }
+  .spot:hover img { transform: scale(1.04) }
+  .spot:hover h3 svg { transform: translateX(4px) }
+}
+
+/* Camera pages keep the live view above the fold, with a short field note. */
+.watch {
+  display: grid;
+  grid-template-columns: minmax(0, 2.32fr) minmax(286px, 1fr);
+  align-items: start;
+  gap: clamp(24px, 3.2vw, 48px);
+}
+.watch > *, article > *, .count-1 .spot > * { min-width: 0 }
+iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+  display: block;
+  border: 0;
+  border-radius: var(--photo-radius);
+  background: #142922;
+}
+.source {
+  font-size: 14px;
+  color: var(--muted);
+  padding-top: 12px;
+  align-items: baseline;
+}
+.source > div { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap }
+.source a { gap: 5px; white-space: nowrap }
+.watch aside { padding-top: 10px }
+.watch .eyebrow {
+  font-size: 16px;
+  letter-spacing: .03em;
+  color: var(--blue);
+}
+.watch .eyebrow:lang(en) { letter-spacing: 0 }
+.coords {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  letter-spacing: .03em;
+  margin: 6px 0 0 26px;
+}
+.tip {
+  margin: clamp(18px, 2vw, 32px) 0 14px;
+  padding: clamp(18px, 1.8vw, 28px);
+  border-radius: var(--photo-radius);
+  background: var(--soft);
+}
+.tip h2 { font-size: 21px; gap: 10px }
+.tip h2 svg.ic { color: var(--clay); width: 23px; height: 23px }
+.tip p, article p {
+  font-size: clamp(17px, 1.4vw, 19px);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: .02em;
+  text-wrap: pretty;
+}
+:lang(en):is(.tip p, article p) { line-height: 1.7; letter-spacing: 0 }
+.tip p { font-size: clamp(16px, 1.18vw, 17px); margin-top: 10px; line-height: 1.85 }
+.tip p + p { color: var(--muted); font-size: 14px }
+.watch aside nav { font-size: 15px; font-weight: 550; flex-wrap: wrap; gap: 0 12px }
+.watch aside nav a { padding-block: 10px; gap: 6px }
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: clamp(30px, 5vw, 84px);
+  margin-block: clamp(38px, 4.5vw, 68px) clamp(50px, 6vw, 94px);
+  padding-top: clamp(38px, 4.5vw, 68px);
+  border-top: 1px solid var(--line);
+}
+article h2 { display: block; margin-bottom: 20px }
+article p { margin-bottom: 1em }
+article > div > a { font-size: 14px; width: fit-content; padding-block: 4px }
+figure { margin: 0 }
+figure img { width: 100%; height: auto; aspect-ratio: 4/3 }
+figcaption { margin-top: 10px; color: var(--muted); font-size: 13px }
+figcaption a { color: inherit; text-decoration: underline }
+.near h2 span {
+  font: 450 14px/1.5 var(--font);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .watch { grid-template-columns: minmax(0, 1fr) }
+  .watch aside {
+    display: grid;
+    grid-template-columns: minmax(255px, 1fr) minmax(0, 1.56fr);
+    align-items: start;
+    gap: 2px 26px;
+    padding: 0;
+  }
+  .watch .tip { grid-area: 1 / 2 / 4 / 3; margin: 0 }
+  .watch aside nav { align-self: end }
+  article { grid-template-columns: 1fr 1.45fr }
+  .collection .spots:not(.count-1) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .counties .caption { flex-direction: column; gap: 4px }
+  .counties .spot:nth-child(n+4), #east .spot { grid-column: span 6 }
+  .counties .spot:nth-child(n+4) .crop, #east .crop { aspect-ratio: 16/9 }
+  .banner > div { width: 63% }
+}
+@media (max-width: 740px) {
+  :root { --photo-radius: 8px }
+  header { min-height: 64px; gap: 8px }
+  header nav { font-size: 14px; gap: 16px }
+  header .partner { display: none }
+  header nav a:not(.partner) svg.ic { display: none }
+  header .language { padding: 4px 10px; font-size: 13px }
+  footer { gap: 10px 24px }
+  footer p { flex-basis: 100% }
+  .trail { font-size: 12px; gap: 2px }
+  .trail svg.ic { width: 13px }
+  .heading { margin: 14px 0 21px; gap: 12px; flex-wrap: wrap }
+  h1 { font-size: clamp(28px, 6.5vw, 36px) }
+  h1 span { font-size: 15px }
+  .heading .primary { padding: 10px 15px; font-size: 14px; gap: 7px }
+  .heading .map { font-size: 14px }
+  .banner { min-height: 264px; border-radius: 10px }
+  .banner > div { width: 72%; padding: 24px; align-self: flex-end }
+  .banner .eyebrow { font-size: 11px }
+  .banner h1 { margin: 9px 0; font-size: clamp(32px, 6.5vw, 42px) }
+  .banner::after {
+    background: linear-gradient(0deg, #10261ff0, #1f322b78 46%, transparent 84%),
+                linear-gradient(90deg, transparent 20%, #1730265e);
+  }
+  .jumplinks { gap: 10px; justify-content: space-between; padding-block: 5px }
+  .jumplinks a { gap: 4px; font-size: 14px }
+  .watch { gap: 18px }
+  .watch aside { display: flex; flex-direction: column; gap: 4px }
+  .coords { margin-top: 0 }
+  .watch .tip { margin: 12px 0 2px; width: 100% }
+  .tip p { margin-top: 6px }
+  .watch aside nav { width: 100% }
+  .source { font-size: 13px; gap: 10px }
+  article { grid-template-columns: 1fr; gap: 22px; padding-top: 30px; margin-top: 24px }
+  article h2 { margin-bottom: 12px }
+  article p { font-size: 17px }
+  figure img { aspect-ratio: 16/10 }
+  .spots { gap: 26px 16px }
+  .counties { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .zone .counties .spot { grid-column: auto }
+  .zone .counties .spot:first-child:nth-last-child(odd) { grid-column: 1 / -1 }
+  .zone .counties .crop { aspect-ratio: 4/3 }
+  .zone .counties .spot:first-child:nth-last-child(odd) .crop { aspect-ratio: 2/1 }
+  .counties .caption { flex-direction: row; margin-top: 9px; gap: 3px 10px }
+  .caption h3 { font-size: 19px; gap: 8px }
+  .caption { margin-top: 12px }
+  .caption span { font-size: 13px }
+  .caption p { margin-top: 7px }
+  .count-1 .spot { display: block }
+  .count-1 .caption { margin-top: 12px }
+  .count-1 h3 { font-size: 21px }
+  .next { font-size: 14px; gap: 10px }
+  .next a { gap: 5px }
+  .near .spots { grid-template-columns: 1fr; row-gap: 18px }
+  .near .spot {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .near .caption { margin-top: 0 }
+  .near .caption span { font-size: 13px; display: block; line-height: 1.4 }
+  .near svg.ic { display: none }
+}
+@media (max-width: 580px) {
+  header nav { gap: 12px; font-size: 13px }
+  header .language { padding-inline: 7px }
+  header nav .language + .language { margin-left: -5px }
+  .brand strong { font-size: 18px }
+  .heading h1 span { display: block; margin: 5px 0 0; font-size: 14px }
+  .heading h1:lang(en) { text-wrap: pretty }
+  .banner > div { width: 100%; padding: 20px; text-align: left }
+  .banner .eyebrow { justify-content: start }
+  .banner p:last-child { font-size: 15px }
+  .banner b { margin-inline: .25em }
+  .banner img { object-position: 17% 30% }
+  .jumplinks:lang(en) svg.ic { display: none }
+  .collection .spots:not(.count-1) { grid-template-columns: 1fr }
+  .collection .crop { aspect-ratio: 16/9 }
+  .collection .caption h3 { font-size: 21px }
+  .counties .caption:lang(en) { flex-direction: column }
+  .counties .caption h3 { font-size: 18px }
+  .near h3 { font-size: 18px }
+  .next:not(:lang(zh)) { flex-wrap: wrap }
+  .next:not(:lang(zh)) a:nth-child(2) { order: 1; width: 100%; justify-content: center }
+  .next:not(:lang(zh)) a:is(:first-child, :last-child) { max-width: 47% }
+}
+@media (max-width: 430px) {
+  .brand { gap: 4px }
+  .brand strong { font-size: 16px }
+  .brand img { width: 32px; height: 30px }
+  header nav { gap: 11px; font-size: 13px }
+  header .language { padding: 4px 6px }
+  .jumplinks svg.ic { display: none }
+  .jumplinks { gap: 6px }
+  .jumplinks a { font-size: 13px }
+  .near .spot { gap: 12px }
+  .near .crop { aspect-ratio: 4/3 }
+  .near .caption span { font-size: 12px }
+  .source > div { gap: 4px }
+}
+@media (max-width: 395px) {
+  .brand strong { display: none }
+  .brand img { width: 38px; height: 35px }
+  header nav { gap: clamp(8px, 4vw, 16px) }
+  header .language { padding-inline: 8px }
+}
+@media (max-width: 355px) {
+  .brand strong { font-size: 16px }
+  .brand img { width: 26px; height: 25px }
+  header nav { gap: 8px }
+  .counties .caption { flex-direction: column }
+  .banner > div { padding-inline: 16px }
+  .banner p:last-child { font-size: 14px }
+  .jumplinks { flex-wrap: wrap }
+}
+footer a.sponsor{padding:8px 14px}
+
+@media(min-width:366px) and (max-width:395px){
+  .brand strong{display:inline;font-size:15px}
+  .brand img{width:28px;height:27px}
+  header nav{gap:9px}
+  header .language{padding-inline:5px}
 }

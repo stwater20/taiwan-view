@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#fbf8ef">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://taiwan-view.sectools.tw/ja/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://taiwan-view.sectools.tw/">
+  <link rel="alternate" hreflang="en" href="https://taiwan-view.sectools.tw/en/">
+  <link rel="alternate" hreflang="ja" href="https://taiwan-view.sectools.tw/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://taiwan-view.sectools.tw/">
+  <meta property="og:url" content="https://taiwan-view.sectools.tw/ja/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Taiwan View","url":"https://taiwan-view.sectools.tw/ja/","inLanguage":"ja"}</script>
+  <title>Taiwan View｜台湾のライブカメラと旅の物語</title>
+  <meta name="description" content="台北の象山から日月潭、阿里山、離島まで。台湾全土のライブカメラ63か所を地図で巡り、土地の物語やシネマツアーを楽しめます。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Taiwan View｜台湾のライブカメラと旅の物語">
+  <meta property="og:description" content="台湾各地のライブ映像と土地の物語を、地図と空の旅でお楽しみください。">
+  <meta property="og:image" content="https://taiwan-view.sectools.tw/assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/crest.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/work-sans.woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/island.webp">
+  <link rel="preload" as="fetch" href="cameras.json?v=5" crossorigin>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/base.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/movie.css?v=5">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script type="module" src="/app.js?v=5"></script>
+</head>
+<body class="closed">
+  <header>
+    <a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>Taiwan View</strong></a>
+    <nav aria-label="メインメニュー">
+      <button data-mode="map" aria-pressed="true">風景マップ</button>
+      <a href="./places/">旅の物語</a>
+      <button data-mode="wall" aria-pressed="false">同時視聴</button>
+      <button data-mode="favorites" aria-pressed="false">お気に入り</button>
+    </nav>
+    <div class="tools">
+      <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw <i data-icon="external-link"></i></a>
+      <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=support" target="_blank" rel="noopener" aria-label="運営を応援"><i data-icon="heart"></i><span>応援</span></a>
+      <div class="languages"><a class="language" href="/" lang="zh-Hant" hreflang="zh-Hant">中文</a><a class="language" href="/en/" lang="en" hreflang="en">EN</a></div>
+      <button class="iconBtn" id="about" title="Taiwan View について" aria-label="Taiwan View について"><i data-icon="info"></i></button>
+    </div>
+  </header>
+  <main>
+    <div id="map" aria-label="台湾のライブカメラマップ"></div>
+    <div id="placeLayer"></div><div id="viewLayer" aria-label="ライブカメラのプレビュー"></div>
+    <div id="floats" aria-label="フローティング再生"></div>
+    <aside id="storyRail">
+      <div class="intro">
+        <h1>いまの台湾</h1>
+        <p>山から海まで、台湾63か所の風景を旅する。</p>
+      </div>
+      <div class="railActions">
+        <button id="cinema" class="primary"><i data-icon="play"></i>シネマツアー</button>
+        <button id="showList"><i data-icon="search"></i>場所を探す</button>
+      </div>
+      <div id="featureHeader"><span>おすすめの風景</span><button id="prev" aria-label="前のスポット"><i data-icon="chevron-left"></i></button><button id="next" aria-label="次のスポット"><i data-icon="chevron-right"></i></button></div>
+      <section id="spotlight" aria-live="polite"></section>
+    </aside>
+    <div id="explore">
+      <button id="cycle" title="他の風景を見る" aria-label="他の風景を見る"><i data-icon="shuffle"></i><span>入れ替え</span></button>
+      <button id="full" title="全画面" aria-label="全画面"><i data-icon="maximize"></i></button>
+    </div>
+    <section id="feature" hidden aria-label="スポットのプレビュー"></section>
+    <div class="mapTools">
+      <button class="surface" id="layers" aria-expanded="false" title="地図の種類" aria-label="地図の種類"><i data-icon="layers"></i><span>地図</span><i data-icon="chevron-down"></i></button>
+      <div id="layerOptions" class="surface menu" hidden>
+        <button data-layer="island" aria-pressed="true">風景マップ<i data-icon="check"></i></button><button data-layer="terrain" aria-pressed="false">地形図<i data-icon="check"></i></button>
+        <button data-layer="street" aria-pressed="false">道路地図<i data-icon="check"></i></button>
+      </div>
+    </div>
+    <div class="zoomTools">
+      <button class="surface" id="home" title="台湾全体を表示" aria-label="台湾全体を表示"><i data-icon="map"></i></button>
+
+      <div class="surface zoomBox">
+        <button id="in" title="拡大" aria-label="拡大"><i data-icon="plus"></i></button>
+        <button id="out" title="縮小" aria-label="縮小"><i data-icon="minus"></i></button>
+      </div>
+    </div>
+    <div class="islands surface" aria-label="エリアを選択">
+      <button data-area="台灣" aria-pressed="true">本島</button><button data-area="澎湖">澎湖</button><button data-area="金門">金門</button><button data-area="馬祖">馬祖</button>
+    </div>
+    <div id="credits"><button data-about>地図の出典</button></div>
+    <aside id="sidebar" class="surface" aria-label="スポット一覧">
+      <button id="handle" aria-label="一覧を開閉"><span></span></button>
+      <div class="filters">
+        <div class="heading">
+          <h2 id="listHeading">場所を探す</h2><span id="count" aria-live="polite"></span>
+          <button id="random"><i data-icon="shuffle"></i>おまかせ</button><button id="closeList" aria-label="一覧を閉じる"><i data-icon="x"></i></button>
+        </div>
+        <div class="searchBar">
+          <label class="searchBox"><i data-icon="search"></i><input type="search" id="query" aria-label="地名で検索" placeholder="地名で検索" autocomplete="off"></label>
+          <button id="filter" aria-expanded="false" title="県・市で絞り込む" aria-label="県・市で絞り込む"><i data-icon="sliders-horizontal"></i></button>
+        </div>
+        <div id="cityOptions" class="surface menu" hidden></div>
+        <div class="chips" id="topics" aria-label="風景の種類"></div>
+        <div id="cityTag" hidden></div>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <button id="collapse" aria-label="一覧を閉じる" aria-expanded="true" title="一覧を閉じる"><i data-icon="chevron-left"></i></button>
+    <section id="wall" hidden aria-label="ライブカメラ同時視聴"></section>
+  </main>
+  <dialog id="player" aria-label="ライブを見る"></dialog>
+  <dialog id="info" class="paper" aria-label="このサイトについて">
+    <div class="titleBar"><h2>Taiwan View について</h2><button data-close class="iconBtn" aria-label="閉じる"><i data-icon="x"></i></button></div>
+    <article>
+      <p>山に流れる雲、海辺に寄せる波、街に明かりが灯る瞬間。台湾各地のライブカメラから届く風景です。</p>
+      <h3>風景を楽しむ</h3>
+      <p>地図上の写真を選ぶとライブ映像が開きます。地名をドラッグすると画面を移動できます。シネマツアーは各地を巡り、到着すると消音で再生します。気に入った場所で巡回を止めたり、地図だけを楽しんだりできます。</p>
+      <p>写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りはこの端末に保存されます。</p>
+      <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=about" target="_blank" rel="noopener">無料ツールとゲーム · SecTools.tw <i data-icon="external-link"></i></a></p>
+      <h3>出典とプライバシー</h3>
+      <p>再生と一部の画像は次のサービスを利用します。 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. 道路地図は OpenStreetMap のタイルを読み込みます。映像の著作権は各チャンネルに帰属します。武嶺の映像提供は台灣即時影像監視器です。 <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>
+      <p><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">台湾の標高データ</a> · <a href="https://data.gov.tw/dataset/7442">行政区域</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">台湾観光署</a> · <a href="/assets/photo-credits.json">写真提供</a> · <a href="https://data.gov.tw/license">政府オープンデータライセンス</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
+      <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub · 問題を報告 <i data-icon="external-link"></i></a>
+    </article>
+  </dialog>
+  <dialog id="picker" class="paper" aria-label="カメラを選択"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="cinemaRoom" aria-label="シネマツアー"></dialog>
+  <noscript><a href="./places/">台湾各地の物語とライブカメラ</a></noscript>
+</body>
+</html>

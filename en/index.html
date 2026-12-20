@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#fbf8ef">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://taiwan-view.sectools.tw/en/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://taiwan-view.sectools.tw/">
+  <link rel="alternate" hreflang="en" href="https://taiwan-view.sectools.tw/en/">
+  <link rel="alternate" hreflang="ja" href="https://taiwan-view.sectools.tw/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://taiwan-view.sectools.tw/">
+  <meta property="og:url" content="https://taiwan-view.sectools.tw/en/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Taiwan View","url":"https://taiwan-view.sectools.tw/en/","inLanguage":"en"}</script>
+  <title>Taiwan View – Live webcams and travel stories from Taiwan</title>
+  <meta name="description" content="Explore 63 live webcams in Taiwan, from Taipei to Sun Moon Lake and the offshore islands. Read local stories or take a film tour across the island.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Taiwan View – Live webcams and travel stories from Taiwan">
+  <meta property="og:description" content="See Taiwan through live webcams, local stories and a 3D film tour.">
+  <meta property="og:image" content="https://taiwan-view.sectools.tw/assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/crest.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/work-sans.woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/island.webp">
+  <link rel="preload" as="fetch" href="cameras.json?v=5" crossorigin>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/base.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/movie.css?v=5">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script type="module" src="/app.js?v=5"></script>
+</head>
+<body class="closed">
+  <header>
+    <a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>Taiwan View</strong></a>
+    <nav aria-label="Main navigation">
+      <button data-mode="map" aria-pressed="true">Live map</button>
+      <a href="./places/">Stories</a>
+      <button data-mode="wall" aria-pressed="false">Multi-view</button>
+      <button data-mode="favorites" aria-pressed="false">Favorites</button>
+    </nav>
+    <div class="tools">
+      <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw <i data-icon="external-link"></i></a>
+      <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=support" target="_blank" rel="noopener" aria-label="Support SecTools.tw"><i data-icon="heart"></i><span>Support</span></a>
+      <div class="languages"><a class="language" href="/" lang="zh-Hant" hreflang="zh-Hant">中文</a><a class="language" href="/ja/" lang="ja" hreflang="ja">日本語</a></div>
+      <button class="iconBtn" id="about" title="About Taiwan View" aria-label="About Taiwan View"><i data-icon="info"></i></button>
+    </div>
+  </header>
+  <main>
+    <div id="map" aria-label="Live webcam map of Taiwan"></div>
+    <div id="placeLayer"></div><div id="viewLayer" aria-label="Webcam previews"></div>
+    <div id="floats" aria-label="Floating players"></div>
+    <aside id="storyRail">
+      <div class="intro">
+        <h1>Taiwan, right now</h1>
+        <p>Look out from 63 places across Taiwan.</p>
+      </div>
+      <div class="railActions">
+        <button id="cinema" class="primary"><i data-icon="play"></i>Film tour</button>
+        <button id="showList"><i data-icon="search"></i>Find a place</button>
+      </div>
+      <div id="featureHeader"><span>In the spotlight</span><button id="prev" aria-label="Previous place"><i data-icon="chevron-left"></i></button><button id="next" aria-label="Next place"><i data-icon="chevron-right"></i></button></div>
+      <section id="spotlight" aria-live="polite"></section>
+    </aside>
+    <div id="explore">
+      <button id="cycle" title="Shuffle previews" aria-label="Shuffle previews"><i data-icon="shuffle"></i><span>Shuffle</span></button>
+      <button id="full" title="Full screen" aria-label="Full screen"><i data-icon="maximize"></i></button>
+    </div>
+    <section id="feature" hidden aria-label="Place preview"></section>
+    <div class="mapTools">
+      <button class="surface" id="layers" aria-expanded="false" title="Choose a map" aria-label="Choose a map"><i data-icon="layers"></i><span>Maps</span><i data-icon="chevron-down"></i></button>
+      <div id="layerOptions" class="surface menu" hidden>
+        <button data-layer="island" aria-pressed="true">Illustrated map<i data-icon="check"></i></button><button data-layer="terrain" aria-pressed="false">Relief map<i data-icon="check"></i></button>
+        <button data-layer="street" aria-pressed="false">Street map<i data-icon="check"></i></button>
+      </div>
+    </div>
+    <div class="zoomTools">
+      <button class="surface" id="home" title="Show all Taiwan" aria-label="Show all Taiwan"><i data-icon="map"></i></button>
+
+      <div class="surface zoomBox">
+        <button id="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button id="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+      </div>
+    </div>
+    <div class="islands surface" aria-label="Jump to an island">
+      <button data-area="台灣" aria-pressed="true">Taiwan</button><button data-area="澎湖">Penghu</button><button data-area="金門">Kinmen</button><button data-area="馬祖">Matsu</button>
+    </div>
+    <div id="credits"><button data-about>Map credits</button></div>
+    <aside id="sidebar" class="surface" aria-label="All places">
+      <button id="handle" aria-label="Toggle list"><span></span></button>
+      <div class="filters">
+        <div class="heading">
+          <h2 id="listHeading">Find a place</h2><span id="count" aria-live="polite"></span>
+          <button id="random"><i data-icon="shuffle"></i>Surprise me</button><button id="closeList" aria-label="Close list"><i data-icon="x"></i></button>
+        </div>
+        <div class="searchBar">
+          <label class="searchBox"><i data-icon="search"></i><input type="search" id="query" aria-label="Search for a place" placeholder="Search for a place" autocomplete="off"></label>
+          <button id="filter" aria-expanded="false" title="Filter by city or county" aria-label="Filter by city or county"><i data-icon="sliders-horizontal"></i></button>
+        </div>
+        <div id="cityOptions" class="surface menu" hidden></div>
+        <div class="chips" id="topics" aria-label="Type of scenery"></div>
+        <div id="cityTag" hidden></div>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <button id="collapse" aria-label="Collapse list" aria-expanded="true" title="Collapse list"><i data-icon="chevron-left"></i></button>
+    <section id="wall" hidden aria-label="Multiple live views"></section>
+  </main>
+  <dialog id="player" aria-label="Watch live"></dialog>
+  <dialog id="info" class="paper" aria-label="About this site">
+    <div class="titleBar"><h2>About Taiwan View</h2><button data-close class="iconBtn" aria-label="Close"><i data-icon="x"></i></button></div>
+    <article>
+      <p>Watch clouds drift over the mountains, waves break on the coast and city lights come on across Taiwan.</p>
+      <h3>Watching the views</h3>
+      <p>Select a photo on the map to open a live view. Drag the title to move it. Film tour flies between places and plays each live stream on mute. Pause the tour to stay or select Map only to keep flying.</p>
+      <p>Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.</p>
+      <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=about" target="_blank" rel="noopener">More free tools and games · SecTools.tw <i data-icon="external-link"></i></a></p>
+      <h3>Sources and privacy</h3>
+      <p>Live streams and some thumbnails connect to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. Street maps load OpenStreetMap tiles. Videos belong to their channels. The Wuling Pass feed is provided by 台灣即時影像監視器. <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>
+      <p><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">Taiwan elevation data</a> · <a href="https://data.gov.tw/dataset/7442">County boundaries</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">Taiwan Tourism Administration</a> · <a href="/assets/photo-credits.json">Photo credits</a> · <a href="https://data.gov.tw/license">Open Government Data License</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
+      <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub · Report an issue <i data-icon="external-link"></i></a>
+    </article>
+  </dialog>
+  <dialog id="picker" class="paper" aria-label="Select a webcam"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="cinemaRoom" aria-label="Film tour"></dialog>
+  <noscript><a href="./places/">Explore places and live webcams across Taiwan</a></noscript>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import {t} from './language.js?v=5'
 export function floatingPlayers({frame,icon,openPlayer,toast}){
   const root=document.querySelector('#floats')
   const clamp=(n,max)=>Math.min(Math.max(6,n),Math.max(6,max-6))
@@ -11,11 +12,11 @@ export function floatingPlayers({frame,icon,openPlayer,toast}){
     const prior=document.getElementById('float-'+c.id)
     if(prior){prior.style.zIndex=++top;return}
     const limit=root.clientWidth<580?2:4
-    if(root.children.length>=limit){root.firstElementChild.remove();toast('已關閉最早開啟的浮動視窗')}
+    if(root.children.length>=limit){root.firstElementChild.remove();toast(t('已關閉最早開啟的浮動視窗'))}
     const box=document.createElement('section')
     box.className='floatingPlayer surface'
     box.id='float-'+c.id
-    box.innerHTML='<div class="grab"><span>'+c.name+'</span><a title="在 YouTube 收看" href="'+c.source+'" target="_blank" rel="noopener">'+icon('external-link')+'</a><button title="放大直播" aria-label="放大直播">'+icon('maximize')+'</button><button title="關閉直播" aria-label="關閉'+c.name+'">'+icon('x')+'</button></div><div class="stream"></div><div class="provider">'+c.channel+'</div>'
+    box.innerHTML='<div class="grab"><span>'+c.name+'</span><a title="'+t('在 YouTube 收看')+'" href="'+c.source+'" target="_blank" rel="noopener">'+icon('external-link')+'</a><button title="'+t('放大直播')+'" aria-label="'+t('放大直播')+'">'+icon('maximize')+'</button><button title="'+t('關閉直播')+'" aria-label="'+t('關閉') + c.name+'">'+icon('x')+'</button></div><div class="stream"></div><div class="provider"><a href="./camera/'+c.slug+'/">'+t('閱讀故事')+' ↗</a>'+c.channel+'</div>'
     root.append(box)
     box.style.zIndex=++top
     const hit=from.getBoundingClientRect(),area=root.getBoundingClientRect()
