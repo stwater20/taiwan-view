@@ -1,0 +1,167 @@
+/* Shared shell for the server-rendered directory, county and watch pages. */
+body{background:radial-gradient(ellipse at 74% 0%,#0a2439,transparent 660px),var(--paper)}
+html{scroll-padding-top:20px}
+a{outline-offset:4px}
+a:hover{text-decoration:underline}
+img{display:block;object-fit:cover}
+header,footer,.heading,.next,.source,.jumplinks,.watch aside nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:72px;padding:0 var(--edge);border-bottom:1px solid var(--line);background:#050e19ed}
+header nav,.trail,nav a,.eyebrow,h2,.source a,.map,footer a{display:flex;align-items:center;gap:8px}
+header nav{gap:clamp(16px,3.4vw,54px)}
+header nav a{color:var(--ink);font-weight:550;padding:12px 0}
+header nav a[aria-current]{color:var(--blue)}
+.skip{position:fixed;left:10px;top:10px;padding:14px;background:var(--panel);z-index:5}
+.skip:not(:focus){transform:translateY(-200%)}
+main,footer{width:min(calc(100% - 2 * var(--edge)),1240px);margin-inline:auto}
+main{padding-top:clamp(20px,2.1vw,34px)}
+footer{padding:24px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:clamp(44px,6vw,88px)}
+footer a{flex:none}
+.trail{flex-wrap:wrap;gap:5px;color:var(--muted);font-size:13px}
+.trail svg.ic{width:14px}
+.trail a{color:inherit;padding-block:4px}
+.trail span{color:var(--ink)}
+.eyebrow{font:600 13px/1.5 var(--font);letter-spacing:2.1px;color:var(--blue)}
+h1,h2,h3{line-height:1.35;letter-spacing:.015em;font-weight:680;text-wrap:balance}
+h1{font-size:clamp(30px,3vw,46px)}
+h1 span{display:inline-block;font-size:.53em;color:var(--muted);margin-left:.65em;font-weight:500;vertical-align:.1em}
+h2{font-size:clamp(21px,2vw,29px);gap:14px}
+h3{font-size:clamp(18px,1.55vw,22px)}
+.heading{margin:15px 0 26px}
+.heading .eyebrow{margin-bottom:8px}
+.heading a{flex:none}
+.heading a:hover{text-decoration:none}
+.primary:focus-visible{clip-path:none}
+.map{color:var(--blue);font-weight:600}
+.map:hover{color:var(--ink)}
+/* The camera and its controls come first at every width. */
+.watch{display:grid;grid-template-columns:minmax(0,2.48fr) minmax(272px,1fr);gap:clamp(22px,3vw,48px)}
+.watch>*,article>*,.count-1 .spot>*{min-width:0}
+iframe{width:100%;height:auto;aspect-ratio:16/9;min-height:200px;display:block;border:1px solid var(--line);background:#000}
+.source{font-size:14px;color:var(--muted);padding-top:12px;align-items:baseline}
+.source>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.source a{gap:5px;white-space:nowrap}
+.source svg.ic,article a svg.ic{width:14px;height:14px}
+.watch aside{position:relative;border-top:1px solid var(--line);padding-top:clamp(16px,2vw,32px);align-self:start}
+.watch aside:before,.zone:before{content:"";position:absolute;top:-1px;left:0;width:46px;height:2px;background:var(--blue)}
+.watch .eyebrow{font-size:16px;letter-spacing:.04em;flex-wrap:wrap}
+.coords{font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--muted);margin-top:7px}
+.tip{margin:clamp(18px,2.2vw,32px) 0;padding:clamp(18px,2.2vw,32px) 0;border-block:1px solid var(--line)}
+.tip h2{font-size:18px;gap:10px}
+.tip h2 svg{color:var(--blue);width:21px;height:21px}
+.tip p,article p{color:#d8e4ef;font-size:clamp(16px,1.3vw,18px);line-height:1.92;letter-spacing:.025em}
+.tip p{margin-top:12px}
+.watch nav{font-size:14px;font-weight:550}
+.watch nav a{padding:6px 0}
+article{display:grid;grid-template-columns:2fr 3fr;gap:clamp(28px,5vw,78px);align-items:start;margin-block:clamp(40px,5vw,72px);padding-block:clamp(36px,4vw,60px);border-block:1px solid var(--line)}
+article h2{display:block;margin-bottom:17px}
+article p{margin:0 0 1em}
+article a{font-size:14px}
+figure{margin:0}
+figure img{width:100%;height:auto;aspect-ratio:16/10}
+figcaption,figcaption a{margin-top:9px;color:var(--muted);font-size:13px}
+figcaption a{text-decoration:underline}
+.near h2 span{font-size:13px;font-weight:450;color:var(--muted);align-self:end;margin-bottom:4px}
+/* The index groups counties geographically. The photo links remain readable
+   without a hover state and wrap freely for long place names. */
+.banner{min-height:clamp(248px,24vw,332px);display:flex;align-items:center;position:relative;background:var(--panel);isolation:isolate;overflow:hidden}
+.banner img,.banner:after{position:absolute;inset:0 0 0 auto;width:63%;height:100%;z-index:-2;object-position:25% 44%}
+.banner:after{content:"";z-index:-1;background:linear-gradient(90deg,var(--panel),transparent 20%),linear-gradient(0deg,#06152352,transparent 55%)}
+.banner>div{padding:36px clamp(20px,3vw,56px)}
+.banner h1{font-size:clamp(36px,4.2vw,64px);margin:10px 0}
+.banner p:last-child{font-size:17px;letter-spacing:1px;color:#dceefa}
+.banner b{color:var(--blue);margin-inline:9px}
+.jumplinks{justify-content:flex-start;gap:clamp(20px,5vw,72px);margin-top:12px}
+.jumplinks a{padding-block:13px;color:var(--ink);font-weight:550}
+.jumplinks svg.ic{color:var(--blue);width:15px}
+.zone,.collection{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);position:relative}
+.jumplinks+.zone{margin-top:12px}
+.zone h2 span{letter-spacing:1px}
+.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(18px,2.25vw,30px);margin-top:22px}
+.counties{grid-template-columns:repeat(4,minmax(0,1fr))}
+.count-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.count-1{grid-template-columns:1fr}
+.count-1 .spot{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:6%}
+.count-1 h3{font-size:clamp(24px,2.5vw,36px)}
+.spot{color:var(--ink)}
+.spot:hover,.spot:focus-visible{text-decoration:none;color:var(--blue)}
+.crop{overflow:hidden;aspect-ratio:16/9;background:var(--panel);position:relative}
+.crop:after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
+.crop img{width:100%;height:100%;transition:transform .4s ease}
+.caption{margin-top:14px}
+.caption span{font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.caption h3{margin-top:4px;display:flex;gap:12px;justify-content:space-between;align-items:center}
+.caption h3 svg.ic{color:var(--blue);width:22px;height:22px}
+.caption p{color:var(--muted);line-height:1.85;margin-top:10px}
+.counties .caption{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-top:12px}
+.counties .caption span{order:1}
+.counties h3{margin:0}
+.counties svg.ic{display:none}
+.next{margin-top:50px;padding-top:24px;border-top:1px solid var(--line)}
+.next a{padding:8px 0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .spot:hover img{transform:scale(1.04)}
+}
+@media(max-width:960px){
+  .watch{grid-template-columns:minmax(0,1fr)}
+  .watch aside{display:grid;grid-template-columns:1fr 1.5fr;gap:4px 26px}
+  .watch .tip{grid-area:1 / 2 / 4 / 3;margin:0;border:0;padding:0 0 0 24px;border-left:1px solid var(--line)}
+  .watch nav{justify-content:flex-start;gap:22px}
+  article{grid-template-columns:1fr 1.55fr}
+  .counties{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .collection .spots:not(.count-1){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+  header{min-height:60px}
+  header nav{font-size:14px}
+  header nav svg.ic{display:none}
+  .heading{margin:12px 0 20px;flex-wrap:wrap;gap:10px}
+  h1{font-size:clamp(23px,5.7vw,32px)}
+  h1 span{font-size:16px}
+  .heading .primary{padding:9px 12px;gap:6px}
+  .watch aside{display:flex;flex-direction:column;gap:4px}
+  .watch .tip{border:0;padding:0;margin:14px 0}
+  .tip p{margin-top:6px}
+  .watch nav{width:100%;justify-content:space-between}
+  .coords{margin-top:0}
+  .source{font-size:13px}
+  article{grid-template-columns:1fr;gap:20px}
+  figure{order:1}
+  footer{display:block}
+  footer a{margin-top:16px}
+  .spots{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .count-1 .spot{display:block}
+  .count-1 h3{font-size:20px}
+  .banner{min-height:248px;align-items:flex-end}
+  .banner>div{padding:18px 22px}
+  .banner img,.banner:after{width:100%;object-position:10% center}
+  .banner:after{background:linear-gradient(0deg,#050e19fa,#050e19b0 42%,transparent 94%)}
+  .banner h1{margin:5px 0}
+  .banner .eyebrow{font-size:11px}
+  .jumplinks{gap:10px;justify-content:space-between;font-size:14px}
+  .jumplinks a{gap:4px}
+  .zone{margin-top:32px;padding-top:18px}
+  .caption{margin-top:10px}
+  .next{font-size:14px;gap:8px}
+}
+@media(max-width:540px){
+  .near .spots,.collection .spots:not(.count-1){grid-template-columns:1fr}
+  .near .spot{display:grid;grid-template-columns:35% 1fr;gap:16px;align-items:center}
+  .near .caption{margin-top:0}
+  .near .caption span{font-size:12px;letter-spacing:0}
+  .near h3{font-size:16px}
+  .near svg.ic{display:none}
+  .heading{gap:9px}
+  .heading h1 span{display:block;font-size:14px;margin:5px 0 0}
+  .counties .caption{gap:5px;margin-top:8px}
+  .counties .caption span{font-size:12px}
+  .trail{font-size:12px;gap:2px}
+  .trail svg.ic{width:12px}
+}
+@media(max-width:390px){
+  header nav{font-size:13px;gap:12px}
+  .brand strong{font-size:13px;letter-spacing:1.5px}
+  .jumplinks svg.ic{display:none}
+  .counties .caption{flex-wrap:wrap}
+  .next a{gap:4px}
+  .source,.source>div{gap:4px}
+}

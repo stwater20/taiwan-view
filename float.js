@@ -1,0 +1,52 @@
+export function floatingPlayers({frame,icon,openPlayer,toast}){
+  const root=document.querySelector('#floats')
+  const clamp=(n,max)=>Math.min(Math.max(6,n),Math.max(6,max-6))
+  let top=1
+  function move(box,x,y){
+    box.style.left=clamp(x,root.clientWidth-box.offsetWidth)+'px'
+    box.style.top=clamp(y,root.clientHeight-box.offsetHeight)+'px'
+  }
+  function closeAll(){root.replaceChildren()}
+  function launch(c,from){
+    const prior=document.getElementById('float-'+c.id)
+    if(prior){prior.style.zIndex=++top;return}
+    const limit=root.clientWidth<580?2:4
+    if(root.children.length>=limit){root.firstElementChild.remove();toast('已關閉最早開啟的浮動視窗')}
+    const box=document.createElement('section')
+    box.className='floatingPlayer surface'
+    box.id='float-'+c.id
+    box.innerHTML='<div class="grab"><span>'+c.name+'</span><a title="在 YouTube 收看" href="'+c.source+'" target="_blank" rel="noopener">'+icon('external-link')+'</a><button title="放大直播" aria-label="放大直播">'+icon('maximize')+'</button><button title="關閉直播" aria-label="關閉'+c.name+'">'+icon('x')+'</button></div><div class="stream"></div><div class="provider">'+c.channel+'</div>'
+    root.append(box)
+    box.style.zIndex=++top
+    const hit=from.getBoundingClientRect(),area=root.getBoundingClientRect()
+    let x=hit.left-area.left+(hit.width-box.offsetWidth)/2
+    let y=hit.top-area.top+(hit.height-box.offsetHeight)/2
+    const others=[...root.children].filter(a=>a!==box)
+    const maxX=root.clientWidth-box.offsetWidth-10,maxY=root.clientHeight-box.offsetHeight-18
+    const occupied=(x,y)=>others.some(a=>Math.abs(a.offsetLeft-x)<box.offsetWidth+6&&Math.abs(a.offsetTop-y)<box.offsetHeight+6)
+    x=clamp(x,maxX);y=clamp(y,maxY)
+    if(occupied(x,y)){
+      const candidates=[[10,7],[maxX,7],[10,maxY],[maxX,maxY],[maxX/2,7],[maxX/2,maxY]]
+      const best=candidates.filter(p=>!occupied(...p)).sort((a,b)=>Math.hypot(a[0]-x,a[1]-y)-Math.hypot(b[0]-x,b[1]-y))[0]
+      if(best)[x,y]=best
+      else {x=others[0].offsetLeft>maxX/2?7:maxX;y=others[0].offsetTop>maxY/2?7:maxY}
+    }
+    move(box,x,y)
+    box.querySelector('.stream').innerHTML=frame(c,true)
+    const handle=box.querySelector('.grab')
+    let pos
+    handle.onpointerdown=e=>{
+      box.style.zIndex=++top
+      if(e.target.closest('button,a'))return
+      handle.setPointerCapture(e.pointerId)
+      pos=[e.clientX-box.offsetLeft,e.clientY-box.offsetTop]
+    }
+    handle.onpointermove=e=>{if(pos)move(box,e.clientX-pos[0],e.clientY-pos[1])}
+    handle.onlostpointercapture=()=>{pos=null}
+    const [max,close]=handle.querySelectorAll('button')
+    close.onclick=()=>box.remove()
+    max.onclick=()=>{box.remove();openPlayer(c)}
+  }
+  window.addEventListener('resize',()=>{for(const box of root.children)move(box,box.offsetLeft,box.offsetTop)})
+  return {launch,closeAll}
+}

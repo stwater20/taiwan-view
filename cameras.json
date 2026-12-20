@@ -9,7 +9,13 @@
     "category": "城市",
     "channel": "台北觀光即時影像",
     "source": "https://www.youtube.com/watch?v=z_fY1pj1VBw",
-    "photo": "assets/photos/z_fY1pj1VBw.webp"
+    "photo": "assets/photos/z_fY1pj1VBw.webp",
+    "slug": "xiangshan",
+    "story": "象山海拔只有一百八十三公尺，卻有個看台北的好位置。它坐落在盆地東南側，山腳一路伸進信義區。沿著石階爬上去，先遇見的是黃褐色的砂岩和長滿蕨類的岩壁，等走到六巨石一帶，才忽然看見整片城市。\n\n從這個高度看台北 101，最有趣的是它一節一節往上疊的輪廓。晨光照在青綠色的玻璃帷幕上，雲影滑過，樓身跟著變了顏色。到了黃昏，街燈陸續亮起來，信義區的道路在暮色中一條條浮現。",
+    "tip": "試著在日落前後各看一次，拿台北 101 的塔尖當記號，比較雲底的高度和信義區窗燈的明暗。",
+    "landmark": "從象山看信義區亮燈",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2021-08-30T19:44:55-07:00"
   },
   {
     "id": "wb09WnVbSJs",
@@ -21,7 +27,13 @@
     "category": "湖泊",
     "channel": "Itathau Visitor Center",
     "source": "https://www.youtube.com/watch?v=wb09WnVbSJs",
-    "photo": "assets/photos/wb09WnVbSJs.webp"
+    "photo": "assets/photos/wb09WnVbSJs.webp",
+    "slug": "ita-thao-pier",
+    "landmark": "排成一列的九隻青蛙",
+    "story": "日月潭的九隻青蛙，有一組是橫著排的。從伊達邵碼頭廣場走向登船浮排，沿途的引橋上就有這群小公仔。有的揹著東西，還有一隻騎著單車，跟水蛙頭步道旁層層往上疊的九蛙各有趣味。\n\n碼頭背後的伊達邵是邵族重要的聚落。從商圈走到湖邊，穿過八角亭旁的廣場，腳下的路便換成一段段水路。每逢遊艇靠岸，原本分散在湖面上的人，又從窄窄的引橋匯回街上。",
+    "tip": "白天等一班遊艇離開碼頭，看看船尾兩道水紋向外推開，要過多久，岸邊的倒影才會重新連成一片。",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-12-10T15:23:19-08:00"
   },
   {
     "id": "6Y97q9KrhwA",
@@ -33,7 +45,13 @@
     "category": "山林",
     "channel": "國家森林遊樂區即時影像",
     "source": "https://www.youtube.com/watch?v=6Y97q9KrhwA",
-    "photo": "assets/photos/6Y97q9KrhwA.webp"
+    "photo": "assets/photos/6Y97q9KrhwA.webp",
+    "slug": "ogasawara-lookout",
+    "landmark": "每天換一個位置的日出",
+    "story": "阿里山的日出有個值得一再回來看的理由。即使每天站在小笠原山觀景台同一個位置，太陽探出山稜的時間和落點，也會隨季節慢慢移動。記住今天最先亮起來的那座山頭，隔一個月再來找它。\n\n小笠原山舊稱萬歲山，海拔二千四百八十八公尺。山頂平台四周開闊，視野從玉山群峰一路轉向嘉南平原。清晨守著東邊的山影等日出，換到傍晚，另一頭的平原與雲層也會接到斜射的陽光。",
+    "tip": "比預計日出時間早到一刻鐘，先看山稜上方哪一小段雲邊開始發亮，再看第一束陽光從哪座峰旁出現。",
+    "reference": "https://www.ali-nsa.net/zh-tw/attractions/detail/167",
+    "uploadDate": "2026-03-03T06:24:10-08:00"
   },
   {
     "id": "X_fchztvqI0",
@@ -45,7 +63,13 @@
     "category": "海岸",
     "channel": "東部海岸國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=X_fchztvqI0",
-    "photo": "assets/photos/X_fchztvqI0.webp"
+    "photo": "assets/photos/X_fchztvqI0.webp",
+    "slug": "sanxiantai",
+    "story": "臺東成功鎮東北方的三仙台，曾是一截伸進太平洋的岬角。海水長年沖刷較窄的頸部，終於把陸地切開，留下一座近岸的小島。島上三塊巨岩，還有呂洞賓、李鐵拐和何仙姑曾來此落腳的傳說。\n\n過去人們得等退潮才有機會涉水到島上。一九八七年，八道高低起伏的橋拱在這段海面上連成一線。天剛亮的時候，橋身的曲線、島上參差的岩峰和海平線，正好畫出三種不同的輪廓。",
+    "tip": "日出前就可以開始看。天空慢慢變亮時，留意橋拱底下的一小塊海，何時開始透出晨光。",
+    "landmark": "海浪切開的岬角與八道拱",
+    "reference": "https://www.eastcoast-nsa.gov.tw/zh-tw/attractions/detail/41/",
+    "uploadDate": "2026-08-16T18:56:41-07:00"
   },
   {
     "id": "XSD5ptYisw8",
@@ -57,7 +81,13 @@
     "category": "人文",
     "channel": "新北市觀光旅遊局 影像提供",
     "source": "https://www.youtube.com/watch?v=XSD5ptYisw8",
-    "photo": "assets/photos/XSD5ptYisw8.webp"
+    "photo": "assets/photos/XSD5ptYisw8.webp",
+    "slug": "jiufen",
+    "story": "在九份，從街上看見的是一整排店面，換到開成殿前的平台，才看得出整座聚落有多陡。屋瓦沿坡往下排，遠處的海岸又折了幾個彎。天氣清朗時，從這裡還能遠望基隆嶼。\n\n當年金礦吸引人潮上山，採金熱退去後，山城逐漸沉寂。後來電影《悲情城市》在這裡取景，許多人跟著銀幕上的風景來到九份。走一趟豎崎路的石階，就能體會一戶人家的屋頂為什麼會在另一戶的窗下。",
+    "tip": "天剛暗時留意山坡，看看最先亮起的幾盞燈，能不能慢慢連成一條順著坡度彎下去的街。",
+    "landmark": "沿著九份的屋頂望向海",
+    "reference": "https://newtaipei.travel/zh-tw/live-camera/6",
+    "uploadDate": "2023-07-17T03:29:43-07:00"
   },
   {
     "id": "6kUEK3LVrro",
@@ -69,7 +99,13 @@
     "category": "人文",
     "channel": "Amazing Taitung 台東就醬玩",
     "source": "https://www.youtube.com/watch?v=6kUEK3LVrro",
-    "photo": "assets/photos/6kUEK3LVrro.webp"
+    "photo": "assets/photos/6kUEK3LVrro.webp",
+    "slug": "chishang-heaven-road",
+    "story": "池上有兩條經常一起出現在照片裡的路。伯朗大道沿著東西方向穿過田野，天堂路則在稻田之間拐出一道長長的Ｓ形，兩條路在途中相交。沿著天堂路望去，遠處正好是南橫一帶層層疊起的山。\n\n稻子還小的時候，田水像一面面分開的鏡子，把天空分給每一格田。等到葉片長高，水面的亮光漸漸藏起來，取而代之的是風吹過去的深淺綠色。幾個月裡，最容易認出來的始終是那個彎。",
+    "tip": "以道路轉彎處為記號，挑有風的午後看一會兒。成片的稻葉若同時傾斜，風的路徑就顯出來了。",
+    "landmark": "一條彎路穿過筆直的稻田",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2024-01-23T00:45:28-08:00"
   },
   {
     "id": "xwAWSh35uuw",
@@ -81,7 +117,13 @@
     "category": "海岸",
     "channel": "新北市觀光旅遊局 影像提供",
     "source": "https://www.youtube.com/watch?v=xwAWSh35uuw",
-    "photo": "assets/photos/xwAWSh35uuw.webp"
+    "photo": "assets/photos/xwAWSh35uuw.webp",
+    "slug": "tamsui-wharf",
+    "story": "淡水河流到出海口，右岸有座原本叫淡水第二漁港的港灣。這裡的浮動碼頭有個巧思，潮水漲高，船和停靠的平台就一起升高，等到退潮，兩者又跟著降下來。\n\n到了黃昏，原木棧道和情人橋是兩種不同的看海位置。走在棧道上，船身和桅杆分割了大片水面。登上橋，視線越過停泊的船，河口的天色還能一路往遠處延伸。就算太陽已經沉下去，水裡還留著一層橙紅色的光。",
+    "tip": "日落後先別離開，留心橋燈的倒影。水面起風時，細長的光帶會散成一片閃動的亮點。",
+    "landmark": "一座跟著潮水升降的碼頭",
+    "reference": "https://newtaipei.travel/zh-tw/live-camera/1",
+    "uploadDate": "2022-07-05T23:36:15-07:00"
   },
   {
     "id": "UCG1aXVO8H8",
@@ -93,7 +135,13 @@
     "category": "人文",
     "channel": "Amazing Taitung 台東就醬玩",
     "source": "https://www.youtube.com/watch?v=UCG1aXVO8H8",
-    "photo": "assets/photos/UCG1aXVO8H8.webp"
+    "photo": "assets/photos/UCG1aXVO8H8.webp",
+    "slug": "duoliang-station",
+    "story": "太麻里鄉的多良車站背靠山坡，面前就是太平洋。這裡原是排灣族打腊打蘭社的所在地，日治時期曾稱多多良。後來興建南迴鐵路，地名少了一個字，成為今天大家熟悉的多良。\n\n二〇〇六年起，列車不再停靠這一站，來等火車的人卻有了另一種理由。列車沿著山海之間的軌道經過，一節節車廂掠過，像把海岸的長度又量了一遍。車尾一過，視線又回到遠處那條安靜的海平線。",
+    "tip": "如果剛巧遇見列車經過，試著一直看著最後一節車廂。它順著山勢轉彎時，車身的角度也跟著變。",
+    "landmark": "火車駛過不停靠的海邊車站",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2021-07-28T01:37:38-07:00"
   },
   {
     "id": "2lVMTs_Fj0M",
@@ -105,7 +153,13 @@
     "category": "山林",
     "channel": "台灣即時影像監視器",
     "source": "https://www.youtube.com/watch?v=2lVMTs_Fj0M",
-    "photo": "assets/photos/2lVMTs_Fj0M.webp"
+    "photo": "assets/photos/2lVMTs_Fj0M.webp",
+    "slug": "wuling-pass",
+    "landmark": "兩座合歡山峰之間的公路",
+    "story": "台十四甲線走到武嶺，公路正好穿過合歡主峰和東峰之間的鞍部。這段路海拔三千二百七十五公尺，兩側的山頭還要更高。放眼望去，大片玉山箭竹順著山坡的起伏，鋪到稜線附近。\n\n同一片山坡，一年裡有兩種機會染白。冬天得等到低溫與水氣配合，山頭才可能積雪。到了五月前後，玉山杜鵑陸續開花，草坡上散落的白色和粉紅色，得湊近才看得出是一叢叢花。",
+    "tip": "有雲又有陽光的白天最適合追雲影。以公路的彎道為記號，看一整片陰影從哪一側山坡移向鞍部。",
+    "reference": "https://recreation.forest.gov.tw/Forest/RA?typ_id=0300004",
+    "uploadDate": "2023-10-18T06:19:05-07:00"
   },
   {
     "id": "GUCaVR88ZFU",
@@ -117,7 +171,13 @@
     "category": "湖泊",
     "channel": "遊桃園 Taoyuan Travel",
     "source": "https://www.youtube.com/watch?v=GUCaVR88ZFU",
-    "photo": "assets/photos/GUCaVR88ZFU.webp"
+    "photo": "assets/photos/GUCaVR88ZFU.webp",
+    "slug": "shihmen-reservoir",
+    "story": "石門水庫的山有好幾層。站在大溪這頭往湖面望，近岸的樹木還能看出一叢一叢的深淺，遠方山頭只剩一抹淡青。遇上雲霧，山腰消失了，稜線看起來像浮在水上。\n\n這座供應北部民生用水的水庫，湖畔還有一份跟著季節走的賞花日曆。冬天先是白梅，入春後輪到桃花、櫻花和杜鵑。等到楓葉轉色，沿著步道散步的人，又有了停下腳步看山的理由。搭一趟遊艇，還可以從湖心回望兩岸。",
+    "tip": "清晨若遇上薄霧，先挑兩道相鄰的山稜作比較。霧氣散開時，看哪一道先露出完整的輪廓。",
+    "landmark": "石門水庫的山有幾層",
+    "reference": "https://travel.tycg.gov.tw/zh-tw/multimedia/live-camera/3",
+    "uploadDate": "2023-10-15T19:00:37-07:00"
   },
   {
     "id": "HirBQsQEUeA",
@@ -129,7 +189,13 @@
     "category": "山林",
     "channel": "新北市觀光旅遊局 影像提供",
     "source": "https://www.youtube.com/watch?v=HirBQsQEUeA",
-    "photo": "assets/photos/HirBQsQEUeA.webp"
+    "photo": "assets/photos/HirBQsQEUeA.webp",
+    "slug": "shifen-falls",
+    "story": "基隆河流過平溪十分，在河床上遇到將近二十公尺的落差。這一段河面展開約四十公尺，河水從寬闊的岩壁上緣一起往下落，形成一大片白色水簾。細看水簾的上緣，才會發現各處水流有疏有密。\n\n瀑布下方的深潭有個名字叫彩虹淵。水落到潭裡，濺起的水霧還在空中飄，陽光剛好從合適的角度照過來，就有機會出現一小段彩虹。雲一遮住太陽，顏色又悄悄退了回去。",
+    "tip": "晴天留意水簾下方飄動的細霧。碰上陽光斜照，試著找找水花邊緣有沒有淡淡的彩色弧線。",
+    "landmark": "十分瀑布下的彩虹淵",
+    "reference": "https://newtaipei.travel/zh-tw/live-camera/13",
+    "uploadDate": "2024-08-29T02:40:08-07:00"
   },
   {
     "id": "Ndo_8RuefH4",
@@ -141,7 +207,13 @@
     "category": "城市",
     "channel": "台北觀光即時影像",
     "source": "https://www.youtube.com/watch?v=Ndo_8RuefH4",
-    "photo": "assets/photos/Ndo_8RuefH4.webp"
+    "photo": "assets/photos/Ndo_8RuefH4.webp",
+    "slug": "dadaocheng",
+    "story": "沿著民生西路往西走到底，穿過五號水門，大稻埕的街屋就讓位給淡水河。這一帶早年靠河運做生意，茶葉、布料在此集散，貴德街和延平北路的商家都跟著碼頭熱鬧起來。\n\n現在人們也會特地往河邊走，為的是在貨櫃市集挑一份晚餐，找個朝西的位子等日落。白天看來寬闊平坦的水面，到了傍晚才顯出細節，一艘船經過，整條夕陽的倒影就跟著晃了起來。",
+    "tip": "有船駛過的時候，先把目光留在船尾。等船開遠了，再看兩道波紋怎麼切開水面上的霞光。",
+    "landmark": "五號水門外的河岸晚餐",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2022-08-11T20:14:00-07:00"
   },
   {
     "id": "mXnigLvIL0Q",
@@ -153,7 +225,14 @@
     "category": "海岸",
     "channel": "東部海岸國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=mXnigLvIL0Q",
-    "photo": "assets/photos/mXnigLvIL0Q.webp"
+    "photo": "assets/photos/mXnigLvIL0Q.webp",
+    "slug": "shitiping",
+    "maintenance": true,
+    "story": "花蓮豐濱的石梯坪有一種不對稱的山坡。朝陸地的一面緩緩傾斜，朝太平洋的另一面卻陡然落入海中，地質學上稱為單面山。海浪在西側的岩面刻出一級又一級天然石階。\n\n岸邊還有許多垂直切進岩層的海蝕溝。有一條溝從上方看只剩細縫，底下卻早讓海水挖出了寬闊空間。大浪灌進去，水便從狹窄的出口向上噴，白花花的浪沫一下子跳到岩面上方。",
+    "tip": "別急著跟著浪頭移動，先挑一處岩縫看幾波浪。白沫從哪裡冒出，又在哪一級石階停得最久？",
+    "landmark": "石梯坪的岩岸為何有階梯",
+    "reference": "https://www.eastcoast-nsa.gov.tw/zh-tw/attractions/detail/12/",
+    "uploadDate": "2023-01-22T16:57:31-08:00"
   },
   {
     "id": "TUYZ7-9-rWw",
@@ -165,7 +244,13 @@
     "category": "城市",
     "channel": "中嘉新聞",
     "source": "https://www.youtube.com/watch?v=TUYZ7-9-rWw",
-    "photo": "assets/photos/TUYZ7-9-rWw.webp"
+    "photo": "assets/photos/TUYZ7-9-rWw.webp",
+    "slug": "keelung-plaza",
+    "story": "從基隆火車站走到海洋廣場，只消一小段路就到了內港。這座廣場沿著港岸鋪開，一邊接著市區街道，另一邊是船隻往來的水面。沿海走與進城逛廟口，在這裡恰好是散步的兩個方向。\n\n認基隆有兩個好記的線索。山坡上的白色英文字母拼出城市的名字，天上還有一群更自在的常客。黑鳶有時在港灣上空盤旋，翅膀幾乎不動，繞了幾圈，已經換了一個高度。",
+    "tip": "白天可以找找港灣上空盤旋的鳥影。傍晚就看岸邊的燈，留心船經過後倒影會晃動多久。",
+    "landmark": "火車站前就是基隆的海",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-09-08T19:04:39-07:00"
   },
   {
     "id": "j2L_559nCjc",
@@ -177,7 +262,13 @@
     "category": "山林",
     "channel": "阿里山國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=j2L_559nCjc",
-    "photo": "assets/photos/j2L_559nCjc.webp"
+    "photo": "assets/photos/j2L_559nCjc.webp",
+    "slug": "eryanping-trail",
+    "landmark": "從隙頂茶園望向嘉南平原",
+    "story": "阿里山公路走到隙頂觀景臺對面，有條路穿過竹林，從隙頂山和二延平山之間的空隙上山。這條早年居民開墾時走出來的路，就是今天的二延平步道。穿過竹林後，眼前換成順著坡面排列的茶園。\n\n站在高處往西看，嘉南平原上有仁義潭和蘭潭兩片水面。空氣通透時，視線還能越過平原，一直抵達東石和布袋的海岸。要是雲已經填滿谷地，遠方的海就換成了腳下這片雲海。",
+    "tip": "冬日傍晚若有低雲，挑一道還露出來的山脊作記號，看看雲從哪個缺口溢過去，又在哪一側散開。",
+    "reference": "https://www.ali-nsa.net/zh-tw/attractions/detail/141",
+    "uploadDate": "2022-07-04T19:35:27-07:00"
   },
   {
     "id": "DliL9uMtPrI",
@@ -189,7 +280,13 @@
     "category": "山林",
     "channel": "花東縱谷國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=DliL9uMtPrI",
-    "photo": "assets/photos/DliL9uMtPrI.webp"
+    "photo": "assets/photos/DliL9uMtPrI.webp",
+    "slug": "liushishi-mountain",
+    "story": "富里竹田村東側，一條彎曲的山路爬上海岸山脈。到了海拔約八百公尺的六十石山，走過一道道彎，眼前的空間忽然寬起來。小小的涼亭和農舍散在坡地上，襯出田野的遼闊。\n\n每年八、九月是當地賞金針花的時節。不同坡面迎著不同方向的陽光，同樣的橙黃，有的亮得像剛剝開的橘子，有的藏在綠葉之間。即使錯過花期，也值得看一片雲影怎麼越過整座山丘。",
+    "tip": "花季不妨隔幾天在同一時刻回來看看。記住一棟農舍的位置，再比較四周的橙黃色往哪裡延伸。",
+    "landmark": "海岸山脈上散落的金針田",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2023-01-22T17:04:39-08:00"
   },
   {
     "id": "C03Itx8iSC0",
@@ -200,7 +297,13 @@
     "lng": 120.27401,
     "category": "城市",
     "channel": "高雄旅遊網",
-    "source": "https://www.youtube.com/watch?v=C03Itx8iSC0"
+    "source": "https://www.youtube.com/watch?v=C03Itx8iSC0",
+    "slug": "shoushan-love-lookout",
+    "story": "高雄的山和港離得有多近，從鼓山區的壽山忠烈祠旁最容易體會。站上情人觀景台，往西子灣和旗津的方向望去，大船沿著航道進出，轉向市區，又有八五大樓可以辨認方位。\n\n觀景台上的白色傳聲筒拼成了 LOVE 四個字，很適合兩個人各站一端說悄悄話。山下也有個值得等的時刻。天色還帶著深藍，港邊的燈已經亮起，沿岸的轉角和碼頭一段一段清楚起來。",
+    "tip": "天剛暗時，試著分辨岸上的燈和船上的燈。過幾分鐘再看，慢慢挪動的光點就有了方向。",
+    "landmark": "從壽山望向港口的燈火",
+    "reference": "https://khh.travel/zh-tw/live-camera/",
+    "uploadDate": "2021-09-22T19:24:59-07:00"
   },
   {
     "id": "YNCc2Xb3Ahk",
@@ -212,7 +315,13 @@
     "category": "海岸",
     "channel": "澎湖國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=YNCc2Xb3Ahk",
-    "photo": "assets/photos/YNCc2Xb3Ahk.webp"
+    "photo": "assets/photos/YNCc2Xb3Ahk.webp",
+    "slug": "kuibishan-tidal-path",
+    "story": "澎湖湖西鄉北寮的奎壁山外，有一座無人小島叫赤嶼。海水退下時，兩地之間會露出一條約三百公尺的礫石路，彎彎曲曲像個Ｓ。潮水再漲，路面逐漸縮窄，原先相連的兩端又隔著一片海。\n\n這裡還有一個要到夜裡才好理解的名字。清代澎湖八景中的「奎壁聯輝」，借用了天上奎宿與壁宿的名字。想像星光和海上的點點漁火上下相映，就知道古人為什麼在這片海邊想起星空。",
+    "tip": "隔一段時間再看赤嶼與岸邊的水色，試著找出礫石路最先露出的地方。實際通行請依現場管制。",
+    "landmark": "退潮寫出的三百公尺彎道",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-11-02T16:53:35-08:00"
   },
   {
     "id": "uh_yNAE01w8",
@@ -224,7 +333,13 @@
     "category": "海岸",
     "channel": "樂遊金門",
     "source": "https://www.youtube.com/watch?v=uh_yNAE01w8",
-    "photo": "assets/photos/uh_yNAE01w8.webp"
+    "photo": "assets/photos/uh_yNAE01w8.webp",
+    "slug": "jiangong-islet",
+    "story": "金門金城南門外，浯江溪流到海邊，溪口坐落著一座小小的建功嶼。它也曾被叫作董嶼、珠嶼和鰲嶼。從金門本島望向烈嶼，這塊突出水面的陸地曾經是守望兩島之間海面的哨點。\n\n漲潮時，島和岸之間鋪滿海水。等潮位降下，一塊又一塊石板才逐漸露出來，連成通往小島的路。兩旁的灘地也跟著熱鬧起來，螃蟹穿過淺水，鳥兒低頭尋食，各自趕著這一段退潮的時間。",
+    "tip": "退潮前後，可以比較石板路兩旁的泥灘有多寬。若有鳥群覓食，留意牠們是否跟著水線移動。",
+    "landmark": "浯江溪口時隱時現的石板路",
+    "reference": "https://www.kinmen.travel/zh-tw/live-camera/1",
+    "uploadDate": "2022-04-22T01:41:08-07:00"
   },
   {
     "id": "0JpPVzxCxJM",
@@ -236,7 +351,13 @@
     "category": "人文",
     "channel": "馬祖國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=0JpPVzxCxJM",
-    "photo": "assets/photos/0JpPVzxCxJM.webp"
+    "photo": "assets/photos/0JpPVzxCxJM.webp",
+    "slug": "nangan-iron-fort",
+    "story": "馬祖南竿西南岸，一塊巨岩突出海面，四周都是海水。早年的守軍在岩石上修築鐵堡，把鋼筋混凝土工事和花崗岩接在一起。從海邊望去，得仔細分辨哪一道稜角是岩壁，哪一段是人築的牆。\n\n堡內的通道串起掩體和砲座，過去用來觀察海面的孔洞，將大海裁成一小幅一小幅的風景。登上高處的觀景平台，視野一下子放寬，這才看清浪頭從外海靠近，又沿著巨岩兩側分開的模樣。",
+    "tip": "日光斜照時，花崗岩表面的裂隙會留下細長陰影。找找筆直的牆線從哪裡接上不規則的岩岸。",
+    "landmark": "花崗岩裡藏著一座海堡",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2025-11-21T23:31:39-08:00"
   },
   {
     "id": "91PfFoqvuUk",
@@ -248,7 +369,13 @@
     "category": "城市",
     "channel": "遊桃園 Taoyuan Travel",
     "source": "https://www.youtube.com/watch?v=91PfFoqvuUk",
-    "photo": "assets/photos/91PfFoqvuUk.webp"
+    "photo": "assets/photos/91PfFoqvuUk.webp",
+    "slug": "taoyuan-airport",
+    "story": "搭機出發，從舷窗看出去，跑道旁的燈一盞接一盞往後退。換到桃園大園的跑道旁看，同一段加速滑行有了全貌。機頭開始上仰的時候，機身後方的輪子還貼著地面，過了一會兒整架飛機才升空。\n\n白天賞機，機尾上的顏色和圖案是認航空公司的好線索。等到夕陽把雲底照成橘色，再鮮豔的塗裝也可能只剩一道剪影。入夜後，遠方緩緩移動的亮點，又把目光帶回跑道。",
+    "tip": "黃昏若有班機起飛，試著分辨機頭抬起和主輪離地的兩個瞬間，再看機身如何越過天際線。",
+    "landmark": "在大園等一架飛機抬頭",
+    "reference": "https://travel.tycg.gov.tw/zh-tw/multimedia/live-camera/106",
+    "uploadDate": "2023-10-11T19:07:21-07:00"
   },
   {
     "id": "6HeYP46CMgg",
@@ -260,7 +387,13 @@
     "category": "山林",
     "channel": "陽明山國家公園管理處",
     "source": "https://www.youtube.com/watch?v=6HeYP46CMgg",
-    "photo": "assets/photos/6HeYP46CMgg.webp"
+    "photo": "assets/photos/6HeYP46CMgg.webp",
+    "slug": "qingtiangang",
+    "story": "擎天崗的草坡看起來平緩柔軟，底下卻是竹篙山當年流出的熔岩。熔岩冷卻後形成一片高起的平地，海拔約七百七十公尺。站在草原上，四周起伏的山稜格外分明。\n\n這片草原也記得北部農村養牛的日子。早年農家把耕牛送上山寄養，日治時期這裡還設過牧場，專門種植牧草供牛隻吃食。後來機械代替了牛力，部分水牛留在山上繁衍，至今仍在草坡間活動。",
+    "tip": "遇到多雲的日子，看看草坡上深綠的色塊會不會移動。有時候，山頭的陰影其實是一朵雲。",
+    "landmark": "熔岩流過的地方成了牧場",
+    "reference": "https://www.taiwan.nps.gov.tw/home/zh-tw/attractions/20967",
+    "uploadDate": "2026-06-04T23:30:38-07:00"
   },
   {
     "id": "JbYreNO6deY",
@@ -272,7 +405,13 @@
     "category": "海岸",
     "channel": "東北角及宜蘭海岸國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=JbYreNO6deY",
-    "photo": "assets/photos/JbYreNO6deY.webp"
+    "photo": "assets/photos/JbYreNO6deY.webp",
+    "slug": "waiao-beach",
+    "story": "外澳最鮮明的兩種顏色，在海水和沙灘交界的地方。烏石港旁這片海岸有一段細黑沙，白浪鋪上岸，退回去時留下一層水光，片刻之間，腳下的沙地也能映出天空。\n\n烏石港北邊的外澳服務區有一身醒目的黃，外形有人說像飛行傘，也有人覺得像艘船。坐在面海的窗邊，可以望向遠處的龜山島，再把目光往近處移，等著衝浪的人在下一道浪頭上站起來。",
+    "tip": "挑光線斜照沙灘的時候看。前一道浪退下去，下一道還沒到，濕沙上有短短幾秒能映出天色。",
+    "landmark": "外澳黑沙灘前的白色浪線",
+    "reference": "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=277&area=160%2C166&cat=&fromCnt=0&l=1&listid=106&p=1&q=",
+    "uploadDate": "2026-12-15T02:49:56-08:00"
   },
   {
     "id": "Bc6PX90YfrY",
@@ -284,7 +423,13 @@
     "category": "湖泊",
     "channel": "新北市觀光旅遊局 影像提供",
     "source": "https://www.youtube.com/watch?v=Bc6PX90YfrY",
-    "photo": "assets/photos/Bc6PX90YfrY.webp"
+    "photo": "assets/photos/Bc6PX90YfrY.webp",
+    "slug": "shiding-lake",
+    "story": "石碇永安里原是山間的小聚落。翡翠水庫興建後，湖水漫進一條條山谷，山脊末端露在水面上，從高處望去，就有了一座座小島散落湖中的錯覺。千島湖的名字，把這個角度記了下來。\n\n翠嵐平台附近還有另一種曲線。茶農順著坡度種茶，一排排茶樹繞過山頭，到了低處，換成湖水沿著山腳轉彎。有人從山形認出一隻鱷魚，也有人指著另一頭，說那裡伏著一尾土虱。",
+    "tip": "順著水邊找找窄長的山脊，看看哪一段像鱷魚的嘴。薄霧散去時，遠近的山頭會更容易分辨。",
+    "landmark": "千島湖裡藏著幾座山",
+    "reference": "https://newtaipei.travel/zh-tw/live-camera/21",
+    "uploadDate": "2026-09-17T20:18:45-07:00"
   },
   {
     "id": "YkIUZjVlhv4",
@@ -296,7 +441,13 @@
     "category": "山林",
     "channel": "遊桃園 Taoyuan Travel",
     "source": "https://www.youtube.com/watch?v=YkIUZjVlhv4",
-    "photo": "assets/photos/YkIUZjVlhv4.webp"
+    "photo": "assets/photos/YkIUZjVlhv4.webp",
+    "slug": "lala-mountain",
+    "story": "循著北橫公路來到桃園復興區的巴陵，路旁的拉拉山遊客中心，是許多人進山看巨木前停下來歇腳的地方。拉拉山的紅檜長在涼爽潮濕的霧林帶，還沒走進森林，從山谷間聚散的雲霧就能感受到這份濕氣。\n\n雲瀑最有意思的地方，在於雲也像水一樣會往低處流。雲團漫過兩座山頭之間的缺口，白色的前緣沿著山坡垂下來，有時還沒到谷底，就已經消散在樹林上方。",
+    "tip": "找兩座山頭之間較低的缺口，等一等看雲會停在稜線上，還是慢慢翻到這一側的山坡。",
+    "landmark": "北橫山口的白色雲瀑",
+    "reference": "https://travel.tycg.gov.tw/zh-tw/multimedia/live-camera/2",
+    "uploadDate": "2023-10-15T18:41:39-07:00"
   },
   {
     "id": "87vhu6N_AMg",
@@ -308,7 +459,13 @@
     "category": "海岸",
     "channel": "中央氣象署",
     "source": "https://www.youtube.com/watch?v=87vhu6N_AMg",
-    "photo": "assets/photos/87vhu6N_AMg.webp"
+    "photo": "assets/photos/87vhu6N_AMg.webp",
+    "slug": "nanliao-coast",
+    "story": "新竹市的海岸從北端的南寮一路往南，直到南港，長約十七公里。從南寮旅遊服務中心往海邊走，先經過放風箏的大草坪，再往前就是新竹漁港。這一小段路上，抬頭和低頭都找得到風的痕跡。\n\n草坪上，風箏線拉直了，手上的捲軸跟著轉。到了海邊，陣風吹過水面，把原本連成一片的天光揉成細碎的亮點。南寮還辦過風箏衝浪比賽，選手借著海風的力道，踩著板子躍出浪頭。",
+    "tip": "午後試著找一片反光的海面，看看細碎的波紋從哪一頭開始變密，又往哪個方向移動。",
+    "landmark": "從南寮出發的十七公里",
+    "reference": "https://tourism.hccg.gov.tw/about-city",
+    "uploadDate": "2026-12-08T23:10:37-08:00"
   },
   {
     "id": "AE1wiaqDZjw",
@@ -320,7 +477,13 @@
     "category": "湖泊",
     "channel": "交通部觀光署-參山風管處",
     "source": "https://www.youtube.com/watch?v=AE1wiaqDZjw",
-    "photo": "assets/photos/AE1wiaqDZjw.webp"
+    "photo": "assets/photos/AE1wiaqDZjw.webp",
+    "slug": "emei-lake",
+    "story": "峨眉的舊名叫月眉。峨眉溪在這裡繞了一個彎，河流內側的泥沙慢慢堆積，留下形似半輪月亮的河階。後來這個地方改稱峨眉，連今天大家熟悉的湖泊，也沿用了鄉名。\n\n峨眉湖還有一個正式的名字叫大埔水庫。從一九五六年動工算起，工程歷時約四年，一九六〇年完工。如今湖邊有一段約三公里半的步道，沿岸散步，可以隔著湖水找一找細茅埔那尊高大的彌勒佛。",
+    "tip": "微風停歇時，留心岸邊樹影和湖面的交界。再起一陣風，看看水裡的影子從哪一處先散開。",
+    "landmark": "峨眉湖畔有一道彎月",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2023-10-03T01:01:35-07:00"
   },
   {
     "id": "YcazXhwRf4g",
@@ -332,7 +495,13 @@
     "category": "山林",
     "channel": "國家森林遊樂區即時影像",
     "source": "https://www.youtube.com/watch?v=YcazXhwRf4g",
-    "photo": "assets/photos/YcazXhwRf4g.webp"
+    "photo": "assets/photos/YcazXhwRf4g.webp",
+    "slug": "taipingshan",
+    "story": "宜蘭太平山的海拔約兩千公尺。這裡從一九一五年起發展林業，到了一九八三年轉型為森林遊樂區。山林裡仍留著見晴一帶的鐵道遺跡，還有一段會載著旅人穿過樹林的老路線。\n\n大家熟悉的蹦蹦車，前身是太平山森林鐵路的茂興線。從太平山莊到茂興站，短短三公里，沿途有林蔭也有開闊的山景。山上起霧時，遠處的稜線漸漸淡去，近處的一枝一葉反倒清楚了。",
+    "tip": "山區起霧時先看近處的樹冠，等樹梢背後逐漸透出另一層較淡的山色，就知道霧正在變薄。",
+    "landmark": "蹦蹦車駛進太平山的霧",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-03-03T06:25:39-08:00"
   },
   {
     "id": "pGZ9b29W9eg",
@@ -344,7 +513,13 @@
     "category": "海岸",
     "channel": "東北角及宜蘭海岸國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=pGZ9b29W9eg",
-    "photo": "assets/photos/pGZ9b29W9eg.webp"
+    "photo": "assets/photos/pGZ9b29W9eg.webp",
+    "slug": "yongzhen",
+    "story": "從外澳沿著宜蘭海岸往南，到了壯圍的永鎮，龜山島還在海上，輪廓卻換了角度。永鎮濱海驛站坐落在台二線和濱海自行車道旁，騎車的人可以在這裡停下來，到三樓觀景平台望向太平洋。\n\n宜蘭人把這片海上的日出叫作龜山朝日。天還沒亮透，島身先在漸白的天色裡顯出一整片深色剪影。至於太陽從島的哪一側升起，得看季節，也得看你站在海岸的哪一段。",
+    "tip": "清晨看完永鎮，再切到北邊的外澳沙灘。兩邊若都看得見龜山島，可以比一比島身的角度。",
+    "landmark": "在壯圍等龜山島的第一道光",
+    "reference": "https://www.taiwan.net.tw/m1.aspx?id=A12-00673&sNo=0001106",
+    "uploadDate": "2026-10-25T05:11:23-07:00"
   },
   {
     "id": "215ahZ_0rTg",
@@ -356,7 +531,13 @@
     "category": "人文",
     "channel": "台北觀光即時影像",
     "source": "https://www.youtube.com/watch?v=215ahZ_0rTg",
-    "photo": "assets/photos/215ahZ_0rTg.webp"
+    "photo": "assets/photos/215ahZ_0rTg.webp",
+    "slug": "zhinan-temple",
+    "story": "木柵人說的仙公廟，指的是指南山麓的指南宮。這座廟始建於清光緒十六年，主祀呂洞賓。殿宇順著山坡分布，長廊在其間穿行，要把各座大殿走一遍，得預留一點爬坡的時間。\n\n指南宮的屋頂值得單獨看一回。銅瓦鋪成起伏的斜面，凌霄寶殿的屋脊上還有雲朵和走獸。退到遠處，這些精細的裝飾漸漸看不清了，屋簷向上揚起的弧度，卻從滿山的樹冠裡露了出來。",
+    "tip": "早晨或午後的斜光最適合看屋頂。若殿宇入鏡，留意成排的瓦面和屋簷下方陰影的深淺。",
+    "landmark": "指南山麓的銅瓦與樹海",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2024-03-27T01:21:43-07:00"
   },
   {
     "id": "XUWjAsajKXg",
@@ -368,7 +549,13 @@
     "category": "人文",
     "channel": "遊桃園 Taoyuan Travel",
     "source": "https://www.youtube.com/watch?v=XUWjAsajKXg",
-    "photo": "assets/photos/XUWjAsajKXg.webp"
+    "photo": "assets/photos/XUWjAsajKXg.webp",
+    "slug": "daxi-old-street",
+    "story": "今天逛大溪老街，手上常多了一袋豆干。百多年前，沿大漢溪運到這座內陸港口的貨物，還有茶葉、樟腦和木材。河運興盛的時候，和平路、中央路和中山路一帶聚集了數百家商店與洋行。\n\n一九一九年，大溪進行市街改正，街屋立面換上當時流行的仿巴洛克式裝飾。抬頭看店面上方的山牆，有的輪廓圓潤，有的轉折分明，浮雕隨著日光投下細細的影子，隔壁兩家又各有不同。",
+    "tip": "把目光從街上的招牌往上移一層，沿著屋頂的邊線看過去，試著比較相鄰兩戶山牆的曲線。",
+    "landmark": "大漢溪的生意寫在山牆上",
+    "reference": "https://travel.tycg.gov.tw/zh-tw/event/taoyuan-walker/3008",
+    "uploadDate": "2023-10-15T18:55:08-07:00"
   },
   {
     "id": "tD_a03trUvE",
@@ -380,7 +567,13 @@
     "category": "海岸",
     "channel": "遊桃園 Taoyuan Travel",
     "source": "https://www.youtube.com/watch?v=tD_a03trUvE",
-    "photo": "assets/photos/tD_a03trUvE.webp"
+    "photo": "assets/photos/tD_a03trUvE.webp",
+    "slug": "yongan-harbor",
+    "story": "新屋的社子溪流到海邊，遇上了舊稱崁頭屋港的永安漁港。港邊有一隻特別大的龍蝦，原來是觀光漁市的建築造型。走近些，還能找到兩道透明的螺旋梯，沿著弧線一圈圈往上繞。\n\n想看港口換個模樣，可以從附近的綠色隧道騎車過來，留到傍晚再走。橫跨港區的永安觀海橋亮起燈來，橋身在上方畫出清楚的線條，水裡也多了一座隨著波浪輕輕搖晃的橋。",
+    "tip": "日落前後若看見觀海橋，等到橋燈亮起再比一比，橋上的光和水裡的光，哪一道顏色更深？",
+    "landmark": "社子溪出海口的龍蝦漁市",
+    "reference": "https://travel.tycg.gov.tw/zh-tw/multimedia/live-camera/45",
+    "uploadDate": "2021-06-08T23:00:52-07:00"
   },
   {
     "id": "neaiCec1kec",
@@ -392,7 +585,13 @@
     "category": "山林",
     "channel": "遊桃園 Taoyuan Travel",
     "source": "https://www.youtube.com/watch?v=neaiCec1kec",
-    "photo": "assets/photos/neaiCec1kec.webp"
+    "photo": "assets/photos/neaiCec1kec.webp",
+    "slug": "xiaowulai-skywalk",
+    "story": "到桃園復興區的小烏來看瀑布，可以先在寰宇平台遠望，再換到天空步道，從高處往溪谷裡看。同一條溪流，遠看是一道嵌在青山裡的白線，靠近水流翻下岩面的地方，才看得清水花如何四散。\n\n天空步道從崖邊往外伸出十一公尺，腳下鋪著透明的強化玻璃，平台距離瀑布底部約七十公尺。站在廊道上，視線可以越過護欄看遠處的山，也可以落在鞋尖旁邊，隔著玻璃往下找溪水的去向。",
+    "tip": "日光照進溪谷時，試著分辨瀑布上緣和下方水花的顏色，霧氣最細的地方偶爾會透出彩虹。",
+    "landmark": "在小烏來瀑布上方看溪水",
+    "reference": "https://travel.tycg.gov.tw/zh-tw/multimedia/live-camera/13",
+    "uploadDate": "2023-10-15T18:45:24-07:00"
   },
   {
     "id": "2KDE860OW_A",
@@ -404,7 +603,13 @@
     "category": "山林",
     "channel": "雪霸國家公園 Shei-Pa National Park",
     "source": "https://www.youtube.com/watch?v=2KDE860OW_A",
-    "photo": "assets/photos/2KDE860OW_A.webp"
+    "photo": "assets/photos/2KDE860OW_A.webp",
+    "slug": "xuejian",
+    "landmark": "從闊葉林的縫隙望見聖稜線",
+    "story": "從苗栗泰安的梅園部落往山裡走，司馬限林道經過二本松，一路通往海拔約一千八百七十公尺的雪見。沿途的地名各藏著一段往事。二本松就得名於日治時期駐在所前的兩棵松樹。\n\n進了雪見，近處是中海拔的闊葉林，遠處則有雪山山脈的聖稜線。兩者之間還隔了一道深深的大安溪谷。一旦霧從山谷漫上來，遠山的輪廓便會一層一層淡去，只留下身旁的樹。",
+    "tip": "等霧氣稍退，挑一處樹梢間的空隙看遠方。隔幾分鐘再看一次，試著數出山稜有幾層。",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2025-08-03T19:37:36-07:00"
   },
   {
     "id": "uFWjCr5YbUg",
@@ -416,7 +621,13 @@
     "category": "山林",
     "channel": "雪霸國家公園 Shei-Pa National Park",
     "source": "https://www.youtube.com/watch?v=uFWjCr5YbUg",
-    "photo": "assets/photos/uFWjCr5YbUg.webp"
+    "photo": "assets/photos/uFWjCr5YbUg.webp",
+    "slug": "wenshui",
+    "landmark": "穿窿圳流進雪霸山腳的池塘",
+    "story": "認識雪霸，可以先從山腳下的一池水開始。汶水遊客中心坐落在苗栗大湖，位置還在國家公園界線之外。沿著戶外步道走，林蔭下的生態池引入了附近穿窿圳的水。\n\n池面平靜，水底卻有一場爭奪棲地的拉鋸。雪霸的調查團隊曾在這裡記錄到十六種水生動物，也發現外來魚種相當強勢。為了替原生的纓口臺鰍和中華花鰍留出空間，民眾也加入了移除外來魚種的行列。",
+    "tip": "在光線斜照的時候看看樹蔭邊緣。微風一吹，葉隙透下的亮點會忽聚忽散，水面上的倒影也跟著變形。",
+    "reference": "https://www.spnp.gov.tw/ch/specialreport/latest-news/3733",
+    "uploadDate": "2026-07-15T20:46:18-07:00"
   },
   {
     "id": "Ma4jFAs3lYw",
@@ -428,7 +639,13 @@
     "category": "山林",
     "channel": "國家森林遊樂區即時影像",
     "source": "https://www.youtube.com/watch?v=Ma4jFAs3lYw",
-    "photo": "assets/photos/Ma4jFAs3lYw.webp"
+    "photo": "assets/photos/Ma4jFAs3lYw.webp",
+    "slug": "basianshan",
+    "landmark": "八千日尺高的舊林場",
+    "story": "八仙山的名字，得拿從前的尺來量。日治時期人們估算這座山約有八千日尺高，便借了日語裡「八千」的諧音，寫成「八仙」。這座海拔二千三百六十六公尺的山，也是谷關七雄裡最高的一座。\n\n從一九一五年到一九六三年，山裡有近半世紀的伐木歲月。運材的森林鐵道已經拆除，林間還留著索道頭和學校遺址。仔細看那排列整齊的人工林，也能找出當年人們在山上工作的痕跡。",
+    "tip": "留意陽光照進林子時，樹幹在地面拉出的長影。從間距和排列猜猜，哪幾棵樹可能是當年一起種下的？",
+    "reference": "https://recreation.forest.gov.tw/Forest/RA?typ_id=0300002",
+    "uploadDate": "2026-03-03T06:26:15-08:00"
   },
   {
     "id": "MsQy9yCNjOc",
@@ -440,7 +657,13 @@
     "category": "山林",
     "channel": "FMCATV",
     "source": "https://www.youtube.com/watch?v=MsQy9yCNjOc",
-    "photo": "assets/photos/MsQy9yCNjOc.webp"
+    "photo": "assets/photos/MsQy9yCNjOc.webp",
+    "slug": "wuling-salmon",
+    "landmark": "認出鮭魚身上的橢圓斑",
+    "story": "武陵農場的七家灣溪一帶，住著一群終生留在高山溪流裡的鮭魚。這支鏡頭放進復育池裡，讓人從魚的高度觀察臺灣櫻花鉤吻鮭。牠們游近時，身側一列深褐色的橢圓斑，正是辨認牠們的線索。\n\n名字裡的「鉤吻」卻得挑時候看。到了秋天的繁殖季，成熟雄魚的下顎逐漸拉長、變厚，末端向上彎成鉤狀。雌魚沒有這個特徵。即使是同一池鮭魚，側臉也未必長得一樣。",
+    "tip": "先選一尾側身游過的魚，數數牠的橢圓斑。十月到十一月間，還可以比較幾尾成魚下顎的形狀。",
+    "reference": "https://www.spnp.gov.tw/ch/titlelist/salmon-origin/126",
+    "uploadDate": "2025-02-12T17:33:20-08:00"
   },
   {
     "id": "cVxpg5d_D58",
@@ -452,7 +675,13 @@
     "category": "湖泊",
     "channel": "慈恩塔",
     "source": "https://www.youtube.com/watch?v=cVxpg5d_D58",
-    "photo": "assets/photos/cVxpg5d_D58.webp"
+    "photo": "assets/photos/cVxpg5d_D58.webp",
+    "slug": "cien-pagoda",
+    "landmark": "在海拔一千公尺讀日月潭",
+    "story": "日月潭畔的沙巴蘭山高九百五十四公尺，山頂再加一座約四十六公尺的慈恩塔，剛好湊成海拔一千公尺。這座一九七一年落成的塔，是蔣中正為了紀念母親王太夫人而建。\n\n通往塔前的石階約七百公尺長，每走一百公尺，就有刻在腳邊的數字提醒進度。到了高處，把目光沿著湖岸繞一圈，東北側的水域寬廣，西南側逐漸收成彎弧，正好用來辨認地名裡的日與月。",
+    "tip": "晴天試著找伸入湖中的涵碧半島，再分辨遠近兩段岸線。山影落在水面時，岸邊的彎折會更有層次。",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-07-19T17:23:42-07:00"
   },
   {
     "id": "WPyTRZKGgNk",
@@ -464,7 +693,13 @@
     "category": "山林",
     "channel": "臺北天文館YT",
     "source": "https://www.youtube.com/watch?v=WPyTRZKGgNk",
-    "photo": "assets/photos/WPyTRZKGgNk.webp"
+    "photo": "assets/photos/WPyTRZKGgNk.webp",
+    "slug": "yuanfeng-sky",
+    "landmark": "把整片夜空收進一個圓",
+    "story": "鳶峰坐落在海拔約二千七百五十公尺的合歡山區。這裡設有觀星平台，也是臺灣第一座獲國際認證的暗空公園的一部分。臺北天文館把全天域攝影機架在遊客中心，白天看雲，入夜後就能守著星光。\n\n看全天域影像時，可以先想像自己仰躺在山上。圓心對著頭頂，越接近圓周，視線就越靠近地平線。偶爾有一角星光漸暗，過一陣子又亮回來，值得看看有沒有一片薄雲正緩緩越過頭頂。",
+    "tip": "挑月亮還沒升起的晴夜，認一組靠得很近的亮星。隔半小時回來，以圓周的山影為準，看看它們移了多遠。",
+    "reference": "https://travel.nantou.gov.tw/attractions/yuanfeng-observation-deck/",
+    "uploadDate": "2026-12-12T18:04:08-08:00"
   },
   {
     "id": "bsmxwRLdB3k",
@@ -476,7 +711,13 @@
     "category": "海岸",
     "channel": "愛玩彰化 Changhua Travels",
     "source": "https://www.youtube.com/watch?v=bsmxwRLdB3k",
-    "photo": "assets/photos/bsmxwRLdB3k.webp"
+    "photo": "assets/photos/bsmxwRLdB3k.webp",
+    "slug": "wanggong-port",
+    "landmark": "黑白燈塔下的王功漁火",
+    "story": "沿台十七線靠近彰化芳苑，認出黑白直條紋的八角形燈塔，就到了王功漁港一帶。燈塔旁的海岸隨潮汐改變模樣。水退時露出大片泥灘，招潮蟹和彈塗魚在上頭活動，等潮水回來，舢舨又能載著鮮蚵入港。\n\n港口南側還有一座以地名諧音取名的「王者之弓」橋。鋼造的橋身跨過水面，白色曲線從平坦的海岸突出來。天色漸暗時，這道弧線和遠方筆直的燈塔，正好是辨認港區方位的兩個記號。",
+    "tip": "傍晚先別急著找太陽。看看潮水在泥灘上留下哪些窄窄的水路，夕光打低時，這些細線往往先亮起來。",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-04-09T21:31:38-07:00"
   },
   {
     "id": "xwBG32yOwtQ",
@@ -487,7 +728,13 @@
     "lng": 120.45642,
     "category": "海岸",
     "channel": "愛玩彰化 Changhua Travels",
-    "source": "https://www.youtube.com/watch?v=xwBG32yOwtQ"
+    "source": "https://www.youtube.com/watch?v=xwBG32yOwtQ",
+    "slug": "white-dolphin-house",
+    "landmark": "慶安水道旁躍起的白牆",
+    "story": "在彰化伸港，順著大肚溪出海口附近的慶安水道走，草坡旁有一道白色的牆面，沿著水岸起伏。這是彰化縣自然生態教育中心。從對岸看，建築的弧度讓人聯想到海豚躍出水面的姿態，因此有了「白色海豚屋」的暱稱。\n\n這個名字也提醒人們往海的方向看。白海豚棲息在臺灣西岸近海，靠岸的河口溼地則有招潮蟹和水鳥活動。隔著一道堤岸，從水道、泥灘到近海，各有不同的住客。",
+    "tip": "陽光偏斜時，找一找白牆上從亮白轉成淺灰的地方。若水面風小，還能對照倒影裡的弧線彎向哪一邊。",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-06-03T00:26:14-07:00"
   },
   {
     "id": "Geo48day-7s",
@@ -499,7 +746,13 @@
     "category": "人文",
     "channel": "雲林縣政府",
     "source": "https://www.youtube.com/watch?v=Geo48day-7s",
-    "photo": "assets/photos/Geo48day-7s.webp"
+    "photo": "assets/photos/Geo48day-7s.webp",
+    "slug": "beigang-chaotian-temple",
+    "landmark": "沿著三對龍柱走過北港",
+    "story": "北港朝天宮有三對不同年代的龍柱，從廟門往裡走，越走越早。前殿的龍紋繁密，正殿前的拜亭裡，龍身繞著八角柱向上盤。走到觀音殿，柱上刻著乾隆四十年，也就是一七七五年。\n\n廟裡的石雕留下了幾代匠師的手藝，廟外也有一年一度的傳承。每逢農曆三月十九、二十，北港迓媽祖的隊伍走上街頭。平日香客往來的廟埕，這時最適合看各路藝陣如何集結、轉身和出發。",
+    "tip": "試試全景畫面，先轉向廟門看屋脊的曲線，再回頭望向街道，看看進香的人潮是從哪些路口匯進廟埕。",
+    "reference": "https://taiwangods.moi.gov.tw/html/Cultural/3_0011.aspx?i=23",
+    "uploadDate": "2026-04-09T20:09:54-07:00"
   },
   {
     "id": "NA1hVcVgv74",
@@ -511,7 +764,13 @@
     "category": "人文",
     "channel": "雲林縣政府",
     "source": "https://www.youtube.com/watch?v=NA1hVcVgv74",
-    "photo": "assets/photos/NA1hVcVgv74.webp"
+    "photo": "assets/photos/NA1hVcVgv74.webp",
+    "slug": "shiliu-station",
+    "landmark": "曾替鐵道送碎石的小站",
+    "story": "鐵軌底下一顆顆有稜有角的碎石，鐵路上叫作道碴。雲林斗六的石榴車站，曾經肩負把這些石頭送往全臺的任務。小站早在一九〇五年就已經開業，當時的站名是「石榴班驛」。\n\n車站的年紀比眼前的木造站房還大。站房與一旁的職員宿舍都建於戰後初期，後來一同登錄為雲林縣歷史建築。如今石榴是縱貫線上的招呼站，在等一班區間車的空檔，還能看出過去鐵路員工在站旁生活的痕跡。",
+    "tip": "有列車接近時，把全景視角順著鐵道轉過去。比較停靠與直接通過的班次，看看哪一刻開始察覺車速有別。",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2025-10-21T18:12:35-07:00"
   },
   {
     "id": "8_RZD30OdM4",
@@ -522,7 +781,13 @@
     "lng": 120.47581,
     "category": "山林",
     "channel": "客家委員會",
-    "source": "https://www.youtube.com/watch?v=8_RZD30OdM4"
+    "source": "https://www.youtube.com/watch?v=8_RZD30OdM4",
+    "slug": "chiayi-happy-hill",
+    "landmark": "桐花落在烤麵包的山丘",
+    "story": "嘉義市東區的東義路轉進小巷，山坡上有一座種著油桐的花園。每到四月前後，幸福山丘最引人停步的地方有兩處。一處在枝頭，白花從綠葉間探出來。另一處在腳邊，剛落下的花朵還保有完整的形狀。\n\n即使錯過花期，這裡仍有另一種讓人上山的香氣。園子的主人在山丘上揉麵、烤吐司，也親手沖煮咖啡。花季以外再回來看同一片樹蔭，反倒容易看出枝條如何交錯，陽光又從哪裡照進花園。",
+    "tip": "四月若遇上花開，挑微風過後的幾分鐘，從枝葉的空隙往下看，一朵白花落到草地上要轉幾圈？",
+    "reference": "https://romantichakka.hakka.gov.tw/attraction/Spot?a=928&cate=901&dist=&fromlist=1&id=1055&p=21&q=",
+    "uploadDate": "2026-12-13T16:46:15-08:00"
   },
   {
     "id": "TrWoNJ-wcq8",
@@ -534,7 +799,13 @@
     "category": "海岸",
     "channel": "嘉義縣文化觀光局",
     "source": "https://www.youtube.com/watch?v=TrWoNJ-wcq8",
-    "photo": "assets/photos/TrWoNJ-wcq8.webp"
+    "photo": "assets/photos/TrWoNJ-wcq8.webp",
+    "slug": "dongshi-wharf",
+    "landmark": "拍賣聲歇了再去海堤看夕陽",
+    "story": "嘉義東石的午後，先從漁獲拍賣熱鬧起來。走過碼頭旁一整排彩色小屋，沿著海堤的木棧道往外走，視野漸漸從商店街轉向臺灣海峽。這段路上，買魚的人和等夕陽的人會在港邊碰頭。\n\n走到臨海的平台，眼前的海面很寬，偶爾一艘觀光漁筏駛過，才讓人看出水面上有多少層波紋。日頭靠近海平線時，水上的反光有時會拉得很長。等到太陽下山，再回頭看彩色小屋，或許屋頂的輪廓還留著一點天光。",
+    "tip": "日落前後，試著把全景畫面從海面慢慢轉向港內，對照西邊的晚霞和背光的港區，各自還留著什麼顏色。",
+    "reference": "https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/35",
+    "uploadDate": "2025-10-21T17:55:42-07:00"
   },
   {
     "id": "dY2cRNr5Buw",
@@ -546,7 +817,13 @@
     "category": "山林",
     "channel": "阿里山國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=dY2cRNr5Buw",
-    "photo": "assets/photos/dY2cRNr5Buw.webp"
+    "photo": "assets/photos/dY2cRNr5Buw.webp",
+    "slug": "taiping-sky-bridge",
+    "landmark": "三十六彎上方的一道弧線",
+    "story": "從梅山市區沿著三十六彎上太平村，車子在山腰反覆折返。到了海拔約一千公尺，下車走上太平雲梯，兩百八十一公尺長的吊橋就從太平山這頭，直接跨到龜山那一頭。\n\n同一段山坡，從橋上往下看，才容易把剛才走過的一個個髮夾彎連起來。出了吊橋還有另一種走法，接上雲之南道，沿著山腰穿過一排排茶樹，回頭望向太平村。橋面、彎道和茶園，各自畫出不同的曲線。",
+    "tip": "有霧的午後，盯著吊橋遠端的山頭看。霧來時橋身像是縮短了，等它散開，再找找橋的另一端落在哪裡。",
+    "reference": "https://www.ali-nsa.net/zh-tw/attractions/detail/263",
+    "uploadDate": "2021-07-08T18:14:27-07:00"
   },
   {
     "id": "B6eki-0-w0g",
@@ -558,7 +835,13 @@
     "category": "人文",
     "channel": "阿里山國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=B6eki-0-w0g",
-    "photo": "assets/photos/B6eki-0-w0g.webp"
+    "photo": "assets/photos/B6eki-0-w0g.webp",
+    "slug": "fenqihu",
+    "landmark": "火車加水的時候，乘客吃便當",
+    "story": "阿里山林業鐵路還靠蒸汽機車爬坡的年代，列車到了奮起湖，得停下來添水、加煤。站旁設有機關車庫，還有一種專替火車注水的設備，長長的出水管像鶴頸，鐵路人叫它「水鶴」。\n\n火車補給的空檔，也成了山城做生意的好時機。小販沿著車窗兜售吃食，旅客趁停車填飽肚子，奮起湖的鐵路便當就這樣出了名。今天從車站走進老街，店家依著山勢排開，轉個彎又是一段高低起伏的窄巷。",
+    "tip": "選一班小火車預計到站的時候，觀察山城裡的行人多往哪裡走，過一刻鐘再看看人潮有什麼變化。",
+    "reference": "https://afrch.forest.gov.tw/0000525",
+    "uploadDate": "2025-02-02T17:18:20-08:00"
   },
   {
     "id": "V89we9N3ZuU",
@@ -570,7 +853,13 @@
     "category": "海岸",
     "channel": "GoOcean海洋遊憩風險資訊",
     "source": "https://www.youtube.com/watch?v=V89we9N3ZuU",
-    "photo": "assets/photos/V89we9N3ZuU.webp"
+    "photo": "assets/photos/V89we9N3ZuU.webp",
+    "slug": "anping-sunset-platform",
+    "story": "安平海邊有一座三角形的平台，兩旁各有一片防風林。從林間走出來，視線一下子從近處的枝葉跳到遠處的海平線。下午有人帶孩子到沙灘挖沙，有人趁著海風吹起，把風箏放到樹梢以上。\n\n在觀夕平台等日落，可以把時間留給太陽沉下去之後的幾分鐘。碰上西邊雲層厚，太陽也許早就藏了起來，雲底卻還留著幾道橙光。沙灘上剛被海水抹平的地方，也會短暫映出同一片天空。",
+    "tip": "傍晚先認出最亮的一道雲縫，再往海面找它的倒影。浪一過，連成一片的光就會散成碎點。",
+    "landmark": "防風林開口處的安平夕照",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-03-19T19:02:46-07:00"
   },
   {
     "id": "uCXgNUJO9e8",
@@ -582,7 +871,13 @@
     "category": "海岸",
     "channel": "水利署水利防災組",
     "source": "https://www.youtube.com/watch?v=uCXgNUJO9e8",
-    "photo": "assets/photos/uCXgNUJO9e8.webp"
+    "photo": "assets/photos/uCXgNUJO9e8.webp",
+    "slug": "tainan-gold-coast",
+    "story": "臺南市南區的黃金海岸往南接近高雄茄萣。從安平漁光島一路向南，沙岸綿延近五公里，讓人有足夠的地方散步、踏浪，或拉著風箏線在海風裡跑上一段。\n\n黃金海岸的名字，說的是一天裡短短一段光景。斜陽照在沙灘上，退去的浪花留下一層薄水，把平日不太起眼的沙面照得金亮。等到太陽落下，沿岸的燈陸續接手，白天的散步路線又成了朋友晚上碰面的地方。",
+    "tip": "選一個有斜陽的下午，對比乾沙和濕沙的顏色。每回浪頭退去，都有一小段沙面特別亮。",
+    "landmark": "潮水替沙灘鍍上一層金",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2024-08-20T04:55:38-07:00"
   },
   {
     "id": "BnPoNatG-HE",
@@ -593,7 +888,13 @@
     "lng": 120.29645,
     "category": "湖泊",
     "channel": "高雄旅遊網",
-    "source": "https://www.youtube.com/watch?v=BnPoNatG-HE"
+    "source": "https://www.youtube.com/watch?v=BnPoNatG-HE",
+    "slug": "lotus-pond",
+    "story": "左營蓮池潭邊，龍虎塔成雙站在水岸，春秋閣也臨水而建。沿著潭邊散步，廟宇的屋簷在視線裡前後交疊，停下腳步往水面一看，又多了一排倒過來的建築。微風吹過，先模糊的往往是塔尖。\n\n夏天是蓮花的季節，靠近岸邊有大片翠綠的葉子。再往潭心走，立槳和滑水帶來另一種熱鬧。到了秋天，左營萬年季又把人群帶回廟埕，同一座潭也跟著地方的節慶換了模樣。",
+    "tip": "風小時留意塔身的倒影，再等一圈水紋穿過。哪怕只是一道細波，也能讓直立的線條彎曲。",
+    "landmark": "左營廟宇在水面上相遇",
+    "reference": "https://khh.travel/zh-tw/live-camera/",
+    "uploadDate": "2024-01-30T06:33:22-08:00"
   },
   {
     "id": "ka7FV0sCvxQ",
@@ -604,7 +905,13 @@
     "lng": 120.26661,
     "category": "海岸",
     "channel": "高雄旅遊網",
-    "source": "https://www.youtube.com/watch?v=ka7FV0sCvxQ"
+    "source": "https://www.youtube.com/watch?v=ka7FV0sCvxQ",
+    "slug": "cijin-beach",
+    "story": "在高雄，旗津海水浴場最有辨識度的顏色是黑色。細軟的深色沙灘碰上白浪，水線的每一次進退都特別清楚。夏日午後，有人到海邊玩水，也有人沿著觀海步道慢慢走，把海風一路帶在身旁。\n\n想看旗津的沙灘換顏色，就等太陽低一些。濕透的黑沙一面吸著水，一面映著天光，從側面看，亮的地方甚至比海面還醒目。等下一波浪捲來，細白的泡沫又重新畫出岸邊的弧線。",
+    "tip": "傍晚把視線放在白浪與黑沙交界的地方。幾波浪之後，比較一下最遠的水痕留在哪裡。",
+    "landmark": "白浪退去後的旗津黑沙",
+    "reference": "https://khh.travel/zh-tw/live-camera/",
+    "uploadDate": "2022-10-10T18:34:20-07:00"
   },
   {
     "id": "nDxJ7sWfG_E",
@@ -615,7 +922,13 @@
     "lng": 120.28254,
     "category": "城市",
     "channel": "棧貳庫KW2",
-    "source": "https://www.youtube.com/watch?v=nDxJ7sWfG_E"
+    "source": "https://www.youtube.com/watch?v=nDxJ7sWfG_E",
+    "slug": "great-harbor-bridge",
+    "story": "從駁二藝術特區往棧貳庫走，橫跨第三船渠的大港橋讓散步的人可以直接抄近路，騎單車來也能下車牽行。白色橋身貼近水面，從碼頭上望去，很難想像這麼長的一段路竟然會移動。\n\n遇上開合秀，先看橋的兩端。橋身沿著水平方向旋轉，橋頭緩緩離開原本接合的岸邊，水面就多出一道讓船通行的空間。等橋轉回原位，行人再次穿越港灣，方才分開的兩岸又接成了一條路。",
+    "tip": "想看橋轉動，可在下午三點前後留意橋頭和岸邊的距離，實際開合仍以港區當天公告為準。",
+    "landmark": "轉個方向就能讓船的大港橋",
+    "reference": "https://khh.travel/zh-tw/attractions/detail/1147/",
+    "uploadDate": "2026-06-17T18:31:27-07:00"
   },
   {
     "id": "7WOJMh_eSfY",
@@ -626,7 +939,13 @@
     "lng": 120.82296,
     "category": "海岸",
     "channel": "墾丁國家公園",
-    "source": "https://www.youtube.com/watch?v=7WOJMh_eSfY"
+    "source": "https://www.youtube.com/watch?v=7WOJMh_eSfY",
+    "slug": "sail-rock-beach",
+    "story": "沿著恆春半島的海岸來到船帆石沙灘，海邊有一塊高約十八公尺的珊瑚礁岩。遠遠看去，岩石斜起的輪廓像一艘正要啟航的帆船，這面始終停在岸邊的石帆，就成了當地的地名。\n\n更有趣的是，它真的移動過。這塊巨岩原在附近的臺地上，後來滾落到海邊。由於岩質比周圍較早隆起的珊瑚礁堅硬，經年承受海浪沖刷，仍然在礁岸前方留下這麼鮮明的身影。",
+    "tip": "逆光時看岩石外緣，順光時看岩面凹凸的陰影。換個時段，試試自己能認出幾種不同的輪廓。",
+    "landmark": "一面從臺地滾落的石帆",
+    "reference": "https://www.dbnsa.gov.tw/zh-tw/attraction/AttractionPage?a=188",
+    "uploadDate": "2025-12-21T17:05:45-08:00"
   },
   {
     "id": "l0MykkrTvo4",
@@ -637,7 +956,13 @@
     "lng": 120.7935,
     "category": "人文",
     "channel": "墾丁國家公園",
-    "source": "https://www.youtube.com/watch?v=l0MykkrTvo4"
+    "source": "https://www.youtube.com/watch?v=l0MykkrTvo4",
+    "slug": "kenting-main-street",
+    "story": "從通往墾丁國家森林遊樂區的牌樓開始，沿著墾丁路走，就是旅人熟悉的墾丁大街。這段路也是台26線的一部分，白天來往的車子沿著公路穿過商圈，往半島更南邊的海岸去。\n\n太陽下山以後，路旁開始有烤鮮蚵和串燒的香氣，攤車一盞接一盞亮燈，還有人停下腳步打彈珠。白天走幾步就經過的店門口，到了晚上常常成為一群人商量下一攤吃什麼的地方。",
+    "tip": "選在傍晚和天黑後各看一次。留意街邊燈牌、攤車和行人出現的位置，看看夜市從哪裡開始。",
+    "landmark": "牌樓下的墾丁入夜了",
+    "reference": "https://www.tad.gov.tw/m1.aspx?sNo=0042291&uid=58",
+    "uploadDate": "2025-10-23T00:15:07-07:00"
   },
   {
     "id": "-KQE12zWVbc",
@@ -648,7 +973,13 @@
     "lng": 120.37307,
     "category": "海岸",
     "channel": "大鵬灣國家風景區管理處",
-    "source": "https://www.youtube.com/watch?v=-KQE12zWVbc"
+    "source": "https://www.youtube.com/watch?v=-KQE12zWVbc",
+    "slug": "liuqiu-wanghai-pavilion",
+    "story": "小琉球的望海亭就在美人洞景區，從高處朝外看是寬闊的海，低頭看腳下，卻是一塊塊凹凸不平的珊瑚礁岩。海邊步道時而穿過岩洞，時而繞到開闊的崖邊，一小段路就能換好幾次視野。\n\n這片岩岸還藏著更小的世界。草叢間有陸蟹活動，靠海的礁石旁也有背著螺殼的寄居蟹。把視線放回遠處，海面由明轉暗的大片色塊，有時只是一朵雲從島的上空經過。",
+    "tip": "晴天有雲時，找找近岸到外海之間的深淺界線。若有一整片暗色慢慢移動，很可能就是雲影。",
+    "landmark": "美人洞上方的一片海",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-05-24T09:04:23-07:00"
   },
   {
     "id": "aaKOV4qkDHw",
@@ -660,7 +991,13 @@
     "category": "湖泊",
     "channel": "花東縱谷國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=aaKOV4qkDHw",
-    "photo": "assets/photos/aaKOV4qkDHw.webp"
+    "photo": "assets/photos/aaKOV4qkDHw.webp",
+    "slug": "liyu-lake",
+    "story": "花蓮壽豐鄉的鯉魚潭，名字來自東岸的鯉魚山。沿著環潭步道繞行，山一下子緊貼身旁，一下子又隔著整片水面。潭南靠近池南森林遊樂區，往潭北則能接著去翡翠谷一帶。\n\n湖面平靜的時候，山影幾乎能一路延伸到腳邊。有人划著立槳經過，槳葉入水處先開出一個小圓，板尾才拖出兩道長長的水紋。等最後一圈漣漪散去，剛才被切開的山稜又慢慢合在一起。",
+    "tip": "挑風小的清晨看水面。要是有遊船或立槳經過，可以從波紋張開的方向，回頭找它划過的路。",
+    "landmark": "一座山借給湖的名字",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2025-02-24T22:36:39-08:00"
   },
   {
     "id": "5GTFLN9gZrc",
@@ -672,7 +1009,13 @@
     "category": "山林",
     "channel": "花東縱谷國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=5GTFLN9gZrc",
-    "photo": "assets/photos/5GTFLN9gZrc.webp"
+    "photo": "assets/photos/5GTFLN9gZrc.webp",
+    "slug": "chike-mountain",
+    "story": "赤科山的名字留住了玉里山上曾經盛產的赤科樹。後來有人到這裡開墾，先種玉米、花生，再慢慢換成金針。每年八、九月，遊客等花開，農人卻趕在花開以前，採下還包得緊緊的花苞。\n\n在金針田裡，最搶眼的有時是三塊黑色火成岩。加上一塊形似大龜的巨石，還有留在山上的汪家古厝，當地人把這三處合稱為赤科三景。花季過後，仍有石頭和老屋替農田記著時間。",
+    "tip": "晴天看坡面上金黃和青綠交錯的田塊。若遇雲層遮住陽光，留意哪些顏色反而顯得更深。",
+    "landmark": "金針花田裡的三塊黑石",
+    "reference": "https://www.erv-nsa.gov.tw/zh-tw/service/live-camera/2",
+    "uploadDate": "2023-10-15T18:37:02-07:00"
   },
   {
     "id": "rvc1klNIgQc",
@@ -684,7 +1027,13 @@
     "category": "山林",
     "channel": "花東縱谷國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=rvc1klNIgQc",
-    "photo": "assets/photos/rvc1klNIgQc.webp"
+    "photo": "assets/photos/rvc1klNIgQc.webp",
+    "slug": "luye-highland",
+    "story": "鹿野高台最迷人的高低差，從草坡邊緣才真正開始。順著地勢往下，卑南溪谷底的農田一塊接一塊鋪開，田埂和道路都縮得很細。回頭再看腳下，這片寬敞的高地，正是每年夏天人們聚在一起看熱氣球的地方。\n\n熱氣球升空前，草地上先有了一場緩慢的變化。攤在地上的球皮先鼓起一個小丘，隨著空氣灌入，顏色和圖案才一點點展開。迎風立起來的一刻，終於能猜出這顆球完整的模樣。",
+    "tip": "夏季活動期間可對照當天公告的場次，提早看草地上的準備過程。熱氣球能否升空要看現場風況。",
+    "landmark": "熱氣球起飛前的鹿野草坡",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2023-10-15T18:35:17-07:00"
   },
   {
     "id": "fv1yFousBvc",
@@ -696,7 +1045,13 @@
     "category": "海岸",
     "channel": "東部海岸國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=fv1yFousBvc",
-    "photo": "assets/photos/fv1yFousBvc.webp"
+    "photo": "assets/photos/fv1yFousBvc.webp",
+    "slug": "green-island-fanchuanbi",
+    "story": "綠島東南角的帆船鼻，三面都朝向大海。走到海岬頂端，腳下竟是一片相當平坦的草地，一路延伸到陸地邊緣。當地人給這片草原取了個貼切的別名，叫作綠島地毯。\n\n這張地毯底下鋪的是珊瑚礁。原本靠海的礁體隆起，形成高出海面約三十公尺的海階，才有了今天這一大片平地。從草地望向海面，中間有一段陡落的高度，遠看卻像綠色和藍色直接接在一起。",
+    "tip": "有陽光又有風的時候，分別看看草尖和海面的波紋。兩片顏色一起晃動，就能體會海岬上的風。",
+    "landmark": "珊瑚礁抬起來的綠色草原",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-03-17T00:36:31-07:00"
   },
   {
     "id": "LSkq-wHMxQY",
@@ -708,7 +1063,13 @@
     "category": "山林",
     "channel": "Amazing Taitung 台東就醬玩",
     "source": "https://www.youtube.com/watch?v=LSkq-wHMxQY",
-    "photo": "assets/photos/LSkq-wHMxQY.webp"
+    "photo": "assets/photos/LSkq-wHMxQY.webp",
+    "slug": "southern-cross-yakou",
+    "story": "南橫公路走到臺東海端與高雄交界，迎面遇上中央山脈的主稜。公路在埡口一帶來到全線最高處，再由大關山隧道鑽過山脊。地圖上相距不遠的兩個洞口，分別面向山脈的東西兩側。\n\n在這樣的高度，雲有時就在眼前。遠方一層層的山稜先淡去，接著連近處的山壁也只剩下輪廓。等風把雲推開，一道光可能先落在對面的坡地上，原本看似平坦的灰白又有了深度。",
+    "tip": "以最近的一道山稜為起點，數數後面還有幾層。遇上雲霧飄過，隔幾分鐘重數一次特別有趣。",
+    "landmark": "穿過山脊就是另一邊的天",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2024-05-22T20:58:20-07:00"
   },
   {
     "id": "UOZdA4M4Lng",
@@ -720,7 +1081,13 @@
     "category": "海岸",
     "channel": "澎湖國家風景區管理處",
     "source": "https://www.youtube.com/watch?v=UOZdA4M4Lng",
-    "photo": "assets/photos/UOZdA4M4Lng.webp"
+    "photo": "assets/photos/UOZdA4M4Lng.webp",
+    "slug": "qimei-nanhu-harbor",
+    "story": "搭船來到七美，南滬港是許多人對這座小島的第一印象。靠岸時先看到碼頭，接著還有一艘始終不會開走的船。港邊的七美遊客中心把船的形狀用在建築上，也替等船的人留了觀海的空間。\n\n七美的旅行常從這裡開始，又回到這裡結束。去程忙著辨認島上的路，回程才有空在岸邊看船怎麼靠近。一艘船減速轉向，尾後白色的水花漸漸散開，貼近碼頭時，船和岸之間只剩一道窄縫。",
+    "tip": "白天若有船進港，看看船尾的水痕怎麼轉彎。等船停好，水波往往還在港池裡一圈圈盪開。",
+    "landmark": "七美港邊有一艘不出海的船",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2026-12-08T02:13:27-08:00"
   },
   {
     "id": "M4EJtf_iP8s",
@@ -732,7 +1099,13 @@
     "category": "山林",
     "channel": "樂遊金門",
     "source": "https://www.youtube.com/watch?v=M4EJtf_iP8s",
-    "photo": "assets/photos/M4EJtf_iP8s.webp"
+    "photo": "assets/photos/M4EJtf_iP8s.webp",
+    "slug": "qilin-mountain",
+    "story": "烈嶼中北部的麒麟山，海拔約一百一十九公尺，已經是小金門全島的最高點。從山上往外望，視線越過樹梢就能抵達金烈水道。站在這座小島上，才發現看遠方未必要爬很高的山。\n\n一九五八年，山上整建了供軍事訓練的靶場。半個多世紀過去，靶場在二〇〇九年停用，山林逐漸轉作遊憩空間。如今沿著步道登上觀景臺，隔著水道望向大金門，還多了金門大橋連起兩座島。",
+    "tip": "空氣清透時，從近處的樹梢往水道對岸看。若能辨出橋身，試試沿著橋的方向尋找另一端的陸地。",
+    "landmark": "烈嶼最高處的舊靶場",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2025-05-08T00:27:19-07:00"
   },
   {
     "id": "d-uG7fiabCE",
@@ -744,6 +1117,12 @@
     "category": "海岸",
     "channel": "連江縣港務處",
     "source": "https://www.youtube.com/watch?v=d-uG7fiabCE",
-    "photo": "assets/photos/d-uG7fiabCE.webp"
+    "photo": "assets/photos/d-uG7fiabCE.webp",
+    "slug": "dongyin-zhongzhu-harbor",
+    "story": "從海上來到馬祖東引，船要駛進一個三面有山的港灣。中柱港只留一面朝向大海，兩旁的山勢替港內擋去一部分東北季風和海浪。在風大的日子裡，港口內外的水面尤其值得放在一起看。\n\n戰地年代，島上的補給物資從這座港口上岸。今天候船的旅客、等著接人的車子和港邊的商店，都跟著船班調整步調。站在岸邊等船時，遠處一個小小的白點，要看上好一會兒，才看得清船身和甲板。",
+    "tip": "留意港口開闊處與山腳下的水紋。若風從海上吹來，迎風面的細浪和港內的平靜水色會有差別。",
+    "landmark": "三面山圍著東引的海上門戶",
+    "reference": "https://data.gov.tw/dataset/7777",
+    "uploadDate": "2022-04-08T02:02:51-07:00"
   }
 ]

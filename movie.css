@@ -1,0 +1,74 @@
+#cinemaRoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;background:radial-gradient(ellipse at center,#167bb5,#020812);color:#fff;backdrop-filter:none;overflow:hidden;animation:none}
+.world,.scrim,.theater{position:absolute;inset:0}
+.world canvas{width:100%;height:100%;display:block}
+.scrim{background:linear-gradient(180deg,#020b1fea,transparent 22%,transparent 58%,#020f20dc 92%,#020816);pointer-events:none}
+.filmHead,.console,.filmLogo,.filmBtns{display:flex;align-items:center}
+.filmHead,.console{position:absolute;left:var(--edge);right:var(--edge);gap:16px;z-index:2}
+.filmHead{top:21px}
+.filmLogo{font-weight:690;letter-spacing:3.4px;gap:9px;font-size:17px}
+.filmLogo img{width:31px}
+.statusText{margin-right:auto;font-size:13px;letter-spacing:2px;color:#8ff6ef}
+.filmHead button,.console button,.console select,.filmHead select{border:1px solid var(--line);border-radius:4px;min-height:38px;padding:0 12px;background:#051426b3;backdrop-filter:blur(15px);font:550 13px var(--font);color:#f5fbff;cursor:pointer}
+.filmHead button:hover,.console button:hover{border-color:var(--blue);color:var(--blue)}
+.filmHead select,.console select{color-scheme:dark}
+.locationTitle{position:absolute;bottom:144px;left:var(--edge);text-shadow:0 2px 16px #031627}
+.clue{font-size:14px;letter-spacing:.9px;color:#c3f9ff}
+.arrive{font-size:clamp(34px,4.1vw,82px);letter-spacing:2px;font-weight:670;line-height:1.2;margin:10px 0}
+.note{font-size:clamp(15px,1.3vw,21px);letter-spacing:1px}
+.console{bottom:26px;border:1px solid var(--line);border-radius:5px;padding:15px 19px;gap:22px;background:#061424b3;backdrop-filter:blur(25px)}
+.meter{position:absolute;left:0;top:-1px;right:0;height:2px;background:#d6e5ff19}
+.meter i{display:block;transform-origin:left;background:#77feff;height:100%;box-shadow:0 0 8px #20efff}
+.filmBtns{gap:4px}
+.filmBtns button{padding:0 9px;border:none;background:none}
+.filmBtns .hold,.console .jump{background:var(--blue);color:#021b29;min-width:41px;font-weight:700}
+.filmBtns .hold:hover,.console .jump:hover{color:#03202e;background:white}
+.pauseMark{width:12px;height:15px;border-left:4px solid;border-right:4px solid}
+.filmCopy{display:grid;flex:1;min-width:0;gap:2px}
+.filmCopy>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filmCopy span,.chapter,.countdown{font-size:12px;letter-spacing:.7px;color:#b9d2e5}
+.countdown{font-variant-numeric:tabular-nums;min-width:43px}
+.storyLink{font-size:14px}
+.theater{display:none}
+.airing .locationTitle{display:none}
+.airing .theater{display:flex;align-items:center;justify-content:center;padding:80px 0 125px;background:#030a12}
+.theater iframe{width:min(100vw,calc((100dvh - 205px)*16/9));height:min(56.25vw,100%);min-width:min(100vw,356px);min-height:200px}
+.airing .world{visibility:hidden}
+@media(max-width:920px){.chapter{display:none}.filmHead,.console{gap:9px}.console{padding:11px}.filmLogo{font-size:14px;letter-spacing:2px}}
+@media(max-width:720px){
+ .filmLogo{font-size:0;gap:0;letter-spacing:0}
+ .filmHead{top:15px;gap:6px}
+ .big{display:none}
+ .filmHead button,.filmHead select,.console button,.console select{font-size:12px;padding:0 7px;min-height:34px}
+ .filmHead .angle svg{display:none}
+ .statusText{font-size:11px;letter-spacing:1px}
+ .console{bottom:calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap;justify-content:space-between;gap:10px}
+ .filmCopy{order:-1;flex-basis:62%;max-width:67%}
+ .countdown{order:-1;min-width:0}
+ .storyLink{order:-1;font-size:12px}
+ .console .jump{margin-right:0}
+ .filmBtns{gap:2px}
+ .filmBtns .hold{min-width:32px}
+ .locationTitle{bottom:174px;right:var(--edge)}
+ .clue{font-size:11px}
+ .airing .theater{padding:62px 0 140px}
+ .theater iframe{width:100vw}
+}
+@media(max-width:389px){.countdown{display:none}.filmCopy{max-width:72%}.console{gap:6px;padding:9px}.filmLogo img{width:24px}.filmHead{gap:4px}.statusText{font-size:10px}}
+@media(max-height:490px){.filmHead{top:5px}.console{bottom:5px;flex-wrap:nowrap;padding:4px}.filmCopy,.storyLink,.countdown{display:none}.locationTitle{bottom:71px}.airing .theater{padding:49px 0 61px}.theater iframe{width:min(100vw,calc((100dvh - 110px)*16/9));height:100%}}
+.liveHeading,.liveCaption{display:none}
+@media(max-aspect-ratio:4/5) and (min-height:630px){
+ .airing .theater{flex-direction:column;gap:clamp(16px,3vh,38px);background:radial-gradient(ellipse at 25% 40%,#0f3145,#040e18 80%)}
+ .liveHeading,.liveCaption{display:block;width:calc(100% - 2 * var(--edge));max-width:720px}
+ .liveHeading span{font-size:13px;letter-spacing:2px;color:#9ef2ff}
+ .liveHeading h2{margin:2px 0 0;font-size:clamp(22px,5.9vw,35px);letter-spacing:1px}
+ .liveCaption h3{font-size:clamp(16px,2.1vw,21px);font-weight:600;margin:0 0 6px}
+ .liveCaption p{font-size:clamp(14px,1.8vw,17px);line-height:1.85;letter-spacing:.35px;color:#c9dfea}
+ .theater iframe{width:100%;flex-shrink:0;max-width:none;height:56.25vw}
+}
+@media(max-aspect-ratio:4/5) and (max-height:745px){
+ .liveHeading,.liveCaption h3{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .airing .theater,.locationTitle{animation:openShot .55s ease-out both}
+ @keyframes openShot{from{opacity:0}to{opacity:1}}
+}
