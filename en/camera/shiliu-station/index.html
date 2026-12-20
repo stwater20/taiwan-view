@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/shiliu-station/#video","name":"Shiliu Station Live Cam","description":"Watch the live view of Shiliu Station in Douliu City, Yunlin County. As a train approaches, turn the panoramic view to look down the tracks.","thumbnailUrl":"https://i.ytimg.com/vi/NA1hVcVgv74/hqdefault.jpg","uploadDate":"2025-10-21T18:12:35-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/NA1hVcVgv74?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=NA1hVcVgv74","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/shiliu-station/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/shiliu-station/#place"},"creator":{"@type":"Organization","name":"Yunlin County Government","url":"https://www.youtube.com/channel/UCJkkk_rzYQ_iKbzVP8y4kbQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/shiliu-station/#place","name":"Shiliu Station","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Yunlin County","addressLocality":"Douliu City"},"geo":{"@type":"GeoCoordinates","latitude":23.73167,"longitude":120.57998},"image":"https://taiwan-view.sectools.tw/assets/photos/NA1hVcVgv74.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.73167,120.57998"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Yunlin County","item":"https://taiwan-view.sectools.tw/en/places/yunlin/"},{"@type":"ListItem","position":4,"name":"Shiliu Station","item":"https://taiwan-view.sectools.tw/en/camera/shiliu-station/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Yunlin County · Douliu City · Culture</p>
-        <p class="coords">23.7317° N &ensp; 120.5800° E</p>
+        <div>
+          <p class="coords">23.7317° N &ensp; 120.5800° E</p>
+          <div id="guideWeather" data-slug="shiliu-station" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>As a train approaches, turn the panoramic view to look down the tracks. How soon can you tell whether it’s going to stop or run straight through?</p>

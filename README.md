@@ -7,6 +7,7 @@
 ## 看台灣
 
 - 地圖、漁船插畫和電影模式預設跟隨台灣時間。點時間可預覽[晨曦](https://taiwan-view.sectools.tw/?sky=dawn)、[白天](https://taiwan-view.sectools.tw/?sky=day)、[黃昏](https://taiwan-view.sectools.tw/?sky=dusk)、[夜晚](https://taiwan-view.sectools.tw/?sky=night)。點電影模式左上角的站名即可回首頁。
+- 照片上的天氣插畫與溫度來自附近測站。點地圖上方的時間可查觀測時間、測站及與鏡頭的概略距離。日夜預覽不會改變氣象資料。
 - 點地圖上的預覽照打開浮動直播，拖曳標題列重新排列。最多同時開四個，窄螢幕為兩個。電視牆可以指定四個景點，各格獨立播放。
 - 點「電影模式」沿著航線跟飛、環繞、俯瞰。預設運鏡 8 秒，抵達後以靜音播放 24 秒，再前往下一站。可指定運鏡方式、調整速度、延長停留、只看地圖或暫停換站。直播的攝影機角度由原頻道控制。
 - 按 `/` 搜尋地名，台和臺都能找到。以左右鍵切換單一播放器的鏡頭或電影模式的站點，按 Esc 退出。
@@ -19,6 +20,7 @@
 
 ```sh
 node scripts/test-solar.mjs
+node scripts/test-weather.mjs
 node scripts/build.mjs
 python3 -m http.server 8000
 ```
@@ -30,6 +32,14 @@ python3 -m http.server 8000
 導覽、贊助與頁尾的 SecTools.tw 連結使用 `utm_source=taiwan-view`、`utm_medium=referral`。utm_campaign 區分地圖和景點頁及語系，utm_content 區分導覽、頁尾、關於和贊助。建置程式檢查必填欄位與相片，產出各頁的標題、描述、正式網址、分享資訊、麵包屑及結構化資料。每個鏡頭有固定 slug。更換頻道直播時請保留 slug、核對授權並更新 id、source、channelUrl 與 uploadDate，同時更新首頁預載與 app.js 取得資料的版本參數。
 
 地圖標示景點概略座標，三維模型為簡化並放大起伏的示意地形。直播來源可能受延遲、維護或地區限制影響。發現頻道維護時可設 `maintenance: true`，巡遊會跳過該站。恢復後移除此欄並重新建置。網站未持續監控頻道。
+
+## 氣象觀測
+
+資料來自[交通部中央氣象署縣市測站列表](https://www.cwa.gov.tw/V8/C/W/OBS_County.html)，使用測站回報的天氣現象、氣溫與風速。降雨插畫只在天氣現象有雨時顯示，當日累積雨量不代表現在正在下雨。漁船的旗幟和波浪隨船帆石附近的風速變化，只作景觀示意。
+
+- 執行 `node scripts/weather-sites.mjs` 可依[測站分布](https://www.cwa.gov.tw/Data/js/Observe/OSM/C/STMap.json)重建 `weather-sites.js`。每個景點只選同縣市、一定距離內的候選站。高山另設高度條件，離島限制跨海取樣。依觀測新鮮度、距離與氣溫缺值選站。
+- 網頁以隔離的 iframe 讀取氣象署公開網頁使用的縣市資料檔，僅在分頁可見時按需更新，各鏡頭共用同一縣市的回應。正常約每十分鐘重新讀取一次，故障後兩分鐘重試。個別測站觀測間隔不一，超過 75 分鐘、儀器故障或無天氣現象時不推測當地天氣。
+- 觀測時間採台灣時間。地圖與景點頁會連線至 www.cwa.gov.tw。氣象署官網資料格式若有變動，請核對 `weather-source.js` 和 `weather-data.js`。天氣服務中斷時仍可瀏覽直播及景點故事。
 
 ## 資料來源與授權
 

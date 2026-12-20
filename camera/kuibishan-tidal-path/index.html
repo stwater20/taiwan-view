@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/kuibishan-tidal-path/#video","name":"奎壁山摩西分海即時影像","description":"觀看澎湖縣湖西鄉的奎壁山摩西分海即時影像，直播由澎湖國家風景區管理處提供。隔一段時間再看赤嶼與岸邊的水色，試著找出礫石路最先露出的地方。實際通行請依現場管制。","thumbnailUrl":"https://i.ytimg.com/vi/YNCc2Xb3Ahk/hqdefault.jpg","uploadDate":"2026-11-02T16:53:35-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/YNCc2Xb3Ahk?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=YNCc2Xb3Ahk","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/kuibishan-tidal-path/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/kuibishan-tidal-path/#place"},"creator":{"@type":"Organization","name":"澎湖國家風景區管理處","url":"https://www.youtube.com/channel/UCxTqE-VM_Tfe6pAjrJHMByQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/kuibishan-tidal-path/#place","name":"奎壁山摩西分海","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"澎湖縣","addressLocality":"湖西鄉"},"geo":{"@type":"GeoCoordinates","latitude":23.5967,"longitude":119.67143},"image":"https://taiwan-view.sectools.tw/assets/photos/YNCc2Xb3Ahk.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.5967,119.67143"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"澎湖縣","item":"https://taiwan-view.sectools.tw/places/penghu/"},{"@type":"ListItem","position":4,"name":"奎壁山摩西分海","item":"https://taiwan-view.sectools.tw/camera/kuibishan-tidal-path/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 澎湖縣 · 湖西鄉 · 海岸</p>
-        <p class="coords">23.5967° N &ensp; 119.6714° E</p>
+        <div>
+          <p class="coords">23.5967° N &ensp; 119.6714° E</p>
+          <div id="guideWeather" data-slug="kuibishan-tidal-path" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>隔一段時間再看赤嶼與岸邊的水色，試著找出礫石路最先露出的地方。實際通行請依現場管制。</p>

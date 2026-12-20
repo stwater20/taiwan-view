@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/xiangshan/#video","name":"象山から望む台北のライブカメラ","description":"台北市信義区にある象山から望む台北のライブ映像。日没の前と後に一度ずつ眺めてみましょう。台北101の先端を目印に、雲の高さや信義区の窓明かりの変化を見比べてみてください。","thumbnailUrl":"https://i.ytimg.com/vi/z_fY1pj1VBw/hqdefault.jpg","uploadDate":"2021-08-30T19:44:55-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/z_fY1pj1VBw?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=z_fY1pj1VBw","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/xiangshan/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/xiangshan/#place"},"creator":{"@type":"Organization","name":"台北観光ライブカメラ","url":"https://www.youtube.com/@taipeitravelofficial"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/xiangshan/#place","name":"象山から望む台北","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"台北市","addressLocality":"信義区"},"geo":{"@type":"GeoCoordinates","latitude":25.02735,"longitude":121.57076},"image":"https://taiwan-view.sectools.tw/assets/photos/z_fY1pj1VBw.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=25.02735,121.57076"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"台北市","item":"https://taiwan-view.sectools.tw/ja/places/taipei/"},{"@type":"ListItem","position":4,"name":"象山から望む台北","item":"https://taiwan-view.sectools.tw/ja/camera/xiangshan/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 台北市 · 信義区 · 街並み</p>
-        <p class="coords">25.0273° N &ensp; 121.5708° E</p>
+        <div>
+          <p class="coords">25.0273° N &ensp; 121.5708° E</p>
+          <div id="guideWeather" data-slug="xiangshan" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>日没の前と後に一度ずつ眺めてみましょう。台北101の先端を目印に、雲の高さや信義区の窓明かりの変化を見比べてみてください。</p>

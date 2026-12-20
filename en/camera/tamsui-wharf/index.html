@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/tamsui-wharf/#video","name":"Tamsui Fisherman’s Wharf Live Cam","description":"Watch the live view of Tamsui Fisherman’s Wharf in Tamsui District, New Taipei City. Stay a little past sunset to watch the lights of the bridge reflected in the harbor.","thumbnailUrl":"https://i.ytimg.com/vi/xwAWSh35uuw/hqdefault.jpg","uploadDate":"2022-07-05T23:36:15-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/xwAWSh35uuw?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=xwAWSh35uuw","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/tamsui-wharf/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/tamsui-wharf/#place"},"creator":{"@type":"Organization","name":"New Taipei City Tourism and Travel Department","url":"https://www.youtube.com/@ntctour"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/tamsui-wharf/#place","name":"Tamsui Fisherman’s Wharf","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"New Taipei City","addressLocality":"Tamsui District"},"geo":{"@type":"GeoCoordinates","latitude":25.18301,"longitude":121.41211},"image":"https://taiwan-view.sectools.tw/assets/photos/xwAWSh35uuw.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=25.18301,121.41211"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"New Taipei City","item":"https://taiwan-view.sectools.tw/en/places/new-taipei/"},{"@type":"ListItem","position":4,"name":"Tamsui Fisherman’s Wharf","item":"https://taiwan-view.sectools.tw/en/camera/tamsui-wharf/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> New Taipei City · Tamsui District · Coast</p>
-        <p class="coords">25.1830° N &ensp; 121.4121° E</p>
+        <div>
+          <p class="coords">25.1830° N &ensp; 121.4121° E</p>
+          <div id="guideWeather" data-slug="tamsui-wharf" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>Stay a little past sunset to watch the lights of the bridge reflected in the harbor. A breeze can scatter those long ribbons of light into a thousand bright flecks.</p>

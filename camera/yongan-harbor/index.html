@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/yongan-harbor/#video","name":"永安漁港即時影像","description":"觀看桃園市新屋區的永安漁港即時影像，直播由遊桃園 Taoyuan Travel提供。日落前後若看見觀海橋，等到橋燈亮起再比一比，橋上的光和水裡的光，哪一道顏色更深？","thumbnailUrl":"https://i.ytimg.com/vi/tD_a03trUvE/hqdefault.jpg","uploadDate":"2021-06-08T23:00:52-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/tD_a03trUvE?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=tD_a03trUvE","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/yongan-harbor/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/yongan-harbor/#place"},"creator":{"@type":"Organization","name":"遊桃園 Taoyuan Travel","url":"https://www.youtube.com/@TaoyuanTravel"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/yongan-harbor/#place","name":"永安漁港","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"桃園市","addressLocality":"新屋區"},"geo":{"@type":"GeoCoordinates","latitude":24.98772,"longitude":121.01579},"image":"https://taiwan-view.sectools.tw/assets/photos/tD_a03trUvE.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.98772,121.01579"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"桃園市","item":"https://taiwan-view.sectools.tw/places/taoyuan/"},{"@type":"ListItem","position":4,"name":"永安漁港","item":"https://taiwan-view.sectools.tw/camera/yongan-harbor/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 桃園市 · 新屋區 · 海岸</p>
-        <p class="coords">24.9877° N &ensp; 121.0158° E</p>
+        <div>
+          <p class="coords">24.9877° N &ensp; 121.0158° E</p>
+          <div id="guideWeather" data-slug="yongan-harbor" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>日落前後若看見觀海橋，等到橋燈亮起再比一比，橋上的光和水裡的光，哪一道顏色更深？</p>

@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/daxi-old-street/#video","name":"大溪老街即時影像","description":"觀看桃園市大溪區的大溪老街即時影像，直播由遊桃園 Taoyuan Travel提供。把目光從街上的招牌往上移一層，沿著屋頂的邊線看過去，試著比較相鄰兩戶山牆的曲線。","thumbnailUrl":"https://i.ytimg.com/vi/XUWjAsajKXg/hqdefault.jpg","uploadDate":"2023-10-15T18:55:08-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/XUWjAsajKXg?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=XUWjAsajKXg","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/daxi-old-street/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/daxi-old-street/#place"},"creator":{"@type":"Organization","name":"遊桃園 Taoyuan Travel","url":"https://www.youtube.com/@TaoyuanTravel"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/daxi-old-street/#place","name":"大溪老街","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"桃園市","addressLocality":"大溪區"},"geo":{"@type":"GeoCoordinates","latitude":24.88633,"longitude":121.2857},"image":"https://taiwan-view.sectools.tw/assets/photos/XUWjAsajKXg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.88633,121.2857"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"桃園市","item":"https://taiwan-view.sectools.tw/places/taoyuan/"},{"@type":"ListItem","position":4,"name":"大溪老街","item":"https://taiwan-view.sectools.tw/camera/daxi-old-street/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 桃園市 · 大溪區 · 人文</p>
-        <p class="coords">24.8863° N &ensp; 121.2857° E</p>
+        <div>
+          <p class="coords">24.8863° N &ensp; 121.2857° E</p>
+          <div id="guideWeather" data-slug="daxi-old-street" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>把目光從街上的招牌往上移一層，沿著屋頂的邊線看過去，試著比較相鄰兩戶山牆的曲線。</p>

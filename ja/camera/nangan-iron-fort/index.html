@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/nangan-iron-fort/#video","name":"馬祖・南竿鉄堡のライブカメラ","description":"連江県南竿郷にある馬祖・南竿鉄堡のライブ映像。斜めに日が差すと、花崗岩の割れ目に細長い影ができます。まっすぐな壁がどこで不規則な岩場につながっているか探してみてください。","thumbnailUrl":"https://i.ytimg.com/vi/0JpPVzxCxJM/hqdefault.jpg","uploadDate":"2025-11-21T23:31:39-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/0JpPVzxCxJM?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=0JpPVzxCxJM","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/nangan-iron-fort/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/nangan-iron-fort/#place"},"creator":{"@type":"Organization","name":"馬祖国家風景区管理処","url":"https://www.youtube.com/channel/UC-872EuZ5fJZvl0PJdJg3Mw"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/nangan-iron-fort/#place","name":"馬祖・南竿鉄堡","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"連江県","addressLocality":"南竿郷"},"geo":{"@type":"GeoCoordinates","latitude":26.14187,"longitude":119.92092},"image":"https://taiwan-view.sectools.tw/assets/photos/0JpPVzxCxJM.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=26.14187,119.92092"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"連江県","item":"https://taiwan-view.sectools.tw/ja/places/lienchiang/"},{"@type":"ListItem","position":4,"name":"馬祖・南竿鉄堡","item":"https://taiwan-view.sectools.tw/ja/camera/nangan-iron-fort/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 連江県 · 南竿郷 · 文化</p>
-        <p class="coords">26.1419° N &ensp; 119.9209° E</p>
+        <div>
+          <p class="coords">26.1419° N &ensp; 119.9209° E</p>
+          <div id="guideWeather" data-slug="nangan-iron-fort" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>斜めに日が差すと、花崗岩の割れ目に細長い影ができます。まっすぐな壁がどこで不規則な岩場につながっているか探してみてください。</p>

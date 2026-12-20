@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/zhinan-temple/#video","name":"貓空指南宮即時影像","description":"觀看臺北市文山區的貓空指南宮即時影像，直播由台北觀光即時影像提供。早晨或午後的斜光最適合看屋頂。若殿宇入鏡，留意成排的瓦面和屋簷下方陰影的深淺。","thumbnailUrl":"https://i.ytimg.com/vi/215ahZ_0rTg/hqdefault.jpg","uploadDate":"2024-03-27T01:21:43-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/215ahZ_0rTg?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=215ahZ_0rTg","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/zhinan-temple/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/zhinan-temple/#place"},"creator":{"@type":"Organization","name":"台北觀光即時影像","url":"https://www.youtube.com/@taipeitravelofficial"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/zhinan-temple/#place","name":"貓空指南宮","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"臺北市","addressLocality":"文山區"},"geo":{"@type":"GeoCoordinates","latitude":24.97865,"longitude":121.58709},"image":"https://taiwan-view.sectools.tw/assets/photos/215ahZ_0rTg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.97865,121.58709"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"臺北市","item":"https://taiwan-view.sectools.tw/places/taipei/"},{"@type":"ListItem","position":4,"name":"貓空指南宮","item":"https://taiwan-view.sectools.tw/camera/zhinan-temple/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 臺北市 · 文山區 · 人文</p>
-        <p class="coords">24.9786° N &ensp; 121.5871° E</p>
+        <div>
+          <p class="coords">24.9786° N &ensp; 121.5871° E</p>
+          <div id="guideWeather" data-slug="zhinan-temple" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>早晨或午後的斜光最適合看屋頂。若殿宇入鏡，留意成排的瓦面和屋簷下方陰影的深淺。</p>

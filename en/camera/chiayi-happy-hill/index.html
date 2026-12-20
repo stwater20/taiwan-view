@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/chiayi-happy-hill/#video","name":"Happy Hill Live Cam","description":"Watch the live view of Happy Hill in East District, Chiayi City. If you catch the trees in bloom in April, watch the gaps between the branches after a breeze.","thumbnailUrl":"https://i.ytimg.com/vi/8_RZD30OdM4/hqdefault.jpg","uploadDate":"2026-12-13T16:46:15-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/8_RZD30OdM4?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=8_RZD30OdM4","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/chiayi-happy-hill/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/chiayi-happy-hill/#place"},"creator":{"@type":"Organization","name":"Hakka Affairs Council","url":"https://www.youtube.com/channel/UCHU7zLbzKVDrVqTGP3X8ezg"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/chiayi-happy-hill/#place","name":"Happy Hill","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Chiayi City","addressLocality":"East District"},"geo":{"@type":"GeoCoordinates","latitude":23.49945,"longitude":120.47581},"image":"https://i.ytimg.com/vi/8_RZD30OdM4/mqdefault.jpg","hasMap":"https://www.google.com/maps/search/?api=1&query=23.49945,120.47581"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Chiayi City","item":"https://taiwan-view.sectools.tw/en/places/chiayi-city/"},{"@type":"ListItem","position":4,"name":"Happy Hill","item":"https://taiwan-view.sectools.tw/en/camera/chiayi-happy-hill/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Chiayi City · East District · Mountains</p>
-        <p class="coords">23.4994° N &ensp; 120.4758° E</p>
+        <div>
+          <p class="coords">23.4994° N &ensp; 120.4758° E</p>
+          <div id="guideWeather" data-slug="chiayi-happy-hill" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>If you catch the trees in bloom in April, watch the gaps between the branches after a breeze. How many times does a white flower spin before it lands on the grass?</p>

@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/wenshui/#video","name":"汶水遊客中心即時影像","description":"觀看苗栗縣大湖鄉的汶水遊客中心即時影像，直播由雪霸國家公園 Shei-Pa National Park提供。在光線斜照的時候看看樹蔭邊緣。微風一吹，葉隙透下的亮點會忽聚忽散，水面上的倒影也跟著變形。","thumbnailUrl":"https://i.ytimg.com/vi/uFWjCr5YbUg/hqdefault.jpg","uploadDate":"2026-07-15T20:46:18-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/uFWjCr5YbUg?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=uFWjCr5YbUg","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/wenshui/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/wenshui/#place"},"creator":{"@type":"Organization","name":"雪霸國家公園 Shei-Pa National Park","url":"https://www.youtube.com/channel/UCeD02IpoPOw86lK0ipaRhZQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/wenshui/#place","name":"汶水遊客中心","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"苗栗縣","addressLocality":"大湖鄉"},"geo":{"@type":"GeoCoordinates","latitude":24.4502,"longitude":120.8785},"image":"https://taiwan-view.sectools.tw/assets/photos/uFWjCr5YbUg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.4502,120.8785"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"苗栗縣","item":"https://taiwan-view.sectools.tw/places/miaoli/"},{"@type":"ListItem","position":4,"name":"汶水遊客中心","item":"https://taiwan-view.sectools.tw/camera/wenshui/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 苗栗縣 · 大湖鄉 · 山林</p>
-        <p class="coords">24.4502° N &ensp; 120.8785° E</p>
+        <div>
+          <p class="coords">24.4502° N &ensp; 120.8785° E</p>
+          <div id="guideWeather" data-slug="wenshui" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>在光線斜照的時候看看樹蔭邊緣。微風一吹，葉隙透下的亮點會忽聚忽散，水面上的倒影也跟著變形。</p>

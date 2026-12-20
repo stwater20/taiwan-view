@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/qimei-nanhu-harbor/#video","name":"Nanhu Harbor, Qimei Live Cam","description":"Watch the live view of Nanhu Harbor, Qimei in Qimei Township, Penghu County. If a boat comes into port during the day, follow the curve of its wake.","thumbnailUrl":"https://i.ytimg.com/vi/UOZdA4M4Lng/hqdefault.jpg","uploadDate":"2026-12-08T02:13:27-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/UOZdA4M4Lng?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=UOZdA4M4Lng","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/qimei-nanhu-harbor/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/qimei-nanhu-harbor/#place"},"creator":{"@type":"Organization","name":"Penghu National Scenic Area Administration","url":"https://www.youtube.com/channel/UCxTqE-VM_Tfe6pAjrJHMByQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/qimei-nanhu-harbor/#place","name":"Nanhu Harbor, Qimei","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Penghu County","addressLocality":"Qimei Township"},"geo":{"@type":"GeoCoordinates","latitude":23.196,"longitude":119.42519},"image":"https://taiwan-view.sectools.tw/assets/photos/UOZdA4M4Lng.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.196,119.42519"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Penghu County","item":"https://taiwan-view.sectools.tw/en/places/penghu/"},{"@type":"ListItem","position":4,"name":"Nanhu Harbor, Qimei","item":"https://taiwan-view.sectools.tw/en/camera/qimei-nanhu-harbor/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Penghu County · Qimei Township · Coast</p>
-        <p class="coords">23.1960° N &ensp; 119.4252° E</p>
+        <div>
+          <p class="coords">23.1960° N &ensp; 119.4252° E</p>
+          <div id="guideWeather" data-slug="qimei-nanhu-harbor" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>If a boat comes into port during the day, follow the curve of its wake. Long after it ties up, ripples may still be spreading across the harbor basin.</p>

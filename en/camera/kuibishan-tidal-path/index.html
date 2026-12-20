@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/kuibishan-tidal-path/#video","name":"Kuibishan Tidal Path Live Cam","description":"Watch the live view of Kuibishan Tidal Path in Huxi Township, Penghu County. Check back later to compare the color of the water between Chiyu and the shore and see where the path emerges first.","thumbnailUrl":"https://i.ytimg.com/vi/YNCc2Xb3Ahk/hqdefault.jpg","uploadDate":"2026-11-02T16:53:35-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/YNCc2Xb3Ahk?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=YNCc2Xb3Ahk","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/kuibishan-tidal-path/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/kuibishan-tidal-path/#place"},"creator":{"@type":"Organization","name":"Penghu National Scenic Area Administration","url":"https://www.youtube.com/channel/UCxTqE-VM_Tfe6pAjrJHMByQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/kuibishan-tidal-path/#place","name":"Kuibishan Tidal Path","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Penghu County","addressLocality":"Huxi Township"},"geo":{"@type":"GeoCoordinates","latitude":23.5967,"longitude":119.67143},"image":"https://taiwan-view.sectools.tw/assets/photos/YNCc2Xb3Ahk.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.5967,119.67143"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Penghu County","item":"https://taiwan-view.sectools.tw/en/places/penghu/"},{"@type":"ListItem","position":4,"name":"Kuibishan Tidal Path","item":"https://taiwan-view.sectools.tw/en/camera/kuibishan-tidal-path/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Penghu County · Huxi Township · Coast</p>
-        <p class="coords">23.5967° N &ensp; 119.6714° E</p>
+        <div>
+          <p class="coords">23.5967° N &ensp; 119.6714° E</p>
+          <div id="guideWeather" data-slug="kuibishan-tidal-path" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>Check back later to compare the color of the water between Chiyu and the shore and see where the path emerges first. Follow local access restrictions if you visit.</p>

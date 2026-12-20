@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/taiping-sky-bridge/#video","name":"太平雲梯即時影像","description":"觀看嘉義縣梅山鄉的太平雲梯即時影像，直播由阿里山國家風景區管理處提供。有霧的午後，盯著吊橋遠端的山頭看。霧來時橋身像是縮短了，等它散開，再找找橋的另一端落在哪裡。","thumbnailUrl":"https://i.ytimg.com/vi/dY2cRNr5Buw/hqdefault.jpg","uploadDate":"2021-07-08T18:14:27-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/dY2cRNr5Buw?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=dY2cRNr5Buw","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/taiping-sky-bridge/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/taiping-sky-bridge/#place"},"creator":{"@type":"Organization","name":"阿里山國家風景區管理處","url":"https://www.youtube.com/channel/UCQqyZgPh9Lu0w_rmWWBvuNg"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/taiping-sky-bridge/#place","name":"太平雲梯","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"嘉義縣","addressLocality":"梅山鄉"},"geo":{"@type":"GeoCoordinates","latitude":23.560387,"longitude":120.598211},"image":"https://taiwan-view.sectools.tw/assets/photos/dY2cRNr5Buw.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.560387,120.598211"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"嘉義縣","item":"https://taiwan-view.sectools.tw/places/chiayi-county/"},{"@type":"ListItem","position":4,"name":"太平雲梯","item":"https://taiwan-view.sectools.tw/camera/taiping-sky-bridge/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 嘉義縣 · 梅山鄉 · 山林</p>
-        <p class="coords">23.5604° N &ensp; 120.5982° E</p>
+        <div>
+          <p class="coords">23.5604° N &ensp; 120.5982° E</p>
+          <div id="guideWeather" data-slug="taiping-sky-bridge" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>有霧的午後，盯著吊橋遠端的山頭看。霧來時橋身像是縮短了，等它散開，再找找橋的另一端落在哪裡。</p>

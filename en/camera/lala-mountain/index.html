@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/lala-mountain/#video","name":"Lala Mountain Visitor Center Live Cam","description":"Watch the live view of Lala Mountain Visitor Center in Fuxing District, Taoyuan City. Find a low saddle between two peaks.","thumbnailUrl":"https://i.ytimg.com/vi/YkIUZjVlhv4/hqdefault.jpg","uploadDate":"2023-10-15T18:41:39-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/YkIUZjVlhv4?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=YkIUZjVlhv4","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/lala-mountain/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/lala-mountain/#place"},"creator":{"@type":"Organization","name":"Taoyuan Travel","url":"https://www.youtube.com/@TaoyuanTravel"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/lala-mountain/#place","name":"Lala Mountain Visitor Center","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Taoyuan City","addressLocality":"Fuxing District"},"geo":{"@type":"GeoCoordinates","latitude":24.67982,"longitude":121.38407},"image":"https://taiwan-view.sectools.tw/assets/photos/YkIUZjVlhv4.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.67982,121.38407"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Taoyuan City","item":"https://taiwan-view.sectools.tw/en/places/taoyuan/"},{"@type":"ListItem","position":4,"name":"Lala Mountain Visitor Center","item":"https://taiwan-view.sectools.tw/en/camera/lala-mountain/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Taoyuan City · Fuxing District · Mountains</p>
-        <p class="coords">24.6798° N &ensp; 121.3841° E</p>
+        <div>
+          <p class="coords">24.6798° N &ensp; 121.3841° E</p>
+          <div id="guideWeather" data-slug="lala-mountain" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>Find a low saddle between two peaks. Give the clouds a moment to settle on the ridge or spill over to this side.</p>

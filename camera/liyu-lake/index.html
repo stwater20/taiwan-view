@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/liyu-lake/#video","name":"鯉魚潭即時影像","description":"觀看花蓮縣壽豐鄉的鯉魚潭即時影像，直播由花東縱谷國家風景區管理處提供。挑風小的清晨看水面。要是有遊船或立槳經過，可以從波紋張開的方向，回頭找它划過的路。","thumbnailUrl":"https://i.ytimg.com/vi/aaKOV4qkDHw/hqdefault.jpg","uploadDate":"2025-02-24T22:36:39-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/aaKOV4qkDHw?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=aaKOV4qkDHw","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/liyu-lake/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/liyu-lake/#place"},"creator":{"@type":"Organization","name":"花東縱谷國家風景區管理處","url":"https://www.youtube.com/channel/UCfYcCVNyrcAK2N1bW3iSLvA"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/liyu-lake/#place","name":"鯉魚潭","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"花蓮縣","addressLocality":"壽豐鄉"},"geo":{"@type":"GeoCoordinates","latitude":23.9299,"longitude":121.51},"image":"https://taiwan-view.sectools.tw/assets/photos/aaKOV4qkDHw.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.9299,121.51"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"花蓮縣","item":"https://taiwan-view.sectools.tw/places/hualien/"},{"@type":"ListItem","position":4,"name":"鯉魚潭","item":"https://taiwan-view.sectools.tw/camera/liyu-lake/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 花蓮縣 · 壽豐鄉 · 湖泊</p>
-        <p class="coords">23.9299° N &ensp; 121.5100° E</p>
+        <div>
+          <p class="coords">23.9299° N &ensp; 121.5100° E</p>
+          <div id="guideWeather" data-slug="liyu-lake" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>挑風小的清晨看水面。要是有遊船或立槳經過，可以從波紋張開的方向，回頭找它划過的路。</p>

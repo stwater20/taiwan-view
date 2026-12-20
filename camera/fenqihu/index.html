@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/fenqihu/#video","name":"奮起湖即時影像","description":"觀看嘉義縣竹崎鄉的奮起湖即時影像，直播由阿里山國家風景區管理處提供。選一班小火車預計到站的時候，觀察山城裡的行人多往哪裡走，過一刻鐘再看看人潮有什麼變化。","thumbnailUrl":"https://i.ytimg.com/vi/B6eki-0-w0g/hqdefault.jpg","uploadDate":"2025-02-02T17:18:20-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/B6eki-0-w0g?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=B6eki-0-w0g","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/fenqihu/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/fenqihu/#place"},"creator":{"@type":"Organization","name":"阿里山國家風景區管理處","url":"https://www.youtube.com/channel/UCQqyZgPh9Lu0w_rmWWBvuNg"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/fenqihu/#place","name":"奮起湖","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"嘉義縣","addressLocality":"竹崎鄉"},"geo":{"@type":"GeoCoordinates","latitude":23.506058,"longitude":120.695783},"image":"https://taiwan-view.sectools.tw/assets/photos/B6eki-0-w0g.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.506058,120.695783"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"嘉義縣","item":"https://taiwan-view.sectools.tw/places/chiayi-county/"},{"@type":"ListItem","position":4,"name":"奮起湖","item":"https://taiwan-view.sectools.tw/camera/fenqihu/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 嘉義縣 · 竹崎鄉 · 人文</p>
-        <p class="coords">23.5061° N &ensp; 120.6958° E</p>
+        <div>
+          <p class="coords">23.5061° N &ensp; 120.6958° E</p>
+          <div id="guideWeather" data-slug="fenqihu" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>選一班小火車預計到站的時候，觀察山城裡的行人多往哪裡走，過一刻鐘再看看人潮有什麼變化。</p>

@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/basianshan/#video","name":"八仙山国家森林遊楽区のライブカメラ","description":"台中市和平区にある八仙山国家森林遊楽区のライブ映像。森に日が差したら、地面に長く伸びる幹の影にご注目。影の間隔や並び方から、同じ頃に植えられた木がわかるでしょうか。","thumbnailUrl":"https://i.ytimg.com/vi/Ma4jFAs3lYw/hqdefault.jpg","uploadDate":"2026-03-03T06:26:15-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/Ma4jFAs3lYw?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=Ma4jFAs3lYw","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/basianshan/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/basianshan/#place"},"creator":{"@type":"Organization","name":"国家森林遊楽区ライブカメラ","url":"https://www.youtube.com/channel/UCOvjqsgwf8RFMmyj7QIQhSg"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/basianshan/#place","name":"八仙山国家森林遊楽区","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"台中市","addressLocality":"和平区"},"geo":{"@type":"GeoCoordinates","latitude":24.19208,"longitude":121.01517},"image":"https://taiwan-view.sectools.tw/assets/photos/Ma4jFAs3lYw.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.19208,121.01517"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"台中市","item":"https://taiwan-view.sectools.tw/ja/places/taichung/"},{"@type":"ListItem","position":4,"name":"八仙山国家森林遊楽区","item":"https://taiwan-view.sectools.tw/ja/camera/basianshan/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 台中市 · 和平区 · 山と森</p>
-        <p class="coords">24.1921° N &ensp; 121.0152° E</p>
+        <div>
+          <p class="coords">24.1921° N &ensp; 121.0152° E</p>
+          <div id="guideWeather" data-slug="basianshan" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>森に日が差したら、地面に長く伸びる幹の影にご注目。影の間隔や並び方から、同じ頃に植えられた木がわかるでしょうか。</p>

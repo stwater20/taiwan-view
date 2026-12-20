@@ -29,9 +29,10 @@
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="/daylight.css?v=7">
-  <link rel="stylesheet" href="/movie.css?v=7">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <link rel="stylesheet" href="/movie.css?v=8">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=7"></script>
+  <script type="module" src="/app.js?v=8"></script>
 </head>
 <body class="closed">
   <header>
@@ -53,7 +54,7 @@
     <div id="map" aria-label="台湾のライブカメラマップ"></div>
     <div id="placeLayer"></div><div id="viewLayer" aria-label="ライブカメラのプレビュー"></div>
     <div id="sky" hidden data-taiwan="台湾" data-preview="プレビュー">
-      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="台湾時間と空の色">
+      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="台湾時間と各地の天気">
         <svg class="ic skyIcon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
         <span class="skyLead"></span><time></time><span class="skyName"></span><i data-icon="chevron-down"></i>
       </button>
@@ -67,6 +68,13 @@
           <button data-sky-mode="day">昼</button>
           <button data-sky-mode="dusk">夕暮れ</button>
           <button data-sky-mode="night">夜</button>
+        </div>
+        <div id="weatherClock">
+          <div class="wxHeader"><span>周辺の観測値</span><a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">台湾中央気象署 ↗</a></div>
+          <div id="weatherNearby" hidden></div>
+          <div id="weatherRows"></div>
+          <small id="weatherHint">地図を拡大するか、スポットを選んでください。</small>
+          <small>台湾時間。空の色を選んでも、天気は直近の観測値です。</small>
         </div>
       </div>
     </div>
@@ -135,6 +143,7 @@
       <h3>風景を楽しむ</h3>
       <p>地図上の写真を選ぶとライブ映像が開きます。地名をドラッグすると画面を移動できます。シネマツアーは各地を巡り、到着すると消音で再生します。気に入った場所で巡回を止めたり、地図だけを楽しんだりできます。</p>
       <p>地図の時計で空の色を選ぶか、台湾時間に合わせられます。日の出と日の入りは台湾中部の推定時刻です。街の明かりは衛星データをもとに描いており、ライブ映像には影響しません。</p>
+      <p>写真のそばの天気は付近の観測所の情報です。時計から観測時刻を確認できます。山間部や海沿いではカメラの場所と天候が異なることがあります。75 分を過ぎた観測値は表示しません。 <a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">台湾中央気象署の観測データ</a></p>
       <p>写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りはこの端末に保存されます。</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=about" target="_blank" rel="noopener">無料ツールとゲーム · SecTools.tw <i data-icon="external-link"></i></a></p>
       <h3>出典とプライバシー</h3>

@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/wuling-salmon/#video","name":"武陵農場櫻花鉤吻鮭即時影像","description":"觀看臺中市和平區的武陵農場櫻花鉤吻鮭即時影像，直播由FMCATV提供。先選一尾側身游過的魚，數數牠的橢圓斑。十月到十一月間，還可以比較幾尾成魚下顎的形狀。","thumbnailUrl":"https://i.ytimg.com/vi/MsQy9yCNjOc/hqdefault.jpg","uploadDate":"2025-02-12T17:33:20-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/MsQy9yCNjOc?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=MsQy9yCNjOc","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/wuling-salmon/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/wuling-salmon/#place"},"creator":{"@type":"Organization","name":"FMCATV","url":"https://www.youtube.com/channel/UCYf1qeOSJTj1h1h6xx9i2_A"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/wuling-salmon/#place","name":"武陵農場櫻花鉤吻鮭","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"臺中市","addressLocality":"和平區"},"geo":{"@type":"GeoCoordinates","latitude":24.35467,"longitude":121.31312},"image":"https://taiwan-view.sectools.tw/assets/photos/MsQy9yCNjOc.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.35467,121.31312"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"臺中市","item":"https://taiwan-view.sectools.tw/places/taichung/"},{"@type":"ListItem","position":4,"name":"武陵農場櫻花鉤吻鮭","item":"https://taiwan-view.sectools.tw/camera/wuling-salmon/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 臺中市 · 和平區 · 山林</p>
-        <p class="coords">24.3547° N &ensp; 121.3131° E</p>
+        <div>
+          <p class="coords">24.3547° N &ensp; 121.3131° E</p>
+          <div id="guideWeather" data-slug="wuling-salmon" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>先選一尾側身游過的魚，數數牠的橢圓斑。十月到十一月間，還可以比較幾尾成魚下顎的形狀。</p>

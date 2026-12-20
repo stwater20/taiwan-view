@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/nanliao-coast/#video","name":"Nanliao Coast Live Cam","description":"Watch the live view of Nanliao Coast in North District, Hsinchu City. In the afternoon, pick out a patch of glittering water.","thumbnailUrl":"https://i.ytimg.com/vi/87vhu6N_AMg/hqdefault.jpg","uploadDate":"2026-12-08T23:10:37-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/87vhu6N_AMg?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=87vhu6N_AMg","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/nanliao-coast/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/nanliao-coast/#place"},"creator":{"@type":"Organization","name":"Central Weather Administration","url":"https://www.youtube.com/@cwa-tw"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/nanliao-coast/#place","name":"Nanliao Coast","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Hsinchu City","addressLocality":"North District"},"geo":{"@type":"GeoCoordinates","latitude":24.84902,"longitude":120.92806},"image":"https://taiwan-view.sectools.tw/assets/photos/87vhu6N_AMg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.84902,120.92806"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Hsinchu City","item":"https://taiwan-view.sectools.tw/en/places/hsinchu-city/"},{"@type":"ListItem","position":4,"name":"Nanliao Coast","item":"https://taiwan-view.sectools.tw/en/camera/nanliao-coast/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Hsinchu City · North District · Coast</p>
-        <p class="coords">24.8490° N &ensp; 120.9281° E</p>
+        <div>
+          <p class="coords">24.8490° N &ensp; 120.9281° E</p>
+          <div id="guideWeather" data-slug="nanliao-coast" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>In the afternoon, pick out a patch of glittering water. Watch where the ripples first draw close together and which way they travel.</p>

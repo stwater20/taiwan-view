@@ -29,9 +29,10 @@
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="/daylight.css?v=7">
-  <link rel="stylesheet" href="/movie.css?v=7">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <link rel="stylesheet" href="/movie.css?v=8">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=7"></script>
+  <script type="module" src="/app.js?v=8"></script>
 </head>
 <body class="closed">
   <header>
@@ -53,7 +54,7 @@
     <div id="map" aria-label="Live webcam map of Taiwan"></div>
     <div id="placeLayer"></div><div id="viewLayer" aria-label="Webcam previews"></div>
     <div id="sky" hidden data-taiwan="Taiwan" data-preview="Preview">
-      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="Taiwan time and sky">
+      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="Taiwan time, sky and weather">
         <svg class="ic skyIcon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
         <span class="skyLead"></span><time></time><span class="skyName"></span><i data-icon="chevron-down"></i>
       </button>
@@ -67,6 +68,13 @@
           <button data-sky-mode="day">Day</button>
           <button data-sky-mode="dusk">Dusk</button>
           <button data-sky-mode="night">Night</button>
+        </div>
+        <div id="weatherClock">
+          <div class="wxHeader"><span>Nearby observations</span><a href="https://www.cwa.gov.tw/V8/E/W/OBS_County.html" target="_blank" rel="noopener">Taiwan CWA ↗</a></div>
+          <div id="weatherNearby" hidden></div>
+          <div id="weatherRows"></div>
+          <small id="weatherHint">Zoom in or select a place to see local observations.</small>
+          <small>Taiwan time. Sky previews use the latest available observations.</small>
         </div>
       </div>
     </div>
@@ -135,6 +143,7 @@
       <h3>Watching the views</h3>
       <p>Select a photo on the map to open a live view. Drag the title to move it. Film tour flies between places and plays each live stream on mute. Pause the tour to stay or select Map only to keep flying.</p>
       <p>Use the clock to preview the sky or follow Taiwan time. Sunrise and sunset are estimated for central Taiwan. City lights are illustrated using satellite data. Live video stays unchanged.</p>
+      <p>Weather illustrations use nearby stations. Open the clock for observation times. Conditions at the camera can differ, especially in the mountains and near the coast. Reports over 75 minutes old are hidden. <a href="https://www.cwa.gov.tw/V8/E/W/OBS_County.html" target="_blank" rel="noopener">Taiwan Central Weather Administration</a></p>
       <p>Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=about" target="_blank" rel="noopener">More free tools and games · SecTools.tw <i data-icon="external-link"></i></a></p>
       <h3>Sources and privacy</h3>

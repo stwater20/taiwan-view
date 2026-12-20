@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/nanliao-coast/#video","name":"南寮海岸のライブカメラ","description":"新竹市北区にある南寮海岸のライブ映像。午後、海面に光が集まる場所を探しましょう。細かなさざ波がどこから増え始め、どちらへ進むかを追ってみてください。","thumbnailUrl":"https://i.ytimg.com/vi/87vhu6N_AMg/hqdefault.jpg","uploadDate":"2026-12-08T23:10:37-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/87vhu6N_AMg?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=87vhu6N_AMg","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/nanliao-coast/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/nanliao-coast/#place"},"creator":{"@type":"Organization","name":"中央気象署","url":"https://www.youtube.com/@cwa-tw"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/nanliao-coast/#place","name":"南寮海岸","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"新竹市","addressLocality":"北区"},"geo":{"@type":"GeoCoordinates","latitude":24.84902,"longitude":120.92806},"image":"https://taiwan-view.sectools.tw/assets/photos/87vhu6N_AMg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.84902,120.92806"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"新竹市","item":"https://taiwan-view.sectools.tw/ja/places/hsinchu-city/"},{"@type":"ListItem","position":4,"name":"南寮海岸","item":"https://taiwan-view.sectools.tw/ja/camera/nanliao-coast/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 新竹市 · 北区 · 海岸</p>
-        <p class="coords">24.8490° N &ensp; 120.9281° E</p>
+        <div>
+          <p class="coords">24.8490° N &ensp; 120.9281° E</p>
+          <div id="guideWeather" data-slug="nanliao-coast" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>午後、海面に光が集まる場所を探しましょう。細かなさざ波がどこから増え始め、どちらへ進むかを追ってみてください。</p>

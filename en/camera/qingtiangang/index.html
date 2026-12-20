@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/qingtiangang/#video","name":"Qingtiangang Grassland Live Cam","description":"Watch the live view of Qingtiangang Grassland in Shilin District, Taipei City. On a cloudy day, watch for patches of deep green moving across the grass.","thumbnailUrl":"https://i.ytimg.com/vi/6HeYP46CMgg/hqdefault.jpg","uploadDate":"2026-06-04T23:30:38-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/6HeYP46CMgg?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=6HeYP46CMgg","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/qingtiangang/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/qingtiangang/#place"},"creator":{"@type":"Organization","name":"Yangmingshan National Park Headquarters","url":"https://www.youtube.com/@ymsnpinfo"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/qingtiangang/#place","name":"Qingtiangang Grassland","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Taipei City","addressLocality":"Shilin District"},"geo":{"@type":"GeoCoordinates","latitude":25.16644,"longitude":121.57426},"image":"https://taiwan-view.sectools.tw/assets/photos/6HeYP46CMgg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=25.16644,121.57426"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Taipei City","item":"https://taiwan-view.sectools.tw/en/places/taipei/"},{"@type":"ListItem","position":4,"name":"Qingtiangang Grassland","item":"https://taiwan-view.sectools.tw/en/camera/qingtiangang/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Taipei City · Shilin District · Mountains</p>
-        <p class="coords">25.1664° N &ensp; 121.5743° E</p>
+        <div>
+          <p class="coords">25.1664° N &ensp; 121.5743° E</p>
+          <div id="guideWeather" data-slug="qingtiangang" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>On a cloudy day, watch for patches of deep green moving across the grass. A shadow on the hillside may belong to a passing cloud.</p>

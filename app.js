@@ -1,7 +1,8 @@
+import {weatherOverview,watchWeather} from './weather.js?v=8'
 import {initDaylight} from './daylight.js?v=7'
 import {lang,t} from './language.js?v=5'
-import {createMap} from './geo.js?v=7'
-import {floatingPlayers} from './float.js?v=5'
+import {createMap} from './geo.js?v=8'
+import {floatingPlayers} from './float.js?v=8'
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const mobile=()=>matchMedia('(max-width: 800px)').matches
@@ -49,7 +50,7 @@ function clearMap(reset){
     expand(false);refresh()
   }else select(null)
 }
-let spotlight=cams[0],sequence=[]
+let spotlight=cams[0],sequence=[],stopSpot,stopPreview,stopPlayer
 const link=c=>'./camera/'+c.slug+'/'
 function featureSpot(c){
   if(!c)return
@@ -58,6 +59,11 @@ function featureSpot(c){
   const placeName=lang==='en'?c.district+', '+c.city:c.city+' · '+c.district
   $('#spotlight').innerHTML='<button class="heroImage" data-play="'+c.id+'" aria-label="'+t('收看') + c.name+'">'+cover(c,false)+'<span>'+icon('play')+'</span></button><div class="heroTitle"><h2><a href="'+link(c)+'">'+c.name+'</a></h2>'+heart(c)+'</div><div class="local">'+icon('map-pin')+placeName+'</div><p></p><div class="railLinks"><a href="'+link(c)+'">'+t('閱讀故事')+' '+icon('arrow-right')+'</a><button data-play="'+c.id+'">'+icon('play') + t('看直播')+'</button></div>'
   $('#spotlight p').textContent=preview
+  stopSpot?.()
+  const line=document.createElement('div')
+  line.className='weatherLine'
+  $('#spotlight .local').after(line)
+  stopSpot=watchWeather(c,line)
   $$('.language').forEach(a=>{
     const next=new URL(a.href)
     next.searchParams.delete('place')
@@ -68,6 +74,7 @@ function featureSpot(c){
 }
 function viewsChanged(ids){
   sequence=[...ids].map(byId)
+  weatherOverview(sequence)
   featureSpot(sequence.includes(spotlight)?spotlight:sequence[0])
 }
 function cueStep(delta){
@@ -78,9 +85,14 @@ $('#prev').onclick=()=>cueStep(-1)
 $('#next').onclick=()=>cueStep(1)
 const map=createMap({mobile,previewCard,viewsChanged,onSelect:(c,open)=>open?openPlayer(c):select(c),onClose:clearMap,onGroup:group=>showPicker(group),toast})
 function renderPreview(){
+  stopPreview?.()
   if(!selection){view.hidden=true;view.innerHTML='';return}
   const c=selection
   view.innerHTML='<button class="featurePhoto" data-play="'+c.id+'" aria-label="'+t('收看') + c.name+'">'+cover(c,false)+live(c)+play+'</button><button class="closePreview" aria-label="'+t('關閉預覽')+'" data-dismiss>'+icon('x')+'</button><div class="details"><button class="caption" data-play="'+c.id+'">'+label(c)+'</button>'+heart(c)+'</div>'
+  const weather=document.createElement('div')
+  weather.className='weatherMini'
+  view.querySelector('.caption').append(weather)
+  stopPreview=watchWeather(c,weather,'film')
 }
 function select(c){
   selection=c
@@ -174,9 +186,15 @@ function openPlayer(c,fromURL=false){
   const pool=results.includes(c)?results:cams
   const buttons=pool.length>1?'<button data-step="-1" aria-label="'+t('上一支直播')+'" class="iconBtn">'+icon('chevron-left')+'</button><button data-step="1" aria-label="'+t('下一支直播')+'" class="iconBtn">'+icon('chevron-right')+'</button>':''
   player.innerHTML='<div class="titleBar"><div class="by">'+live(c)+'<h2>'+c.name+'</h2></div><div class="actions">'+buttons+close+'</div></div><div class="frame">'+frame(c)+'</div><div class="details"><div class="caption">'+place(c)+'<div class="source">'+c.channel+'</div></div>'+heart(c)+'<button data-share class="iconBtn" title="'+t('複製分享連結')+'" aria-label="'+t('複製分享連結')+'">'+icon('share-2')+'</button></div><div class="foot"><a href="'+link(c)+'">'+t('景點故事與位置')+' '+icon('arrow-right')+'</a>'+ext(c)+'</div>'
+  stopPlayer?.()
+  const line=document.createElement('div')
+  line.className='weatherLine'
+  player.querySelector('.caption').append(line)
+  stopPlayer=watchWeather(c,line)
   if(!player.open)player.showModal()
 }
 player.addEventListener('close',()=>{
+  stopPlayer?.()
   playing=null;player.replaceChildren()
   if(location.hash.startsWith('#watch='))history.replaceState(null,'',urlWith(null))
 })
@@ -313,7 +331,7 @@ checkHash()
 const requested=cams.find(c=>c.slug&&c.slug===new URLSearchParams(location.search).get('place'))
 if(requested)select(requested)
 
-import {cinema} from './movie.js?v=7'
+import {cinema} from './movie.js?v=8'
 const film=cinema({room:$('#cinemaRoom'),cams,icon,frame,selectSpot:featureSpot})
 function launchFilm(first){
   floats.closeAll()

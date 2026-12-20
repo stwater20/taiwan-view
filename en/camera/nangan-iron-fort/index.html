@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/nangan-iron-fort/#video","name":"Iron Fort, Nangan Live Cam","description":"Watch the live view of Iron Fort, Nangan in Nangan Township, Lienchiang County. When the sun is low, cracks in the granite cast fine shadows.","thumbnailUrl":"https://i.ytimg.com/vi/0JpPVzxCxJM/hqdefault.jpg","uploadDate":"2025-11-21T23:31:39-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/0JpPVzxCxJM?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=0JpPVzxCxJM","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/nangan-iron-fort/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/nangan-iron-fort/#place"},"creator":{"@type":"Organization","name":"Matsu National Scenic Area Administration","url":"https://www.youtube.com/channel/UC-872EuZ5fJZvl0PJdJg3Mw"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/nangan-iron-fort/#place","name":"Iron Fort, Nangan","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Lienchiang County","addressLocality":"Nangan Township"},"geo":{"@type":"GeoCoordinates","latitude":26.14187,"longitude":119.92092},"image":"https://taiwan-view.sectools.tw/assets/photos/0JpPVzxCxJM.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=26.14187,119.92092"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Lienchiang County","item":"https://taiwan-view.sectools.tw/en/places/lienchiang/"},{"@type":"ListItem","position":4,"name":"Iron Fort, Nangan","item":"https://taiwan-view.sectools.tw/en/camera/nangan-iron-fort/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Lienchiang County · Nangan Township · Culture</p>
-        <p class="coords">26.1419° N &ensp; 119.9209° E</p>
+        <div>
+          <p class="coords">26.1419° N &ensp; 119.9209° E</p>
+          <div id="guideWeather" data-slug="nangan-iron-fort" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>When the sun is low, cracks in the granite cast fine shadows. Look for the point where a straight stretch of wall meets the uneven rocky shore.</p>

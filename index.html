@@ -29,9 +29,10 @@
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="/daylight.css?v=7">
-  <link rel="stylesheet" href="/movie.css?v=7">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <link rel="stylesheet" href="/movie.css?v=8">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=7"></script>
+  <script type="module" src="/app.js?v=8"></script>
 </head>
 <body class="closed">
   <header>
@@ -53,7 +54,7 @@
     <div id="map" aria-label="台灣即時影像地圖"></div>
     <div id="placeLayer"></div><div id="viewLayer" aria-label="全台直播預覽"></div>
     <div id="sky" hidden data-taiwan="台灣" data-preview="預覽">
-      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="台灣時間與天色">
+      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="台灣時間、天色與各地天氣">
         <svg class="ic skyIcon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
         <span class="skyLead"></span><time></time><span class="skyName"></span><i data-icon="chevron-down"></i>
       </button>
@@ -67,6 +68,13 @@
           <button data-sky-mode="day">白天</button>
           <button data-sky-mode="dusk">黃昏</button>
           <button data-sky-mode="night">夜晚</button>
+        </div>
+        <div id="weatherClock">
+          <div class="wxHeader"><span>附近測站觀測</span><a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">中央氣象署 ↗</a></div>
+          <div id="weatherNearby" hidden></div>
+          <div id="weatherRows"></div>
+          <small id="weatherHint">放大地圖或選擇景點，查看附近的觀測。</small>
+          <small>台灣時間。預覽天色不影響觀測資料。</small>
         </div>
       </div>
     </div>
@@ -135,6 +143,7 @@
       <h3>看風景</h3>
       <p>點地圖上的照片開啟浮動直播，可拖曳上方的地名移動視窗。「電影模式」會自動帶你到下一站，抵達後播放靜音直播。暫停巡遊就能留在這一站，也能選「只看地圖」。</p>
       <p>點地圖上的時鐘，可以預覽不同天色，或選「跟隨台灣時間」。日出和日落以台灣中部估算。城市燈火依衛星夜光資料繪製，直播畫面不受影響。</p>
+      <p>照片旁的插畫來自景點附近的測站。點時鐘查看觀測時間。山區、海邊和市區的天氣可能相差很大，實景請看直播。測站停報或資料逾 75 分鐘時，當地插畫會暫時隱藏。 <a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">交通部中央氣象署測站觀測資料</a></p>
       <p>照片為景點示意照或頻道封面，地圖標記是概略位置。畫面、播出時段和嵌入權限由原頻道決定。收藏存放在這台裝置。</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=about" target="_blank" rel="noopener">更多免費工具與小遊戲 · SecTools.tw <i data-icon="external-link"></i></a></p>
       <h3>資料與隱私</h3>

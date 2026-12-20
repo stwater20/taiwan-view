@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/eryanping-trail/#video","name":"阿里山・二延平歩道のライブカメラ","description":"嘉義県番路郷にある阿里山・二延平歩道のライブ映像。冬の夕暮れに低い雲が出たら、雲の上に残った尾根を一つ選びましょう。雲はどのくぼみを越え、どちら側でほどけていくでしょうか。","thumbnailUrl":"https://i.ytimg.com/vi/j2L_559nCjc/hqdefault.jpg","uploadDate":"2022-07-04T19:35:27-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/j2L_559nCjc?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=j2L_559nCjc","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/eryanping-trail/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/eryanping-trail/#place"},"creator":{"@type":"Organization","name":"阿里山国家風景区管理処","url":"https://www.youtube.com/channel/UCQqyZgPh9Lu0w_rmWWBvuNg"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/eryanping-trail/#place","name":"阿里山・二延平歩道","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"嘉義県","addressLocality":"番路郷"},"geo":{"@type":"GeoCoordinates","latitude":23.424369,"longitude":120.652775},"image":"https://taiwan-view.sectools.tw/assets/photos/j2L_559nCjc.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.424369,120.652775"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"嘉義県","item":"https://taiwan-view.sectools.tw/ja/places/chiayi-county/"},{"@type":"ListItem","position":4,"name":"阿里山・二延平歩道","item":"https://taiwan-view.sectools.tw/ja/camera/eryanping-trail/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 嘉義県 · 番路郷 · 山と森</p>
-        <p class="coords">23.4244° N &ensp; 120.6528° E</p>
+        <div>
+          <p class="coords">23.4244° N &ensp; 120.6528° E</p>
+          <div id="guideWeather" data-slug="eryanping-trail" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>冬の夕暮れに低い雲が出たら、雲の上に残った尾根を一つ選びましょう。雲はどのくぼみを越え、どちら側でほどけていくでしょうか。</p>

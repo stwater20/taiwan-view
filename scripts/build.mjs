@@ -143,7 +143,9 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     <link rel="icon" href="/assets/crest.svg">
     <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/base.css?v=5">
-    <link rel="stylesheet" href="/guide.css?v=6">
+    <link rel="stylesheet" href="/guide.css?v=6">${video ? `
+    <link rel="stylesheet" href="/weather.css?v=8">
+    <script type="module" src="/weather-guide.js?v=8"></script>` : ''}
     <script type="application/ld+json">${json}</script>
   </head>
   <body>
@@ -310,7 +312,10 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
         </div>
         <aside aria-label="${tr('景點位置和觀景提示','Location and viewing tips', '所在地と見どころ')}">
           <p class="eyebrow">${icon('map-pin')} ${escape(c.city)} · ${escape(c.district)} · ${escape(c.category)}</p>
-          <p class="coords">${c.lat.toFixed(4)}° N &ensp; ${c.lng.toFixed(4)}° E</p>
+          <div>
+            <p class="coords">${c.lat.toFixed(4)}° N &ensp; ${c.lng.toFixed(4)}° E</p>
+            <div id="guideWeather" data-slug="${escape(c.slug)}" hidden></div>
+          </div>
           <div class="tip">
             <h2>${icon('binoculars')} ${tr('觀景提示','What to watch for', 'ここに注目')}</h2>
             <p>${escape(c.tip)}</p>

@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/qilin-mountain/#video","name":"麒麟山森林公園のライブカメラ","description":"金門県烈嶼郷にある麒麟山森林公園のライブ映像。空気が澄んだ日は、手前の梢から水道の対岸へ視線を移してみましょう。橋が見分けられたら、その先に続く陸地を探してみてください。","thumbnailUrl":"https://i.ytimg.com/vi/M4EJtf_iP8s/hqdefault.jpg","uploadDate":"2025-05-08T00:27:19-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/M4EJtf_iP8s?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=M4EJtf_iP8s","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/qilin-mountain/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/qilin-mountain/#place"},"creator":{"@type":"Organization","name":"金門観光ガイド","url":"https://www.youtube.com/channel/UC6LcWhmbz6dbPtrIZXJn79A"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/qilin-mountain/#place","name":"麒麟山森林公園","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"金門県","addressLocality":"烈嶼郷"},"geo":{"@type":"GeoCoordinates","latitude":24.43916,"longitude":118.25456},"image":"https://taiwan-view.sectools.tw/assets/photos/M4EJtf_iP8s.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.43916,118.25456"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"金門県","item":"https://taiwan-view.sectools.tw/ja/places/kinmen/"},{"@type":"ListItem","position":4,"name":"麒麟山森林公園","item":"https://taiwan-view.sectools.tw/ja/camera/qilin-mountain/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 金門県 · 烈嶼郷 · 山と森</p>
-        <p class="coords">24.4392° N &ensp; 118.2546° E</p>
+        <div>
+          <p class="coords">24.4392° N &ensp; 118.2546° E</p>
+          <div id="guideWeather" data-slug="qilin-mountain" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>空気が澄んだ日は、手前の梢から水道の対岸へ視線を移してみましょう。橋が見分けられたら、その先に続く陸地を探してみてください。</p>

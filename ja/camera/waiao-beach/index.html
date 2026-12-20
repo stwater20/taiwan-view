@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/waiao-beach/#video","name":"外澳ビーチのライブカメラ","description":"宜蘭県頭城鎮にある外澳ビーチのライブ映像。日差しが斜めに浜を照らす頃がおすすめです。波が引いて次の波が来るまでの数秒間、ぬれた砂に空の色が映ります。","thumbnailUrl":"https://i.ytimg.com/vi/JbYreNO6deY/hqdefault.jpg","uploadDate":"2026-12-15T02:49:56-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/JbYreNO6deY?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=JbYreNO6deY","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/waiao-beach/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/waiao-beach/#place"},"creator":{"@type":"Organization","name":"東北角・宜蘭海岸国家風景区管理処","url":"https://www.youtube.com/@necoastnsa2903"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/waiao-beach/#place","name":"外澳ビーチ","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"宜蘭県","addressLocality":"頭城鎮"},"geo":{"@type":"GeoCoordinates","latitude":24.87804,"longitude":121.8415},"image":"https://taiwan-view.sectools.tw/assets/photos/JbYreNO6deY.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.87804,121.8415"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"宜蘭県","item":"https://taiwan-view.sectools.tw/ja/places/yilan/"},{"@type":"ListItem","position":4,"name":"外澳ビーチ","item":"https://taiwan-view.sectools.tw/ja/camera/waiao-beach/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 宜蘭県 · 頭城鎮 · 海岸</p>
-        <p class="coords">24.8780° N &ensp; 121.8415° E</p>
+        <div>
+          <p class="coords">24.8780° N &ensp; 121.8415° E</p>
+          <div id="guideWeather" data-slug="waiao-beach" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>日差しが斜めに浜を照らす頃がおすすめです。波が引いて次の波が来るまでの数秒間、ぬれた砂に空の色が映ります。</p>

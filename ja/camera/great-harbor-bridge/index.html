@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/great-harbor-bridge/#video","name":"高雄港・大港橋のライブカメラ","description":"高雄市塩埕区にある高雄港・大港橋のライブ映像。回転する様子を見るなら、午後3時ごろに橋の端と岸との間隔に注目。実際の運転時刻は、当日の港のお知らせでご確認ください。","thumbnailUrl":"https://i.ytimg.com/vi/nDxJ7sWfG_E/hqdefault.jpg","uploadDate":"2026-06-17T18:31:27-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/nDxJ7sWfG_E?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=nDxJ7sWfG_E","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/great-harbor-bridge/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/great-harbor-bridge/#place"},"creator":{"@type":"Organization","name":"棧貳庫 KW2","url":"https://www.youtube.com/channel/UCLLSFZWVFKf0bIph0x9vTjg"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/great-harbor-bridge/#place","name":"高雄港・大港橋","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"高雄市","addressLocality":"塩埕区"},"geo":{"@type":"GeoCoordinates","latitude":22.61976,"longitude":120.28254},"image":"https://i.ytimg.com/vi/nDxJ7sWfG_E/mqdefault.jpg","hasMap":"https://www.google.com/maps/search/?api=1&query=22.61976,120.28254"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"高雄市","item":"https://taiwan-view.sectools.tw/ja/places/kaohsiung/"},{"@type":"ListItem","position":4,"name":"高雄港・大港橋","item":"https://taiwan-view.sectools.tw/ja/camera/great-harbor-bridge/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 高雄市 · 塩埕区 · 街並み</p>
-        <p class="coords">22.6198° N &ensp; 120.2825° E</p>
+        <div>
+          <p class="coords">22.6198° N &ensp; 120.2825° E</p>
+          <div id="guideWeather" data-slug="great-harbor-bridge" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>回転する様子を見るなら、午後3時ごろに橋の端と岸との間隔に注目。実際の運転時刻は、当日の港のお知らせでご確認ください。</p>

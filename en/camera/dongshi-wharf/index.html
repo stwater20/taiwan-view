@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/dongshi-wharf/#video","name":"Dongshi Fisherman’s Wharf Live Cam","description":"Watch the live view of Dongshi Fisherman’s Wharf in Dongshi Township, Chiayi County. Around sunset, pan slowly from the open water back into the harbor.","thumbnailUrl":"https://i.ytimg.com/vi/TrWoNJ-wcq8/hqdefault.jpg","uploadDate":"2025-10-21T17:55:42-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/TrWoNJ-wcq8?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=TrWoNJ-wcq8","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/dongshi-wharf/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/dongshi-wharf/#place"},"creator":{"@type":"Organization","name":"Chiayi County Culture and Tourism Bureau","url":"https://www.youtube.com/channel/UCqCmgkzXxyQ9s6MRqKbz3nw"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/dongshi-wharf/#place","name":"Dongshi Fisherman’s Wharf","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Chiayi County","addressLocality":"Dongshi Township"},"geo":{"@type":"GeoCoordinates","latitude":23.44876,"longitude":120.13527},"image":"https://taiwan-view.sectools.tw/assets/photos/TrWoNJ-wcq8.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.44876,120.13527"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Chiayi County","item":"https://taiwan-view.sectools.tw/en/places/chiayi-county/"},{"@type":"ListItem","position":4,"name":"Dongshi Fisherman’s Wharf","item":"https://taiwan-view.sectools.tw/en/camera/dongshi-wharf/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Chiayi County · Dongshi Township · Coast</p>
-        <p class="coords">23.4488° N &ensp; 120.1353° E</p>
+        <div>
+          <p class="coords">23.4488° N &ensp; 120.1353° E</p>
+          <div id="guideWeather" data-slug="dongshi-wharf" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>Around sunset, pan slowly from the open water back into the harbor. Compare the colors lingering in the western sky with those still visible in the shadow of the port.</p>

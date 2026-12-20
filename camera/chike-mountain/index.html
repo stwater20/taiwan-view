@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/chike-mountain/#video","name":"赤科山即時影像","description":"觀看花蓮縣玉里鎮的赤科山即時影像，直播由花東縱谷國家風景區管理處提供。晴天看坡面上金黃和青綠交錯的田塊。若遇雲層遮住陽光，留意哪些顏色反而顯得更深。","thumbnailUrl":"https://i.ytimg.com/vi/5GTFLN9gZrc/hqdefault.jpg","uploadDate":"2023-10-15T18:37:02-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/5GTFLN9gZrc?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=5GTFLN9gZrc","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/chike-mountain/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/chike-mountain/#place"},"creator":{"@type":"Organization","name":"花東縱谷國家風景區管理處","url":"https://www.youtube.com/channel/UCfYcCVNyrcAK2N1bW3iSLvA"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/chike-mountain/#place","name":"赤科山","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"花蓮縣","addressLocality":"玉里鎮"},"geo":{"@type":"GeoCoordinates","latitude":23.3896,"longitude":121.393},"image":"https://taiwan-view.sectools.tw/assets/photos/5GTFLN9gZrc.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.3896,121.393"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"花蓮縣","item":"https://taiwan-view.sectools.tw/places/hualien/"},{"@type":"ListItem","position":4,"name":"赤科山","item":"https://taiwan-view.sectools.tw/camera/chike-mountain/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 花蓮縣 · 玉里鎮 · 山林</p>
-        <p class="coords">23.3896° N &ensp; 121.3930° E</p>
+        <div>
+          <p class="coords">23.3896° N &ensp; 121.3930° E</p>
+          <div id="guideWeather" data-slug="chike-mountain" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>晴天看坡面上金黃和青綠交錯的田塊。若遇雲層遮住陽光，留意哪些顏色反而顯得更深。</p>

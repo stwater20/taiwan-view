@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/shihmen-reservoir/#video","name":"石門水庫即時影像","description":"觀看桃園市大溪區的石門水庫即時影像，直播由遊桃園 Taoyuan Travel提供。清晨若遇上薄霧，先挑兩道相鄰的山稜作比較。霧氣散開時，看哪一道先露出完整的輪廓。","thumbnailUrl":"https://i.ytimg.com/vi/GUCaVR88ZFU/hqdefault.jpg","uploadDate":"2023-10-15T19:00:37-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/GUCaVR88ZFU?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=GUCaVR88ZFU","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/shihmen-reservoir/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/shihmen-reservoir/#place"},"creator":{"@type":"Organization","name":"遊桃園 Taoyuan Travel","url":"https://www.youtube.com/@TaoyuanTravel"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/shihmen-reservoir/#place","name":"石門水庫","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"桃園市","addressLocality":"大溪區"},"geo":{"@type":"GeoCoordinates","latitude":24.8112,"longitude":121.24411},"image":"https://taiwan-view.sectools.tw/assets/photos/GUCaVR88ZFU.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.8112,121.24411"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"桃園市","item":"https://taiwan-view.sectools.tw/places/taoyuan/"},{"@type":"ListItem","position":4,"name":"石門水庫","item":"https://taiwan-view.sectools.tw/camera/shihmen-reservoir/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 桃園市 · 大溪區 · 湖泊</p>
-        <p class="coords">24.8112° N &ensp; 121.2441° E</p>
+        <div>
+          <p class="coords">24.8112° N &ensp; 121.2441° E</p>
+          <div id="guideWeather" data-slug="shihmen-reservoir" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
           <p>清晨若遇上薄霧，先挑兩道相鄰的山稜作比較。霧氣散開時，看哪一道先露出完整的輪廓。</p>

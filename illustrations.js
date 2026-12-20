@@ -130,9 +130,9 @@ export function illustrations({left,h,w,bottom,space}) {
       .tv-lanterns{opacity:calc(var(--night,0) + var(--dawn,0) * .32 + var(--dusk,0) * .68)}
       @media(prefers-reduced-motion:no-preference){
         .tv-sail{animation:tv-voyage 21s ease-in-out infinite alternate}
-        .tv-hull{animation:tv-bob 3.7s ease-in-out infinite}
-        .tv-flag{transform-origin:6px -40px;animation:tv-pennant 1.8s ease-in-out infinite alternate}
-        .tv-tide{animation:tv-current 3.7s linear infinite}
+        .tv-hull{animation:tv-bob var(--bob,3.7s) ease-in-out infinite}
+        .tv-flag{transform-origin:6px -40px;animation:tv-pennant var(--flutter,1.8s) ease-in-out infinite alternate}
+        .tv-tide{animation:tv-current var(--bob,3.7s) linear infinite}
         .tv-ebb{animation-delay:-1.9s}
         .tv-flock{animation:tv-breeze 18s ease-in-out infinite alternate}
         .tv-glide{animation:tv-glide 5s var(--lag) ease-in-out infinite}

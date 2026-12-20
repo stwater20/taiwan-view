@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/chishang-heaven-road/#video","name":"Heaven Road, Chishang Live Cam","description":"Watch the live view of Heaven Road, Chishang in Chishang Township, Taitung County. Pick out the bend on a breezy afternoon.","thumbnailUrl":"https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault.jpg","uploadDate":"2024-01-23T00:45:28-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/6kUEK3LVrro?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=6kUEK3LVrro","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/chishang-heaven-road/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/chishang-heaven-road/#place"},"creator":{"@type":"Organization","name":"Amazing Taitung","url":"https://www.youtube.com/channel/UCT4jEYvUdpdN9oUALaypGfQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/chishang-heaven-road/#place","name":"Heaven Road, Chishang","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Taitung County","addressLocality":"Chishang Township"},"geo":{"@type":"GeoCoordinates","latitude":23.09504,"longitude":121.21569},"image":"https://taiwan-view.sectools.tw/assets/photos/6kUEK3LVrro.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.09504,121.21569"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Taitung County","item":"https://taiwan-view.sectools.tw/en/places/taitung/"},{"@type":"ListItem","position":4,"name":"Heaven Road, Chishang","item":"https://taiwan-view.sectools.tw/en/camera/chishang-heaven-road/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Taitung County · Chishang Township · Culture</p>
-        <p class="coords">23.0950° N &ensp; 121.2157° E</p>
+        <div>
+          <p class="coords">23.0950° N &ensp; 121.2157° E</p>
+          <div id="guideWeather" data-slug="chishang-heaven-road" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
           <p>Pick out the bend on a breezy afternoon. When whole swaths of rice lean over together, you can follow the path of the wind.</p>

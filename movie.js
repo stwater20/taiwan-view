@@ -1,4 +1,5 @@
 import {light} from './daylight.js?v=7'
+import {watchWeather} from './weather.js?v=8'
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const circuits=['fly','orbit','wide']
 const en=document.documentElement.lang==='en'
@@ -77,6 +78,7 @@ function fallback(div){
 }
 export function cinema({room,cams,icon,frame,selectSpot}){
   let renderer,queue,raf,token=0,index=0,elapsed=0,angle=0,liveSeconds=24,paused=false,live=false,then=0,seconds=8,shot=0
+  let weatherCamera,unwatch
   const q=sel=>room.querySelector(sel)
   const current=()=>queue[index]
   const prior=()=>queue[(index+queue.length-1)%queue.length]
@@ -96,6 +98,15 @@ export function cinema({room,cams,icon,frame,selectSpot}){
     index=(index+delta+queue.length)%queue.length
     if(delta)shot=(shot+1)%3
     const c=current()
+    if(weatherCamera!==c){
+      unwatch?.()
+      const weather=q('.filmWeather')
+      weather.hidden=true
+      weather.replaceChildren()
+      weather.removeAttribute('title')
+      weatherCamera=c
+      unwatch=watchWeather(c,weather,'film')
+    }
     live=false;elapsed=0;then=performance.now()
     room.classList.remove('airing')
     q('.theater').replaceChildren()
@@ -191,6 +202,7 @@ export function cinema({room,cams,icon,frame,selectSpot}){
   document.addEventListener('fullscreenchange',refreshFullscreen)
   room.addEventListener('close',()=>{
     token++;cancelAnimationFrame(raf)
+    unwatch?.();unwatch=null;weatherCamera=null
     renderer?.destroy();renderer=null
     room.replaceChildren()
     if(queue)selectSpot(current())
@@ -217,6 +229,7 @@ export function cinema({room,cams,icon,frame,selectSpot}){
       <div class="filmHead">
         <a class="filmLogo" href="./" aria-label="${say('島嶼此刻，回首頁','Taiwan View home','Taiwan View ホームへ')}"><img src="/assets/crest.svg" alt=""><span>${say('島嶼此刻','Taiwan View','Taiwan View')}</span></a>
         <span class="statusText"></span>
+        <div class="filmWeather" hidden></div>
         <button class="angle" title="${angleText}" aria-label="${angleText} · ${angles[0]}">${icon('video')}<span>${angles[0]}</span></button>
         <select class="speed" aria-label="${say('運鏡速度','Camera speed','カメラの移動速度')}">
           <option value="8">${say('標準運鏡','Normal','標準')}</option>

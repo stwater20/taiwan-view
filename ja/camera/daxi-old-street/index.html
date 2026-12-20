@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/daxi-old-street/#video","name":"大渓老街のライブカメラ","description":"桃園市大渓区にある大渓老街のライブ映像。看板より一段上に目を移し、屋根の縁をたどってみましょう。隣り合う二軒の破風はどんな曲線を描いているでしょうか。","thumbnailUrl":"https://i.ytimg.com/vi/XUWjAsajKXg/hqdefault.jpg","uploadDate":"2023-10-15T18:55:08-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/XUWjAsajKXg?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=XUWjAsajKXg","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/daxi-old-street/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/daxi-old-street/#place"},"creator":{"@type":"Organization","name":"桃園観光ガイド","url":"https://www.youtube.com/@TaoyuanTravel"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/daxi-old-street/#place","name":"大渓老街","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"桃園市","addressLocality":"大渓区"},"geo":{"@type":"GeoCoordinates","latitude":24.88633,"longitude":121.2857},"image":"https://taiwan-view.sectools.tw/assets/photos/XUWjAsajKXg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.88633,121.2857"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"桃園市","item":"https://taiwan-view.sectools.tw/ja/places/taoyuan/"},{"@type":"ListItem","position":4,"name":"大渓老街","item":"https://taiwan-view.sectools.tw/ja/camera/daxi-old-street/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 桃園市 · 大渓区 · 文化</p>
-        <p class="coords">24.8863° N &ensp; 121.2857° E</p>
+        <div>
+          <p class="coords">24.8863° N &ensp; 121.2857° E</p>
+          <div id="guideWeather" data-slug="daxi-old-street" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>看板より一段上に目を移し、屋根の縁をたどってみましょう。隣り合う二軒の破風はどんな曲線を描いているでしょうか。</p>

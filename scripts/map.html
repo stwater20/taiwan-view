@@ -29,9 +29,10 @@
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="/daylight.css?v=7">
-  <link rel="stylesheet" href="/movie.css?v=7">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <link rel="stylesheet" href="/movie.css?v=8">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=7"></script>
+  <script type="module" src="/app.js?v=8"></script>
 </head>
 <body class="closed">
   <header>
@@ -53,7 +54,7 @@
     <div id="map" aria-label="{{台灣即時影像地圖|Live webcam map of Taiwan|台湾のライブカメラマップ}}"></div>
     <div id="placeLayer"></div><div id="viewLayer" aria-label="{{全台直播預覽|Webcam previews|ライブカメラのプレビュー}}"></div>
     <div id="sky" hidden data-taiwan="{{台灣|Taiwan|台湾}}" data-preview="{{預覽|Preview|プレビュー}}">
-      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="{{台灣時間與天色|Taiwan time and sky|台湾時間と空の色}}">
+      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="{{台灣時間、天色與各地天氣|Taiwan time, sky and weather|台湾時間と各地の天気}}">
         <svg class="ic skyIcon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
         <span class="skyLead"></span><time></time><span class="skyName"></span><i data-icon="chevron-down"></i>
       </button>
@@ -67,6 +68,13 @@
           <button data-sky-mode="day">{{白天|Day|昼}}</button>
           <button data-sky-mode="dusk">{{黃昏|Dusk|夕暮れ}}</button>
           <button data-sky-mode="night">{{夜晚|Night|夜}}</button>
+        </div>
+        <div id="weatherClock">
+          <div class="wxHeader"><span>{{附近測站觀測|Nearby observations|周辺の観測値}}</span><a href="https://www.cwa.gov.tw/V8/{{C|E|C}}/W/OBS_County.html" target="_blank" rel="noopener">{{中央氣象署|Taiwan CWA|台湾中央気象署}} ↗</a></div>
+          <div id="weatherNearby" hidden></div>
+          <div id="weatherRows"></div>
+          <small id="weatherHint">{{放大地圖或選擇景點，查看附近的觀測。|Zoom in or select a place to see local observations.|地図を拡大するか、スポットを選んでください。}}</small>
+          <small>{{台灣時間。預覽天色不影響觀測資料。|Taiwan time. Sky previews use the latest available observations.|台湾時間。空の色を選んでも、天気は直近の観測値です。}}</small>
         </div>
       </div>
     </div>
@@ -135,6 +143,7 @@
       <h3>{{看風景|Watching the views|風景を楽しむ}}</h3>
       <p>{{點地圖上的照片開啟浮動直播，可拖曳上方的地名移動視窗。「電影模式」會自動帶你到下一站，抵達後播放靜音直播。暫停巡遊就能留在這一站，也能選「只看地圖」。|Select a photo on the map to open a live view. Drag the title to move it. Film tour flies between places and plays each live stream on mute. Pause the tour to stay or select Map only to keep flying.|地図上の写真を選ぶとライブ映像が開きます。地名をドラッグすると画面を移動できます。シネマツアーは各地を巡り、到着すると消音で再生します。気に入った場所で巡回を止めたり、地図だけを楽しんだりできます。}}</p>
       <p>{{點地圖上的時鐘，可以預覽不同天色，或選「跟隨台灣時間」。日出和日落以台灣中部估算。城市燈火依衛星夜光資料繪製，直播畫面不受影響。|Use the clock to preview the sky or follow Taiwan time. Sunrise and sunset are estimated for central Taiwan. City lights are illustrated using satellite data. Live video stays unchanged.|地図の時計で空の色を選ぶか、台湾時間に合わせられます。日の出と日の入りは台湾中部の推定時刻です。街の明かりは衛星データをもとに描いており、ライブ映像には影響しません。}}</p>
+      <p>{{照片旁的插畫來自景點附近的測站。點時鐘查看觀測時間。山區、海邊和市區的天氣可能相差很大，實景請看直播。測站停報或資料逾 75 分鐘時，當地插畫會暫時隱藏。|Weather illustrations use nearby stations. Open the clock for observation times. Conditions at the camera can differ, especially in the mountains and near the coast. Reports over 75 minutes old are hidden.|写真のそばの天気は付近の観測所の情報です。時計から観測時刻を確認できます。山間部や海沿いではカメラの場所と天候が異なることがあります。75 分を過ぎた観測値は表示しません。}} <a href="https://www.cwa.gov.tw/V8/{{C|E|C}}/W/OBS_County.html" target="_blank" rel="noopener">{{交通部中央氣象署測站觀測資料|Taiwan Central Weather Administration|台湾中央気象署の観測データ}}</a></p>
       <p>{{照片為景點示意照或頻道封面，地圖標記是概略位置。畫面、播出時段和嵌入權限由原頻道決定。收藏存放在這台裝置。|Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.|写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りはこの端末に保存されます。}}</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_{{zh|en|ja}}&amp;utm_content=about" target="_blank" rel="noopener">{{更多免費工具與小遊戲|More free tools and games|無料ツールとゲーム}} · SecTools.tw <i data-icon="external-link"></i></a></p>
       <h3>{{資料與隱私|Sources and privacy|出典とプライバシー}}</h3>

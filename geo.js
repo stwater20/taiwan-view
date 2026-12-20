@@ -1,5 +1,6 @@
+import {weatherOnMap} from './weather.js?v=8'
 import {lang,t} from './language.js?v=5'
-import {composeViews} from './views.js?v=7'
+import {composeViews} from './views.js?v=8'
 // The relief is a Web Mercator raster. Positions stay in WGS84 across layers.
 const $ = s => document.querySelector(s)
 const coords = c => [c.lat, c.lng]
@@ -26,6 +27,7 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
   const map = L.map('map',{attributionControl:false,zoomControl:false,zoomSnap:0.05,zoomDelta:1,minZoom:6,maxZoom:17,
     maxBounds:[[16,100],[33,139]],maxBoundsViscosity:.92,zoomAnimation:false,fadeAnimation:true})
   const overlay=$('#placeLayer'), feature=$('#feature')
+  const nearWeather=weatherOnMap(overlay)
   const base=L.layerGroup().addTo(map)
   const street=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,noWrap:true})
   const corner=(x,y)=>map.unproject([x*256,y*256],10)
@@ -147,6 +149,7 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
     document.body.classList.toggle('atlas',gallery)
     if(gallery){
       overlay.replaceChildren();feature.hidden=true;groups=[]
+      nearWeather([],frame)
       renderViews(frame)
       return
     }
@@ -182,6 +185,8 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
       html+='<button aria-label="'+title+'" class="marker '+(focus?'selected':many?'cluster':'')+'" style="--zone:'+'#097af7'+';left:'+p.x+'px;top:'+p.y+'px" data-group="'+i+'"><span class="pin">'+(many?items.length:icon)+'</span></button>'
     })
     overlay.innerHTML=html
+    const region=overview&&area!=='台灣'?L.latLngBounds(bounds[area]):null
+    nearWeather(region?groups.filter(g=>region.contains(coords(g.items[0]))):groups,frame)
   }
   function schedule(){
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})

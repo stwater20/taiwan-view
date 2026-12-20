@@ -1,0 +1,93 @@
+.weatherDetail:not([hidden]),.weatherLine:not([hidden]),.weatherMini:not([hidden]),.weatherStamp:not([hidden]){
+  display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums
+}
+.weatherDetail .tv-weather-art{width:45px;height:auto}
+.weatherDetail{margin-top:10px;color:var(--ink);line-height:1.45}
+.weatherDetail strong{font-size:15px;font-weight:600}
+.weatherDetail a,.weatherDetail small,.weatherLine a,.weatherLine small{color:var(--muted);font-size:12px;font-weight:480}
+.weatherDetail a{display:block}
+.weatherDetail a:hover,.weatherLine a:hover,#weatherClock a:hover{text-decoration:underline}
+#guideWeather{margin:12px 0 0;gap:10px}
+.weatherLine{font-size:13px;margin-top:3px;line-height:1.4;min-height:26px;flex-wrap:wrap;column-gap:8px;row-gap:0}
+.weatherLine .tv-weather-art{width:28px;height:auto}
+.weatherLine a{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+.weatherLine svg,.weatherDetail svg,.weatherMini svg,#weatherClock svg{filter:drop-shadow(0 1px 1px #254b4540)}
+.weatherMini{flex-shrink:0;font-size:13px;line-height:1.35;color:var(--ink)}
+.weatherMini .tv-weather-art{width:27px;height:auto}
+.weatherMini span,.grab .weatherMini span{font-size:12px;font-weight:600;overflow:visible}
+#player .weatherLine{margin-top:2px}
+#feature .weatherMini{margin-top:3px;justify-content:start}
+.weatherStamp{
+  position:absolute;left:-7px;top:-4px;gap:1px!important;pointer-events:none;
+  color:#21493e;font-size:13px;font-weight:630;line-height:1;isolation:isolate
+}
+.weatherStamp .tv-weather-art{width:42px;height:auto;filter:drop-shadow(0 1px 1px #19383680) drop-shadow(0 1px 5px #22493d30)}
+.weatherStamp span:not(:empty){margin:4px 0 0 -12px;border-radius:0 20px 20px 0;padding:4px 7px 4px 14px;background:#fffcf1f7;z-index:-1;box-shadow:0 2px 4px #203b3420}
+.weatherPatch{
+  position:absolute;width:clamp(65px,8.7vw,150px);aspect-ratio:1.3;pointer-events:none;
+  transform:translate(-50%,-58%);opacity:.76;mask-image:radial-gradient(ellipse,#000 38%,transparent 73%)
+}
+.lightPoint{z-index:1}
+.lightPoint.beacon{z-index:2}
+.weatherPatch i{position:absolute;pointer-events:none}
+.weatherPatch[data-kind=clear]{background:radial-gradient(ellipse,#ffe97680 1%,#ffdf8736 45%,transparent 69%);opacity:calc(.95 - var(--night,0) * .84)}
+.weatherPatch:is([data-kind=cloudy],[data-kind=fog],[data-kind=partly]) i{
+  width:74%;left:6%;height:19%;border-radius:80%;top:26%;
+  background:linear-gradient(175deg,#fffef9bb,#fdfffe11);filter:blur(3px);opacity:.55;transform:rotate(-6deg)
+}
+.weatherPatch i:nth-child(2){margin:8% 0 0 22%}
+.weatherPatch i:nth-child(3){margin:22% 0 0 7%}
+.weatherPatch[data-kind=partly]{opacity:.52}
+.weatherPatch[data-kind=fog]{background:radial-gradient(#d6ede686,transparent 79%)}
+.weatherPatch:is([data-kind=rain],[data-kind=storm],[data-kind=snow]){background:radial-gradient(#264d7363,transparent 82%);opacity:1}
+.weatherPatch:is([data-kind=rain],[data-kind=storm],[data-kind=snow]) i{
+  left:var(--x);top:var(--y);height:15%;width:1.7px;border-radius:5px;background:#d4f6ff;
+  box-shadow:0 1px 2px #10516685;transform:translateY(130%) rotate(16deg)
+}
+.weatherPatch[data-kind=snow] i{width:4px;height:4px;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+  .weatherPatch:is([data-kind=rain],[data-kind=storm],[data-kind=snow]) i{animation:local-rain 1.1s linear var(--lag) infinite}
+  .weatherPatch[data-kind=snow] i{animation-duration:3.6s}
+  .weatherPatch:is([data-kind=cloudy],[data-kind=partly],[data-kind=fog]) i{animation:local-haze 8s ease-in-out var(--lag) infinite alternate}
+  .weatherStamp .tv-weather-art{animation:weather-drift 5s ease-in-out infinite alternate}
+}
+@keyframes weather-drift{to{transform:translateY(-2.5px) rotate(-3deg)}}
+@keyframes local-rain{0%{opacity:0;transform:translate(5px,-7px) rotate(16deg)}28%,67%{opacity:1}100%{opacity:0;transform:translate(var(--drift),33px) rotate(16deg)}}
+@keyframes local-haze{from{transform:translate(-18%,-5%) rotate(-7deg)}to{transform:translate(12%,5%) rotate(-7deg)}}
+#skyMenu{max-height:calc(100dvh - var(--head) - 69px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;width:min(294px,95vw)}
+#weatherClock{border-top:1px solid var(--line);margin:9px 2px 0;padding:9px 5px 4px;font-size:12px;font-variant-numeric:tabular-nums}
+#weatherClock .wxHeader,.stationRow,.stationRow>span:last-child{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#weatherClock .wxHeader{color:var(--muted);margin:0 0 5px;font-weight:600}
+.stationRow{line-height:1.4;min-height:43px;white-space:nowrap}
+.stationRow>span:first-child{overflow:hidden;text-overflow:ellipsis}
+#weatherClock .tv-weather-art{width:25px;height:auto}
+#weatherClock time{min-width:0;font-size:11px;color:var(--muted);margin-left:4px}
+#weatherClock small{font-size:12px;color:var(--muted)}
+#weatherClock small{color:var(--muted);font-size:11px;display:block;margin-top:5px}
+@media(max-width:1020px){
+  .weatherStamp{left:-5px;top:-3px;font-size:12px}
+  .weatherStamp .tv-weather-art{width:34px}
+}
+@media(max-width:800px){
+  .weatherStamp{left:2px;top:-9px;font-size:11px}
+  .weatherStamp .tv-weather-art{width:31px}
+  .weatherStamp span:not(:empty){padding:3px 5px 3px 11px}
+  #feature .weatherMini{gap:3px}
+  #feature .weatherMini svg{width:20px}
+}
+@media(max-width:360px){
+  .weatherStamp .tv-weather-art{width:27px}
+  .weatherStamp{top:-5px}
+}
+
+body:not(.atlas) #weatherRows,.atlas #weatherHint, #weatherNearby:not([hidden])~#weatherHint{display:none}
+#weatherClock .stationRow a{font-size:11px;color:var(--muted);display:flex;gap:4px}
+.stationRow a span:first-child{overflow:hidden;text-overflow:ellipsis}
+.stationRow a span+span{flex:none}
+.stationRow a span+span:before{content:"· "}
+.stationRow>span:first-child>span{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:590}
+.stationRow>span:last-child{flex:none}
+#weatherClock small{line-height:1.5}
+.weatherPatch.mapped{width:clamp(93px,11vw,165px)}
+@media(min-width:801px) and (max-height:765px){#sky{top:6px}#skyToggle{height:33px}}
+@media(min-width:801px) and (max-height:640px){#skyToggle{height:29px}.weatherStamp{top:0}}

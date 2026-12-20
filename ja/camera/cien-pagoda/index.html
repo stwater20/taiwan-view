@@ -27,6 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
+  <link rel="stylesheet" href="/weather.css?v=8">
+  <script type="module" src="/weather-guide.js?v=8"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/cien-pagoda/#video","name":"日月潭・慈恩塔のライブカメラ","description":"南投県魚池郷にある日月潭・慈恩塔のライブ映像。晴れた日は湖に突き出た涵碧半島を探し、手前と奥の岸を見分けてみましょう。山影が水面に映ると、湖岸の曲がり方に奥行きが生まれます。","thumbnailUrl":"https://i.ytimg.com/vi/cVxpg5d_D58/hqdefault.jpg","uploadDate":"2026-07-19T17:23:42-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/cVxpg5d_D58?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=cVxpg5d_D58","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/cien-pagoda/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/cien-pagoda/#place"},"creator":{"@type":"Organization","name":"慈恩塔","url":"https://www.youtube.com/channel/UC4IvKKR24o_DWD90-Z8D32A"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/cien-pagoda/#place","name":"日月潭・慈恩塔","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"南投県","addressLocality":"魚池郷"},"geo":{"@type":"GeoCoordinates","latitude":23.84199,"longitude":120.92081},"image":"https://taiwan-view.sectools.tw/assets/photos/cVxpg5d_D58.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.84199,120.92081"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"南投県","item":"https://taiwan-view.sectools.tw/ja/places/nantou/"},{"@type":"ListItem","position":4,"name":"日月潭・慈恩塔","item":"https://taiwan-view.sectools.tw/ja/camera/cien-pagoda/"}]}]}</script>
 </head>
 <body>
@@ -58,7 +60,10 @@
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 南投県 · 魚池郷 · 湖</p>
-        <p class="coords">23.8420° N &ensp; 120.9208° E</p>
+        <div>
+          <p class="coords">23.8420° N &ensp; 120.9208° E</p>
+          <div id="guideWeather" data-slug="cien-pagoda" hidden></div>
+        </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
           <p>晴れた日は湖に突き出た涵碧半島を探し、手前と奥の岸を見分けてみましょう。山影が水面に映ると、湖岸の曲がり方に奥行きが生まれます。</p>
