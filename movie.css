@@ -19,6 +19,7 @@
 .filmHead,.console{position:absolute;left:var(--inset);right:var(--inset);gap:12px;z-index:2}
 .filmHead{top:calc(22px + env(safe-area-inset-top))}
 .filmLogo{gap:10px;font:650 clamp(20px,1.8vw,28px)/1 var(--serif);color:var(--pine);white-space:nowrap}
+.filmLogo:hover span{text-decoration:underline;text-underline-offset:5px}
 .filmLogo img{width:40px;height:40px;object-fit:contain}
 .statusText{margin-right:auto;border-left:1px solid #22605255;padding-left:13px;font-size:13px;color:var(--pine);letter-spacing:.045em;white-space:nowrap}
 #cinemaRoom :is(button,select,a):focus-visible{outline:2px solid var(--pine);outline-offset:3px}
@@ -164,3 +165,38 @@
   .airing .theater,.locationTitle{animation:openShot .55s ease-out both}
   @keyframes openShot{from{opacity:0}to{opacity:1}}
 }
+
+/* Paper at dawn and dusk, warm ivory lettering after dark. Keep the controls
+   on their own light surface so that contrast stays constant through the tour. */
+#cinemaRoom{
+  background:linear-gradient(160deg,
+    rgb(255 187 166 / var(--dawn,0)),rgb(248 213 170 / var(--dawn,0))),
+    linear-gradient(150deg,rgb(245 170 98 / var(--dusk,0)),rgb(121 89 143 / var(--dusk,0))),
+    linear-gradient(rgb(10 25 47 / var(--night,0)),rgb(14 36 58 / var(--night,0))),#d7e7d8
+}
+#cinemaRoom .scrim::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 89% -5%,rgb(255 157 157 / calc(.34 * var(--dawn,0))),transparent 58%),
+    radial-gradient(ellipse at 15% -10%,rgb(253 164 77 / calc(.36 * var(--dusk,0))),transparent 55%)
+}
+#cinemaRoom.airing .theater{
+  background:linear-gradient(155deg,rgb(255 209 187 / var(--dawn,0)),rgb(255 235 210 / var(--dawn,0))),
+    linear-gradient(145deg,rgb(255 218 168 / var(--dusk,0)),rgb(208 187 207 / var(--dusk,0))),
+    radial-gradient(ellipse at 50% 100%,#dce9d9,transparent 65%),#f9f5e9
+}
+html[data-period="night"] #cinemaRoom .scrim{
+  background:linear-gradient(180deg,#071628ce,transparent 23%),
+    radial-gradient(ellipse 80% 52% at 6% 94%,#071829f5 8%,#0a1e38bc 50%,transparent 96%),
+    linear-gradient(0deg,#071627a8,transparent 25%)
+}
+html[data-period="night"] #cinemaRoom.airing .theater{
+  background:radial-gradient(ellipse at 72% 5%,#243953,transparent 69%),#0c1c30
+}
+html[data-period="night"] #cinemaRoom :is(.locationTitle,.filmLogo,.statusText,.liveHeading,.liveCaption){
+  --type:#fff7e5;--pine:#ffe7bf;--olive:#f1e9da;--ochre:#f2be6d;
+  color:var(--type);text-shadow:0 1px 6px #0a1c30,0 2px 18px #0a1c30c7
+}
+html[data-period="night"] #cinemaRoom .filmLogo img{
+  background:#fff7e7;border-radius:50%;padding:4px
+}
+html[data-period="night"] #cinemaRoom .statusText{border-color:#fff2cf6b}

@@ -28,9 +28,10 @@
   <link rel="stylesheet" href="/vendor/leaflet.css">
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/style.css?v=5">
-  <link rel="stylesheet" href="/movie.css?v=5">
+  <link rel="stylesheet" href="/daylight.css?v=7">
+  <link rel="stylesheet" href="/movie.css?v=7">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=5"></script>
+  <script type="module" src="/app.js?v=7"></script>
 </head>
 <body class="closed">
   <header>
@@ -51,6 +52,24 @@
   <main>
     <div id="map" aria-label="Live webcam map of Taiwan"></div>
     <div id="placeLayer"></div><div id="viewLayer" aria-label="Webcam previews"></div>
+    <div id="sky" hidden data-taiwan="Taiwan" data-preview="Preview">
+      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="Taiwan time and sky">
+        <svg class="ic skyIcon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+        <span class="skyLead"></span><time></time><span class="skyName"></span><i data-icon="chevron-down"></i>
+      </button>
+      <div id="skyMenu" hidden>
+        <button data-sky-mode="auto"><i data-icon="clock-3"></i>Follow Taiwan time<i data-icon="check"></i></button>
+        <div class="solarTimes" title="Estimates for central Taiwan">
+          <span>Sunrise <b class="sunrise"></b></span><span>Sunset <b class="sunset"></b></span>
+        </div>
+        <div class="skyOptions" role="group" aria-label="Preview sky">
+          <button data-sky-mode="dawn">Dawn</button>
+          <button data-sky-mode="day">Day</button>
+          <button data-sky-mode="dusk">Dusk</button>
+          <button data-sky-mode="night">Night</button>
+        </div>
+      </div>
+    </div>
     <div id="floats" aria-label="Floating players"></div>
     <aside id="storyRail">
       <div class="intro">
@@ -115,11 +134,12 @@
       <p>Watch clouds drift over the mountains, waves break on the coast and city lights come on across Taiwan.</p>
       <h3>Watching the views</h3>
       <p>Select a photo on the map to open a live view. Drag the title to move it. Film tour flies between places and plays each live stream on mute. Pause the tour to stay or select Map only to keep flying.</p>
+      <p>Use the clock to preview the sky or follow Taiwan time. Sunrise and sunset are estimated for central Taiwan. City lights are illustrated using satellite data. Live video stays unchanged.</p>
       <p>Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=about" target="_blank" rel="noopener">More free tools and games · SecTools.tw <i data-icon="external-link"></i></a></p>
       <h3>Sources and privacy</h3>
       <p>Live streams and some thumbnails connect to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. Street maps load OpenStreetMap tiles. Videos belong to their channels. The Wuling Pass feed is provided by 台灣即時影像監視器. <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>
-      <p><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">Taiwan elevation data</a> · <a href="https://data.gov.tw/dataset/7442">County boundaries</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">Taiwan Tourism Administration</a> · <a href="/assets/photo-credits.json">Photo credits</a> · <a href="https://data.gov.tw/license">Open Government Data License</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
+      <p><a href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble 2016</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">Taiwan elevation data</a> · <a href="https://data.gov.tw/dataset/7442">County boundaries</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">Taiwan Tourism Administration</a> · <a href="/assets/photo-credits.json">Photo credits</a> · <a href="https://data.gov.tw/license">Open Government Data License</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
       <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub · Report an issue <i data-icon="external-link"></i></a>
     </article>
   </dialog>

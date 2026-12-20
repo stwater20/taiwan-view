@@ -1,5 +1,5 @@
 import {lang,t} from './language.js?v=5'
-import {composeViews} from './views.js?v=5'
+import {composeViews} from './views.js?v=7'
 // The relief is a Web Mercator raster. Positions stay in WGS84 across layers.
 const $ = s => document.querySelector(s)
 const coords = c => [c.lat, c.lng]
@@ -31,6 +31,11 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
   const corner=(x,y)=>map.unproject([x*256,y*256],10)
   const ocean=L.imageOverlay('/assets/coast.webp',[corner(836,432),corner(876,460)],{interactive:false,className:'oceanTiles'}).addTo(base)
   const relief=L.imageOverlay('/assets/island.webp',[corner(853,437),corner(860,449)],{interactive:false}).addTo(base)
+  // Composite once so sea and terrain crossfade without a coastline seam.
+  map.createPane('night')
+  L.imageOverlay('/assets/night-coast.webp',ocean.getBounds(),{pane:'night',interactive:false}).addTo(base)
+  L.imageOverlay('/assets/night-island.webp',relief.getBounds(),{pane:'night',interactive:false}).addTo(base)
+  map.getContainer().dataset.basemap='island'
   let layer='island',autoStreet='',browsing=true,page=0
   const viewLayer=$('#viewLayer')
   let lastLayout='', coast, borders
@@ -79,6 +84,7 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
     if(manual)autoStreet=''
     if(next===layer)return
     layer=next
+    map.getContainer().dataset.basemap=next
     const local=next!=='street'
     if(local!==terrain()){
       map.removeLayer(local?street:base)

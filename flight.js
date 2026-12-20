@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.min.js?v=5'
+import {light} from './daylight.js?v=7'
 
 // Geographic units are zoom-10 Web Mercator tiles, relative to the DEM centre.
 // +X east, +Y up, +Z south. The heightfield stores 16 metres per sample unit.
@@ -50,13 +51,15 @@ const terrainVS = `
 // the 2D atlas. A broad, view-dependent reflection keeps the water smooth
 // even when the camera skims the horizon on a small screen.
 const terrainFS = `
-  uniform sampler2D sea, island;
+  uniform sampler2D sea, island, nightSea, nightIsland;
+  uniform vec3 period;
   uniform float distanceToFocus;
   varying vec3 world, slope;
   void main(){
     vec2 p=world.xz;
     vec2 a=(p+vec2(20.5,11.))/vec2(40.,28.);
     vec2 b=p/vec2(7.,12.)+.5;
+    float dawn=period.x, dusk=period.y, night=period.z;
     vec4 water=texture2D(sea,a);
     vec4 land=texture2D(island,b);
     float edge=min(min(b.x,b.y),min(1.-b.x,1.-b.y));
@@ -64,7 +67,8 @@ const terrainFS = `
     vec3 deep=vec3(.71,.863,.84);
     vec3 blue=mix(deep,water.rgb,water.a);
     vec3 n=normalize(slope);
-    vec3 sun=normalize(vec3(-.65,.92,-.48));
+    vec3 noon=vec3(-.65,.92,-.48);
+    vec3 sun=normalize(noon+dawn*vec3(1.6,-.50,.18)+dusk*vec3(-.31,-.6,.64));
     vec3 viewRay=cameraPosition-world;
     float dist=length(viewRay);
     vec3 eye=viewRay/dist;
@@ -78,9 +82,27 @@ const terrainFS = `
     float shimmer=pow(max(0.,dot(normalize(sun+eye),vec3(0.,1.,0.))),16.);
     float ocean=(1.-land.a)*smoothstep(.05,.29,blue.b-blue.r);
     base+=vec3(1.,.95,.80)*ocean*shimmer*.075;
+    // Grazing sunlight warms exposed terrain. Cooler shadows on the
+    // opposite faces keep the ridgelines distinct at sunrise and sunset.
+    float sunlit=smoothstep(-.3,.87,light);
+    vec3 morning=mix(vec3(.96,.61,.65),vec3(1.,.83,.58),sunlit);
+    vec3 evening=mix(vec3(.33,.24,.49),vec3(1.,.63,.24),sunlit);
+    base=mix(base,morning,dawn*.28);
+    base=mix(base,evening,dusk*(.53-.17*sunlit));
+    base+=vec3(1.,.68,.33)*ocean*shimmer*(.16*dawn+.21*dusk);
+    if(night>0.){
+      vec4 deepWater=texture2D(nightSea,a);
+      vec4 towns=texture2D(nightIsland,b);
+      vec3 bay=mix(vec3(.038,.095,.171),deepWater.rgb,deepWater.a);
+      float windows=smoothstep(.06,.36,towns.r-towns.b);
+      vec3 ridge=towns.rgb*(1.+(.18*light-.06)*(1.-windows));
+      vec3 nocturne=mix(bay,ridge,towns.a*smoothstep(0.,.007,edge));
+      base=mix(base,nocturne,night);
+    }
     float haze=1.-exp(-.029*min(dist,9.)-.57*max(0.,dist/distanceToFocus-1.));
     haze=max(haze,1.-smoothstep(.03,.32,eye.y));
-    vec3 mist=vec3(.983,.962,.896);
+    vec3 mist=vec3(.983,.962,.896)*max(0.,1.-dawn-dusk-night)
+      +vec3(1.,.785,.712)*dawn+vec3(.933,.596,.452)*dusk+vec3(.076,.137,.224)*night;
     vec3 col=mix(base,mist,clamp(haze,0.,1.));
     gl_FragColor=vec4(col,1.);
   }
@@ -110,6 +132,7 @@ const routeVS = `
 `
 const routeFS = `
   uniform float progress, strength;
+  uniform vec3 period;
   varying vec2 v;
   void main(){
     float r=abs(v.y);
@@ -117,7 +140,8 @@ const routeFS = `
     float ink=1.-smoothstep(.21,.42,r);
     float paper=1.-smoothstep(.51,.79,r);
     vec3 color=mix(vec3(1.,.988,.925),vec3(.133,.376,.322),ink);
-    gl_FragColor=vec4(color,paper*strength*(.95-.43*ahead));
+    vec3 moonlit=mix(vec3(.075,.141,.196),vec3(1.,.777,.407),ink);
+    gl_FragColor=vec4(mix(color,moonlit,period.z),paper*strength*(.95-.43*ahead));
   }
 `
 function ribbon(){
@@ -154,11 +178,12 @@ const beaconVS = `
 `
 const beaconFS = `
   uniform float isHead, amplitude;
+  uniform vec3 period;
   varying vec2 v;
   void main(){
     float d=length(v);
     vec3 paper=vec3(1.,.986,.925);
-    vec3 green=vec3(.133,.376,.322);
+    vec3 green=mix(vec3(.133,.376,.322),vec3(.988,.752,.384),period.z);
     vec3 gold=vec3(.843,.573,.216);
     float edge=max(.035,fwidth(d));
     float inner=1.-smoothstep(.49-edge,.49+edge,d);
@@ -182,22 +207,37 @@ export async function createFlight(container) {
   if (!gl) throw new Error('WebGL 2 unavailable')
   const renderer=new THREE.WebGLRenderer({canvas,context:gl,alpha:false,antialias:true})
   const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(44,1,.04,100)
-  const textures=[], loader=new THREE.TextureLoader()
+  const compact=min(innerWidth,innerHeight)<600
+  const textures=new Set(), loader=new THREE.TextureLoader()
+  function release(tex){
+    if(!tex||!textures.delete(tex))return
+    tex.dispose()
+    tex.image?.close?.()
+  }
   let disposed=false, observer
   function destroy(){
     if(disposed) return
     disposed=true
     observer?.disconnect()
     scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
-    for(const texture of textures) texture.dispose()
+    for(const tex of textures) release(tex)
     renderer.dispose()
     renderer.forceContextLoss()
     canvas.remove()
   }
   async function texture(filename){
     const tex=await loader.loadAsync(url(filename))
-    if(disposed){tex.dispose();return}
-    textures.push(tex)
+    if(compact && tex.image && typeof createImageBitmap==='function'){
+      const {width,height}=tex.image
+      try{
+        tex.image=await createImageBitmap(tex.image,{
+          resizeWidth:Math.round(width/2),resizeHeight:Math.round(height/2),
+          resizeQuality:'high',premultiplyAlpha:'none'
+        })
+      }catch{/* The original image is also a valid texture. */}
+    }
+    textures.add(tex)
+    if(disposed){release(tex);return}
     tex.flipY=false
     tex.anisotropy=min(4,renderer.capabilities.getMaxAnisotropy())
     return tex
@@ -211,16 +251,52 @@ export async function createFlight(container) {
   }
 
   try{
-    const [sea,island,heights]=await Promise.all([texture('coast.webp'),texture('island.webp'),elevation()])
+    // Keep only the active atlas in GPU memory outside twilight. Both
+    // samplers share that pair until the opposite atlas has fully decoded.
+    const maps=[null,null], pending=[false,false], retry=[0,0]
+    async function loadAtlas(i){
+      pending[i]=true
+      const prefix=i?'night-':''
+      const results=await Promise.allSettled([texture(prefix+'coast.webp'),texture(prefix+'island.webp')])
+      pending[i]=false
+      if(disposed)return
+      if(results.some(r=>r.status==='rejected')){
+        for(const r of results)release(r.value)
+        retry[i]=performance.now()+30000
+        throw new Error('Film atlas unavailable')
+      }
+      maps[i]=results.map(r=>r.value)
+    }
+    const [heights]=await Promise.all([elevation(),loadAtlas(light.night>=.5?1:0)])
     const screen=new THREE.Vector2(), distanceToFocus={value:1}
-    const shared={screen:{value:screen}}
+    const period={value:new THREE.Vector3()}
+    const shared={screen:{value:screen},period}
+    const base={sea:{},island:{},nightSea:{},nightIsland:{},distanceToFocus,period}
+    function updateLight(){
+      const {dawn,dusk,night}=light
+      for(let i=0;i<2;i++){
+        const required=i?night>0:night<1
+        if(required&&!maps[i]&&!pending[i]&&performance.now()>=retry[i]){
+          loadAtlas(i).catch(()=>{}) // Keep the current map during a transient outage.
+        }else if(!required&&maps[i]&&maps[1-i]){
+          maps[i].forEach(release)
+          maps[i]=null
+        }
+      }
+      const dayMap=maps[0]||maps[1], nightMap=maps[1]||maps[0]
+      base.sea.value=dayMap[0]
+      base.island.value=dayMap[1]
+      base.nightSea.value=nightMap[0]
+      base.nightIsland.value=nightMap[1]
+      period.value.set(dawn,dusk,maps[1]?maps[0]?night:1:0)
+    }
+    updateLight()
     renderer.setClearColor(0xfbf5e5)
     canvas.style.cssText='width:100%;height:100%;display:block;pointer-events:none'
     canvas.setAttribute('aria-hidden','true')
-    const compact=min(innerWidth,innerHeight)<600
     const terrain=new THREE.Mesh(reliefGeometry(heights,compact?2:1),new THREE.ShaderMaterial({
       vertexShader:terrainVS, fragmentShader:terrainFS,
-      uniforms:{sea:{value:sea},island:{value:island},distanceToFocus}
+      uniforms:base
     }))
     scene.add(terrain)
     function lightMesh(geometry,vertexShader,fragmentShader,values,order){
@@ -243,13 +319,13 @@ export async function createFlight(container) {
     lightMesh(ribbon(),routeVS,routeFS,route,1)
     const marker=(head=false)=>lightMesh(new THREE.PlaneGeometry(),beaconVS,beaconFS,
       {isHead:{value:head?1:0},amplitude:{value:1}},head?3:2)
-    const origin=marker(), destination=marker(), light=marker(true)
+    const origin=marker(), destination=marker(), bead=marker(true)
     function resize(){
       const w=max(1,container.clientWidth), h=max(1,container.clientHeight)
       screen.set(w,h)
       camera.aspect=w/h
       camera.updateProjectionMatrix()
-      renderer.setPixelRatio(min(devicePixelRatio||1,1.75,Math.sqrt(2600000/(w*h))))
+      renderer.setPixelRatio(min(devicePixelRatio||1,1.75,Math.sqrt((compact?1350000:2600000)/(w*h))))
       renderer.setSize(w,h,false)
     }
     resize()
@@ -261,6 +337,7 @@ export async function createFlight(container) {
     function move(from,to,t,angle='fly'){
       if(disposed) return
       if(gl.isContextLost()) throw new Error('WebGL context lost')
+      updateLight()
       if(lastFrom!==from||lastTo!==to){
         lastFrom=from
         lastTo=to
@@ -283,8 +360,8 @@ export async function createFlight(container) {
       route.strength.value=smoothstep(length,.008,.16)
       origin.material.uniforms.amplitude.value=(1-.76*progress)*route.strength.value
       destination.material.uniforms.amplitude.value=.55+.45*progress
-      light.position.lerpVectors(startPoint,endPoint,progress)
-      light.position.y+=arc
+      bead.position.lerpVectors(startPoint,endPoint,progress)
+      bead.position.y+=arc
       focus.lerpVectors(startPoint,endPoint,progress)
       focus.y+=arc*.5
       const portrait=max(1,1/camera.aspect)

@@ -1,0 +1,84 @@
+:root{--night:0;--dawn:0;--day:1;--dusk:0}
+main{
+  --sea:color-mix(in srgb,#c4deda,#19384c calc(100% * var(--night)));
+  --paperTone:color-mix(in srgb,#fbf8ef,#132e40 calc(100% * var(--night)));
+  --coastInk:color-mix(in srgb,#395d4e,#ffedc6 calc(100% * var(--night)));
+  background:var(--sea)
+}
+#map{background:var(--sea)}
+#map .leaflet-night-pane{opacity:var(--night);z-index:410;pointer-events:none}
+#map:not([data-basemap=island]) .leaflet-night-pane{display:none}
+#map[data-basemap=terrain] .leaflet-overlay-pane{filter:brightness(calc(1 - .52 * var(--night)))}
+#map[data-basemap=street] .leaflet-tile-pane{filter:brightness(calc(1 - .24 * var(--night)))}
+#map:before,#map:after{content:"";position:absolute;inset:0;z-index:450;pointer-events:none}
+#map:before{
+  opacity:var(--dawn);
+  background:radial-gradient(ellipse at 72% 0%,#fff4ce94,transparent 55%),linear-gradient(170deg,#eba7a4aa 0%,#ffdbc548 46%,#a7b8e032 80%)
+}
+#map:after{
+  opacity:var(--dusk);
+  background:radial-gradient(ellipse at 34% 26%,#ffe4aa8c,transparent 46%),linear-gradient(130deg,#ffb1519c 20%,#ed955c50 52%,#8655868a 90%),linear-gradient(10deg,#5841697a,transparent 64%)
+}
+main:before{
+  background:linear-gradient(90deg,var(--paperTone),var(--paperTone) calc(var(--offset) - 110px),
+    color-mix(in srgb,var(--paperTone) 94%,transparent) calc(var(--offset) - 20px),
+    color-mix(in srgb,var(--paperTone) 52%,transparent) calc(var(--offset) + 50px),transparent calc(var(--offset) + 180px)),
+    linear-gradient(color-mix(in srgb,var(--paperTone) 30%,transparent),transparent 27%,transparent 73%,color-mix(in srgb,var(--paperTone) 35%,transparent))
+}
+.thread{stroke:var(--coastInk)}
+#credits{color:var(--coastInk)}
+#credits button:hover{color:inherit;text-decoration:underline}
+main:has(#map[data-basemap=street]) #credits{color:#14382e;background:#fbf8efdc;border-radius:6px;padding:0 6px}
+html[data-period=night] #storyRail{
+  --ink:#fffae9;--muted:#c3d8d9;--line:#fce7c147;--blue:#b3e3d1;color:var(--ink)
+}
+html[data-period=night] .intro h1{color:#fff7dc}
+html[data-period=night] .intro h1:after{filter:brightness(0) invert(1);opacity:.78}
+html[data-period=night] :is(#featureHeader span,.railLinks button,.heroTitle .heart[aria-pressed=true]){color:#ffda9e}
+html[data-period=night] #spotlight p{color:#deebea}
+html[data-period=night] :is(#showList,#featureHeader button){background:#fffbed;color:#21463a}
+html[data-period=night] #cinema{background:#286757;color:#fffaf0;border:1px solid #a3d8c58a}
+html[data-period=night] #cinema:hover{background:#357d6a}
+html[data-period=night] .lightPoint.beacon{box-shadow:0 0 12px #ffd887ac,0 1px 4px #5638148f}
+#sky{position:absolute;top:12px;right:var(--edge);z-index:6}
+#skyToggle,#skyMenu{
+  border:1px solid #fff9;box-shadow:var(--shadow);background:var(--glass);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink)
+}
+#skyToggle{height:36px;gap:6px;padding:0 12px;display:flex;border-radius:30px;font-size:13px;font-variant-numeric:tabular-nums}
+#skyToggle:hover,#skyToggle[aria-expanded=true]{background:#fffcf5}
+#skyToggle time{min-width:0;font-size:inherit}
+#skyToggle .ic{width:15px;height:15px}
+#skyToggle .skyIcon{color:#9a6624;width:17px;height:17px}
+#skyToggle[aria-expanded=true] .ic:last-child{transform:rotate(180deg)}
+.skyName{padding-left:9px;margin-left:3px;border-left:1px solid var(--line);line-height:1.1}
+#skyMenu{position:absolute;right:0;top:calc(100% + 8px);width:249px;border-radius:19px;padding:10px;font-size:14px}
+#skyMenu button{border-radius:12px;height:38px}
+#skyMenu button:hover{background:#e7ece2}
+#skyMenu button[aria-pressed=true]{background:var(--tint);color:#184d41}
+#skyMenu button[data-sky-mode=auto]{width:100%;justify-content:flex-start;padding-inline:11px}
+#skyMenu button[data-sky-mode=auto] .ic:last-child{margin-left:auto}
+#skyMenu button[aria-pressed=false] .ic:last-child{visibility:hidden}
+.solarTimes{display:flex;justify-content:space-between;color:#49645c;font-size:12px;padding:8px 9px 11px;border-bottom:1px solid var(--line)}
+.solarTimes b{font-weight:530}
+.skyOptions{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding-top:8px}
+.skyOptions button{justify-content:start;padding-left:12px;gap:9px}
+.skyOptions button:before{content:"";width:21px;height:21px;border-radius:50%;box-shadow:inset 0 0 0 1px #173c3112}
+[data-sky-mode=dawn]:before{background:linear-gradient(#9ecbdf,#ffd5b5 62%,#f9ab84)}
+[data-sky-mode=day]:before{background:linear-gradient(#91d7ec,#ffefbc)}
+[data-sky-mode=dusk]:before{background:linear-gradient(#9984ab,#f59d69 65%,#ffdb83)}
+[data-sky-mode=night]:before{background:radial-gradient(circle at 66% 38%,#fff2ae 11%,transparent 13%),linear-gradient(#133149,#41697c)}
+@media(max-width:800px){
+  main:before{background:linear-gradient(color-mix(in srgb,var(--paperTone) 33%,transparent),transparent 23%,transparent 68%,color-mix(in srgb,var(--paperTone) 61%,transparent) 91%,var(--paperTone))}
+  #sky{top:6px;left:50%;right:auto;transform:translateX(-50%)}
+  #skyMenu{right:50%;transform:translateX(50%)}
+  #skyToggle{height:31px;font-size:12px;gap:4px;padding:0 8px}
+  #skyToggle .skyIcon{width:15px;height:15px}
+  #skyToggle .skyLead:has(+ time:not([hidden])){display:none}
+}
+@media(max-width:370px){
+  #skyToggle{font-size:11px;height:28px;gap:3px}
+  #skyToggle .skyIcon{display:none}
+}
+@media(max-height:640px){#sky{top:5px}#skyToggle{height:30px}}
+@media(max-height:390px){#skyMenu{max-height:calc(100dvh - var(--head) - 48px);overflow:auto}}

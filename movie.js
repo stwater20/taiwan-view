@@ -1,3 +1,4 @@
+import {light} from './daylight.js?v=7'
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const circuits=['fly','orbit','wide']
 const en=document.documentElement.lang==='en'
@@ -13,8 +14,19 @@ const locationName=c=>en?c.district+' · '+c.city:c.city+' · '+c.district
 const path=['xiangshan','jiufen','waiao-beach','shitiping','sanxiantai','duoliang-station','sail-rock-beach','shoushan-love-lookout','anping-sunset-platform','ogasawara-lookout','ita-thao-pier','wuling-pass','shihmen-reservoir','tamsui-wharf']
 const pair=c=>[(c.lng+180)*1024/360-853,(1-Math.asinh(Math.tan(c.lat*Math.PI/180))/Math.PI)*512-437]
 function fallback(div){
-  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),tiles=new Image(),tw=new Image()
-  tiles.src='/assets/coast.webp';tw.src='/assets/island.webp'
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+  const maps=[null,null]
+  function atlas(i){
+    if(!maps[i]){
+      const path='/assets/'+(i?'night-':'')
+      maps[i]=['coast.webp','island.webp'].map(file=>{
+        const image=new Image()
+        image.src=path+file
+        return image
+      })
+    }
+    return maps[i].every(image=>image.naturalWidth)?maps[i]:null
+  }
   div.append(canvas)
   const move=(a,b,t,mode)=>{
     const w=div.clientWidth,h=div.clientHeight
@@ -24,13 +36,36 @@ function fallback(div){
     const f=t*t*(3-2*t),s=Math.sin(Math.PI*f)
     const scale=Math.min(w/6,h/8)*(mode==='wide'?.7:2.6/(1+s*d*.26))
     const X=x+(u-x)*f,Y=y+(v-y)*f
-    ctx.save();ctx.fillStyle='#b5dcd6';ctx.fillRect(0,0,w,h)
+    const {night,dawn,dusk}=light
+    if(night===0)maps[1]=null
+    if(night===1)maps[0]=null
+    const dayMap=night<1&&atlas(0),nightMap=night>0&&atlas(1)
+    const dark=night>=.5
+    ctx.save()
+    ctx.fillStyle='#b5dcd6';ctx.fillRect(0,0,w,h)
+    ctx.globalAlpha=night;ctx.fillStyle='#0a182b';ctx.fillRect(0,0,w,h)
+    ctx.globalAlpha=1
     ctx.translate(w/2,h/2);ctx.rotate((f-.5)*(mode==='orbit'?1.48:.32));ctx.scale(scale,scale);ctx.translate(-X,-Y)
-    if(tiles.naturalWidth)ctx.drawImage(tiles,-17,-5,40,28)
-    if(tw.naturalWidth)ctx.drawImage(tw,0,0,7,12)
+    function draw(map,opacity){
+      if(!map)return
+      ctx.globalAlpha=opacity
+      ctx.drawImage(map[0],-17,-5,40,28)
+      ctx.drawImage(map[1],0,0,7,12)
+    }
+    draw(dayMap,1)
+    draw(nightMap,dayMap?night:1)
+    if(dawn||dusk){
+      ctx.save();ctx.resetTransform()
+      const wash=ctx.createLinearGradient(0,0,w,h)
+      wash.addColorStop(0,dusk>dawn?'#f2a251':'#fcbbba')
+      wash.addColorStop(1,dusk>dawn?'#503576':'#ffe5b7')
+      ctx.fillStyle=wash;ctx.globalAlpha=dawn*.32+dusk*.47
+      ctx.fillRect(0,0,w,h);ctx.restore()
+    }
+    ctx.globalAlpha=1
     ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((u+x)/2,(v+y)/2-.21*d,u,v)
-    ctx.strokeStyle='#fff9e6bc';ctx.lineWidth=4/scale;ctx.stroke()
-    ctx.strokeStyle='#226052';ctx.lineWidth=1.8/scale;ctx.stroke()
+    ctx.strokeStyle=dark?'#10213cbd':'#fff9e6bc';ctx.lineWidth=4/scale;ctx.stroke()
+    ctx.strokeStyle=dark?'#ffd684':'#226052';ctx.lineWidth=1.8/scale;ctx.stroke()
     for(const [cx,cy,size,color] of [[x,y,4,'#226052'],[u,v,6,'#226052'],[X,Y-.42*d*f*(1-f),6,'#d79237']]){
       ctx.beginPath();ctx.arc(cx,cy,size/scale,0,Math.PI*2)
       ctx.fillStyle=color;ctx.fill()
@@ -180,7 +215,7 @@ export function cinema({room,cams,icon,frame,selectSpot}){
     room.innerHTML=`
       <div class="world" aria-hidden="true"></div><div class="scrim"></div>
       <div class="filmHead">
-        <div class="filmLogo"><img src="/assets/crest.svg" alt=""><span>${say('島嶼此刻','Taiwan View','Taiwan View')}</span></div>
+        <a class="filmLogo" href="./" aria-label="${say('島嶼此刻，回首頁','Taiwan View home','Taiwan View ホームへ')}"><img src="/assets/crest.svg" alt=""><span>${say('島嶼此刻','Taiwan View','Taiwan View')}</span></a>
         <span class="statusText"></span>
         <button class="angle" title="${angleText}" aria-label="${angleText} · ${angles[0]}">${icon('video')}<span>${angles[0]}</span></button>
         <select class="speed" aria-label="${say('運鏡速度','Camera speed','カメラの移動速度')}">
@@ -217,7 +252,7 @@ export function cinema({room,cams,icon,frame,selectSpot}){
     controls();startLeg(0)
     const canvas=q('.world')
     let next
-    try{const lib=await import('/flight.js?v=5');next=await lib.createFlight(canvas)}
+    try{const lib=await import('/flight.js?v=7');next=await lib.createFlight(canvas)}
     catch{next=fallback(canvas)}
     if(id!==token||!room.open){next.destroy();return}
     renderer=next;then=performance.now();paint();raf=requestAnimationFrame(loop)

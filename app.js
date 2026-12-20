@@ -1,5 +1,6 @@
+import {initDaylight} from './daylight.js?v=7'
 import {lang,t} from './language.js?v=5'
-import {createMap} from './geo.js?v=5'
+import {createMap} from './geo.js?v=7'
 import {floatingPlayers} from './float.js?v=5'
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
@@ -15,6 +16,7 @@ function toast(msg){
   bar.textContent=msg;bar.hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>bar.hidden=true,2800)
 }
 $$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
+initDaylight()
 const cams=await fetch('cameras.json?v=5').then(r=>r.json()).catch(()=>{
   $('#list').innerHTML='<div class="empty">'+t('鏡頭資料暫時無法載入')+'<a href="./">'+t('重新整理')+'</a></div>'
   return []
@@ -57,7 +59,8 @@ function featureSpot(c){
   $('#spotlight').innerHTML='<button class="heroImage" data-play="'+c.id+'" aria-label="'+t('收看') + c.name+'">'+cover(c,false)+'<span>'+icon('play')+'</span></button><div class="heroTitle"><h2><a href="'+link(c)+'">'+c.name+'</a></h2>'+heart(c)+'</div><div class="local">'+icon('map-pin')+placeName+'</div><p></p><div class="railLinks"><a href="'+link(c)+'">'+t('閱讀故事')+' '+icon('arrow-right')+'</a><button data-play="'+c.id+'">'+icon('play') + t('看直播')+'</button></div>'
   $('#spotlight p').textContent=preview
   $$('.language').forEach(a=>{
-    const next=new URL(a.pathname,location.origin)
+    const next=new URL(a.href)
+    next.searchParams.delete('place')
     if(selection===c || c!==cams[0])next.searchParams.set('place',c.slug)
     a.href=next.href
   })
@@ -310,7 +313,7 @@ checkHash()
 const requested=cams.find(c=>c.slug&&c.slug===new URLSearchParams(location.search).get('place'))
 if(requested)select(requested)
 
-import {cinema} from './movie.js?v=5'
+import {cinema} from './movie.js?v=7'
 const film=cinema({room:$('#cinemaRoom'),cams,icon,frame,selectSpot:featureSpot})
 function launchFilm(first){
   floats.closeAll()

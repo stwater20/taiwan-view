@@ -28,9 +28,10 @@
   <link rel="stylesheet" href="/vendor/leaflet.css">
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/style.css?v=5">
-  <link rel="stylesheet" href="/movie.css?v=5">
+  <link rel="stylesheet" href="/daylight.css?v=7">
+  <link rel="stylesheet" href="/movie.css?v=7">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=5"></script>
+  <script type="module" src="/app.js?v=7"></script>
 </head>
 <body class="closed">
   <header>
@@ -51,6 +52,24 @@
   <main>
     <div id="map" aria-label="台灣即時影像地圖"></div>
     <div id="placeLayer"></div><div id="viewLayer" aria-label="全台直播預覽"></div>
+    <div id="sky" hidden data-taiwan="台灣" data-preview="預覽">
+      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="台灣時間與天色">
+        <svg class="ic skyIcon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+        <span class="skyLead"></span><time></time><span class="skyName"></span><i data-icon="chevron-down"></i>
+      </button>
+      <div id="skyMenu" hidden>
+        <button data-sky-mode="auto"><i data-icon="clock-3"></i>跟隨台灣時間<i data-icon="check"></i></button>
+        <div class="solarTimes" title="台灣中部估計值">
+          <span>日出 <b class="sunrise"></b></span><span>日落 <b class="sunset"></b></span>
+        </div>
+        <div class="skyOptions" role="group" aria-label="預覽天色">
+          <button data-sky-mode="dawn">晨曦</button>
+          <button data-sky-mode="day">白天</button>
+          <button data-sky-mode="dusk">黃昏</button>
+          <button data-sky-mode="night">夜晚</button>
+        </div>
+      </div>
+    </div>
     <div id="floats" aria-label="浮動直播視窗"></div>
     <aside id="storyRail">
       <div class="intro">
@@ -115,11 +134,12 @@
       <p>從台灣各地的公開直播，看看山上的雲、海邊的浪，或城市亮燈的瞬間。</p>
       <h3>看風景</h3>
       <p>點地圖上的照片開啟浮動直播，可拖曳上方的地名移動視窗。「電影模式」會自動帶你到下一站，抵達後播放靜音直播。暫停巡遊就能留在這一站，也能選「只看地圖」。</p>
+      <p>點地圖上的時鐘，可以預覽不同天色，或選「跟隨台灣時間」。日出和日落以台灣中部估算。城市燈火依衛星夜光資料繪製，直播畫面不受影響。</p>
       <p>照片為景點示意照或頻道封面，地圖標記是概略位置。畫面、播出時段和嵌入權限由原頻道決定。收藏存放在這台裝置。</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=about" target="_blank" rel="noopener">更多免費工具與小遊戲 · SecTools.tw <i data-icon="external-link"></i></a></p>
       <h3>資料與隱私</h3>
       <p>播放與部分縮圖會連線至 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. 街道地圖使用 OpenStreetMap 圖磚。影像著作權屬各頻道。武嶺亭直播由台灣即時影像監視器提供。 <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>
-      <p><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">內政部數值地形模型</a> · <a href="https://data.gov.tw/dataset/7442">縣市界</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">交通部觀光署</a> · <a href="/assets/photo-credits.json">照片清單</a> · <a href="https://data.gov.tw/license">政府資料開放授權條款</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
+      <p><a href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble 2016</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">內政部數值地形模型</a> · <a href="https://data.gov.tw/dataset/7442">縣市界</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">交通部觀光署</a> · <a href="/assets/photo-credits.json">照片清單</a> · <a href="https://data.gov.tw/license">政府資料開放授權條款</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
       <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub · 問題回報 <i data-icon="external-link"></i></a>
     </article>
   </dialog>

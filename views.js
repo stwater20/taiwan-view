@@ -1,5 +1,5 @@
 import {t} from './language.js?v=5'
-import {illustrations} from './illustrations.js?v=5'
+import {illustrations} from './illustrations.js?v=7'
 // The overview fans previews out from their actual WGS84 locations. Nearby
 // points are ordered by latitude to avoid crossing leader lines.
 const west=['shihmen-reservoir','ita-thao-pier','anping-sunset-platform','ogasawara-lookout']

@@ -6,6 +6,7 @@
 
 ## 看台灣
 
+- 地圖、漁船插畫和電影模式預設跟隨台灣時間。點時間可預覽[晨曦](https://taiwan-view.sectools.tw/?sky=dawn)、[白天](https://taiwan-view.sectools.tw/?sky=day)、[黃昏](https://taiwan-view.sectools.tw/?sky=dusk)、[夜晚](https://taiwan-view.sectools.tw/?sky=night)。點電影模式左上角的站名即可回首頁。
 - 點地圖上的預覽照打開浮動直播，拖曳標題列重新排列。最多同時開四個，窄螢幕為兩個。電視牆可以指定四個景點，各格獨立播放。
 - 點「電影模式」沿著航線跟飛、環繞、俯瞰。預設運鏡 8 秒，抵達後以靜音播放 24 秒，再前往下一站。可指定運鏡方式、調整速度、延長停留、只看地圖或暫停換站。直播的攝影機角度由原頻道控制。
 - 按 `/` 搜尋地名，台和臺都能找到。以左右鍵切換單一播放器的鏡頭或電影模式的站點，按 Esc 退出。
@@ -17,6 +18,7 @@
 網站使用靜態 HTML、CSS 和 ES modules。GitHub Pages 從 main 分支根目錄發布，CNAME 指向 taiwan-view.sectools.tw。執行以下指令後在瀏覽器開啟 http://localhost:8000/ 。
 
 ```sh
+node scripts/test-solar.mjs
 node scripts/build.mjs
 python3 -m http.server 8000
 ```
@@ -34,6 +36,7 @@ python3 -m http.server 8000
 - 影音由 [YouTube 嵌入播放器](https://developers.google.com/youtube/player_parameters)提供。作品屬各頻道，完整署名與連結見鏡頭清單。新北市觀光旅遊局 影像提供。合歡山武嶺亭直播由[台灣即時影像監視器](https://www.youtube.com/watch?v=2lVMTs_Fj0M)提供，標示 [CC BY 3.0 TW](https://creativecommons.org/licenses/by/3.0/tw/)。
 - 地形為內政部[數值地形模型](https://data.gov.tw/dataset/35430)衍生的分層設色及陰影圖，使用 [OsmHackTW/terrain-rgb](https://github.com/OsmHackTW/terrain-rgb) 整理的高程數據。[縣市界](https://data.gov.tw/dataset/7442)採用 [Taiwan Atlas](https://github.com/dkaoster/taiwan-atlas) 資料。街道圖 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
 - 示意封面取自交通部觀光署[景點－觀光資訊資料庫](https://data.gov.tw/dataset/7777)，[各圖原始連結與署名](assets/photo-credits.json)。政府資料依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。象山及分享封面採用 [george17168 的 Taipei Taiwan Skyline sunset 2017](https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg) (CC0)。無本機照片的景點顯示其 YouTube 影片封面。
+- [太陽位置公式](https://gml.noaa.gov/grad/solcalc/solareqns.PDF)以台灣中部（23.7°N、120.96°E）為基準，每天在日出、日落前後各 45 分鐘漸變。城市燈火依 [NASA Black Marble 2016](https://earthobservatory.nasa.gov/features/NightLights) 的夜光分布繪製，僅供示意。
 - 海底地形使用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)，依[圖資署名說明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)列示如下。
   - Terrain Tiles was accessed on 2026-12-20 from https://registry.opendata.aws/terrain-tiles.
   - Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.

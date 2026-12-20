@@ -28,9 +28,10 @@
   <link rel="stylesheet" href="/vendor/leaflet.css">
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/style.css?v=5">
-  <link rel="stylesheet" href="/movie.css?v=5">
+  <link rel="stylesheet" href="/daylight.css?v=7">
+  <link rel="stylesheet" href="/movie.css?v=7">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=5"></script>
+  <script type="module" src="/app.js?v=7"></script>
 </head>
 <body class="closed">
   <header>
@@ -51,6 +52,24 @@
   <main>
     <div id="map" aria-label="台湾のライブカメラマップ"></div>
     <div id="placeLayer"></div><div id="viewLayer" aria-label="ライブカメラのプレビュー"></div>
+    <div id="sky" hidden data-taiwan="台湾" data-preview="プレビュー">
+      <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="台湾時間と空の色">
+        <svg class="ic skyIcon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
+        <span class="skyLead"></span><time></time><span class="skyName"></span><i data-icon="chevron-down"></i>
+      </button>
+      <div id="skyMenu" hidden>
+        <button data-sky-mode="auto"><i data-icon="clock-3"></i>台湾時間に合わせる<i data-icon="check"></i></button>
+        <div class="solarTimes" title="台湾中部の推定時刻">
+          <span>日の出 <b class="sunrise"></b></span><span>日の入り <b class="sunset"></b></span>
+        </div>
+        <div class="skyOptions" role="group" aria-label="空の色をプレビュー">
+          <button data-sky-mode="dawn">朝焼け</button>
+          <button data-sky-mode="day">昼</button>
+          <button data-sky-mode="dusk">夕暮れ</button>
+          <button data-sky-mode="night">夜</button>
+        </div>
+      </div>
+    </div>
     <div id="floats" aria-label="フローティング再生"></div>
     <aside id="storyRail">
       <div class="intro">
@@ -115,11 +134,12 @@
       <p>山に流れる雲、海辺に寄せる波、街に明かりが灯る瞬間。台湾各地のライブカメラから届く風景です。</p>
       <h3>風景を楽しむ</h3>
       <p>地図上の写真を選ぶとライブ映像が開きます。地名をドラッグすると画面を移動できます。シネマツアーは各地を巡り、到着すると消音で再生します。気に入った場所で巡回を止めたり、地図だけを楽しんだりできます。</p>
+      <p>地図の時計で空の色を選ぶか、台湾時間に合わせられます。日の出と日の入りは台湾中部の推定時刻です。街の明かりは衛星データをもとに描いており、ライブ映像には影響しません。</p>
       <p>写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りはこの端末に保存されます。</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=about" target="_blank" rel="noopener">無料ツールとゲーム · SecTools.tw <i data-icon="external-link"></i></a></p>
       <h3>出典とプライバシー</h3>
       <p>再生と一部の画像は次のサービスを利用します。 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. 道路地図は OpenStreetMap のタイルを読み込みます。映像の著作権は各チャンネルに帰属します。武嶺の映像提供は台灣即時影像監視器です。 <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>
-      <p><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">台湾の標高データ</a> · <a href="https://data.gov.tw/dataset/7442">行政区域</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">台湾観光署</a> · <a href="/assets/photo-credits.json">写真提供</a> · <a href="https://data.gov.tw/license">政府オープンデータライセンス</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
+      <p><a href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble 2016</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">台湾の標高データ</a> · <a href="https://data.gov.tw/dataset/7442">行政区域</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">台湾観光署</a> · <a href="/assets/photo-credits.json">写真提供</a> · <a href="https://data.gov.tw/license">政府オープンデータライセンス</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
       <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub · 問題を報告 <i data-icon="external-link"></i></a>
     </article>
   </dialog>
