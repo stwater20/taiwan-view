@@ -1,0 +1,94 @@
+/* The three actions stay together on the left rail and at the foot of the map. */
+#storyRail .railActions{gap:7px}
+#storyRail .railActions button{padding-inline:6px;gap:5px;letter-spacing:0;font-size:14px}
+#storyRail #cinema{flex:1.26}
+#storyRail #showList{flex:.92}
+#storyRail #chooseWeather{flex:1.17;min-width:0;background:var(--glass);color:#214c41;border:1px solid #275a4f50}
+#storyRail #chooseWeather:is(.chosen,:hover){background:#ffefca;border-color:#caa05e;color:#754618}
+[data-weather-picker] .tv-weather-art{width:26px;height:auto}
+[data-weather-picker] .ic{width:14px;height:14px}
+#weatherPicker{width:min(456px,93vw);border-radius:24px;box-shadow:0 18px 90px #122c3759}
+#weatherPicker::backdrop{background:#081e2e75;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#weatherPicker .titleBar{padding:16px 14px 0 23px;border:none;background:var(--panel)}
+#weatherTitle{font:700 24px/1.35 var(--serif);letter-spacing:.04em}
+#weatherPicker p{padding:4px 23px 15px;color:var(--muted);font-size:14px;text-wrap:pretty}
+#weatherGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 20px}
+#weatherGrid button{
+  min-width:0;flex-direction:column;gap:0;padding:12px 2px 9px;line-height:1.55;
+  background:linear-gradient(170deg,#e6f0ee,#f6f4e9 83%);border-radius:16px;border:1px solid #21463917
+}
+#weatherGrid .tv-weather-art{width:54px;height:auto;margin-bottom:5px}
+#weatherGrid button[data-weather=clear]{background:linear-gradient(170deg,#f9e7bf,#faf4e6)}
+#weatherGrid button[data-weather=rain]{background:linear-gradient(170deg,#d6eaef,#e9f1ec)}
+#weatherGrid button:is(:hover,[aria-pressed=true]){border-color:#2f7966;background:#dfede6}
+#weatherGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #2f7966}
+#weatherGrid small{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;font-weight:450}
+.weatherFooter{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 23px;color:var(--muted);font-size:13px;text-align:right}
+.weatherFooter button{color:var(--blue);font-size:14px;min-height:40px;text-decoration:underline;text-underline-offset:4px}
+#weatherPicker .weatherSource{padding:13px 23px 17px;font-size:12px;border-top:1px solid var(--line);background:#f6f3e9}
+.listActions,.weatherChoice{display:flex;align-items:center}
+.listActions{gap:10px;margin-top:13px}
+.weatherChoice,#listFilm{border-radius:24px;flex:1;min-width:0;height:39px;font-size:14px}
+.weatherChoice{border:1px solid var(--line);background:#fffdf8}
+.weatherChoice:has(.chosen){background:#ffefca;color:#754618;border-color:#d7b57e}
+.weatherChoice [data-weather-picker]{height:100%;flex:1;min-width:0;padding-inline:9px;gap:5px}
+#removeWeather{border-left:1px solid #caa05e99;width:36px;height:25px;flex:none}
+#removeWeather .ic{width:16px}
+#listFilm{padding:0 6px}
+#listFilm svg{fill:currentColor;width:14px;height:14px}
+.observation{display:block;color:#276968;font-size:13px;font-weight:500;margin-top:3px;font-variant-numeric:tabular-nums}
+@media(min-width:801px) and (max-width:1170px),(max-width:375px){
+  #storyRail .railActions{gap:5px}
+  #storyRail .railActions button{font-size:13px;padding:0 4px;gap:3px}
+  #storyRail #chooseWeather .ic{display:none}
+  #chooseWeather .tv-weather-art{width:22px}
+}
+@media(min-width:801px) and (max-width:1320px),(max-width:381px){
+  html:lang(en) #chooseWeather .ic,html:lang(ja) #cinema svg{display:none}
+}
+@media(min-width:801px) and (max-width:1020px),(max-width:350px){
+  html:lang(en) #showList svg,html:lang(en) #cinema svg{display:none}
+}
+@media(max-width:420px){
+  #weatherGrid{padding:0 12px;gap:6px}
+  #weatherGrid button{font-size:13px}
+  #weatherPicker p,#weatherPicker .titleBar{padding-inline:16px}
+  .weatherFooter{margin-inline:16px}
+  .listActions{gap:6px}
+  .weatherChoice,#listFilm{font-size:13px}
+}
+@media(max-height:540px) and (min-width:560px) and (max-width:800px){
+  #storyRail .railActions{gap:4px;width:40vw}
+  #storyRail .railActions button{font-size:12px;padding-inline:3px;gap:2px}
+  #storyRail .railActions .ic{display:none}
+}
+@media(max-height:550px){
+  #sidebar .filters{padding-block:4px}
+  #sidebar .searchBar,.listActions{margin-block:4px}
+  #sidebar .searchBox,#filter,.weatherChoice,#listFilm{height:32px}
+  #sidebar .chips button{padding-block:2px}
+  #sidebar .empty{min-height:0;padding:12px}
+}
+.weatherEmpty>.tv-weather-art{width:63px;height:auto}
+.weatherEmpty>span{font-size:13px}
+.weatherEmpty>div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px -8px}
+.weatherEmpty>div button{background:var(--soft);padding:9px 12px;border-radius:24px;gap:5px;font-size:13px}
+.weatherEmpty>div button:hover{background:var(--tint)}
+.weatherEmpty button .tv-weather-art{width:24px;height:auto}
+.weatherEmpty button[data-reset]{text-decoration:underline;text-underline-offset:4px;font-size:13px}
+/* Leave room for "Partly cloudy" and 晴れ時々曇り on narrow screens. */
+[data-weather-picker] span{white-space:normal;overflow:visible;line-height:1.18;text-wrap:balance}
+html:not(:lang(zh)) #chooseWeather.chosen .ic{display:none}
+html:not(:lang(zh)) .weatherChoice [data-weather-picker]{padding-inline:5px;gap:3px}
+@media(max-width:390px){
+  header .language{white-space:nowrap}
+  html:lang(en) header,html:lang(ja) header{gap:6px}
+  html:lang(en) .tools,html:lang(ja) .tools,.tools .languages{gap:6px}
+  html:lang(en) header .brand strong,html:lang(ja) header .brand strong{font-size:19px}
+}
+@media(max-width:350px){
+  html:lang(en) header .brand strong,html:lang(ja) header .brand strong{font-size:17px}
+  .tools .language{font-size:11px}
+  .tools #about{width:20px}
+  #weatherGrid button{white-space:normal;line-height:1.35}
+}

@@ -30,9 +30,10 @@
   <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="/daylight.css?v=7">
   <link rel="stylesheet" href="/weather.css?v=8">
-  <link rel="stylesheet" href="/movie.css?v=8">
+  <link rel="stylesheet" href="/weather-filter.css?v=9">
+  <link rel="stylesheet" href="/movie.css?v=9">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=8"></script>
+  <script type="module" src="/app.js?v=9"></script>
 </head>
 <body class="closed">
   <header>
@@ -86,7 +87,8 @@
       </div>
       <div class="railActions">
         <button id="cinema" class="primary"><i data-icon="play"></i>シネマツアー</button>
-        <button id="showList"><i data-icon="search"></i>場所を探す</button>
+        <button id="chooseWeather" data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">天気</button>
+        <button id="showList" aria-label="場所を探す"><i data-icon="search"></i>検索</button>
       </div>
       <div id="featureHeader"><span>おすすめの風景</span><button id="prev" aria-label="前のスポット"><i data-icon="chevron-left"></i></button><button id="next" aria-label="次のスポット"><i data-icon="chevron-right"></i></button></div>
       <section id="spotlight" aria-live="polite"></section>
@@ -128,6 +130,13 @@
         </div>
         <div id="cityOptions" class="surface menu" hidden></div>
         <div class="chips" id="topics" aria-label="風景の種類"></div>
+        <div class="listActions">
+          <div class="weatherChoice">
+            <button data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">すべての天気</button>
+            <button id="removeWeather" aria-label="天気の絞り込みを解除" hidden><i data-icon="x"></i></button>
+          </div>
+          <button id="listFilm" class="primary"><i data-icon="play"></i>シネマツアー</button>
+        </div>
         <div id="cityTag" hidden></div>
       </div>
       <div id="list"></div>
@@ -135,6 +144,16 @@
     <button id="collapse" aria-label="一覧を閉じる" aria-expanded="true" title="一覧を閉じる"><i data-icon="chevron-left"></i></button>
     <section id="wall" hidden aria-label="ライブカメラ同時視聴"></section>
   </main>
+  <dialog id="weatherPicker" class="paper" aria-labelledby="weatherTitle" aria-describedby="weatherNote">
+    <div class="titleBar"><h2 id="weatherTitle">天気で風景を探す</h2><button data-close class="iconBtn" aria-label="閉じる"><i data-icon="x"></i></button></div>
+    <p id="weatherNote">天気を選ぶと、シネマツアーは該当する場所だけを巡ります。</p>
+    <div id="weatherGrid"></div>
+    <div class="weatherFooter">
+      <button data-weather="">すべての天気</button>
+      <span id="weatherCoverage" role="status"></span>
+    </div>
+    <p class="weatherSource">台湾中央気象署の周辺観測値です。現地と異なる場合があります。雨には雷雨も含みます。</p>
+  </dialog>
   <dialog id="player" aria-label="ライブを見る"></dialog>
   <dialog id="info" class="paper" aria-label="このサイトについて">
     <div class="titleBar"><h2>Taiwan View について</h2><button data-close class="iconBtn" aria-label="閉じる"><i data-icon="x"></i></button></div>
@@ -143,6 +162,7 @@
       <h3>風景を楽しむ</h3>
       <p>地図上の写真を選ぶとライブ映像が開きます。地名をドラッグすると画面を移動できます。シネマツアーは各地を巡り、到着すると消音で再生します。気に入った場所で巡回を止めたり、地図だけを楽しんだりできます。</p>
       <p>地図の時計で空の色を選ぶか、台湾時間に合わせられます。日の出と日の入りは台湾中部の推定時刻です。街の明かりは衛星データをもとに描いており、ライブ映像には影響しません。</p>
+      <p>「天気」で条件を選んでシネマツアーを始めると、観測に合わせてルートが変わります。残り1か所ならその場所に留まり、該当する場所がなくなると終了します。</p>
       <p>写真のそばの天気は付近の観測所の情報です。時計から観測時刻を確認できます。山間部や海沿いではカメラの場所と天候が異なることがあります。75 分を過ぎた観測値は表示しません。 <a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">台湾中央気象署の観測データ</a></p>
       <p>写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りはこの端末に保存されます。</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=about" target="_blank" rel="noopener">無料ツールとゲーム · SecTools.tw <i data-icon="external-link"></i></a></p>

@@ -1,4 +1,7 @@
 import {weatherOverview,watchWeather} from './weather.js?v=8'
+import {observe} from './weather-source.js?v=8'
+import {createWeatherFilter} from './weather-filter.js?v=9'
+import {cinema} from './movie.js?v=9'
 import {initDaylight} from './daylight.js?v=7'
 import {lang,t} from './language.js?v=5'
 import {createMap} from './geo.js?v=8'
@@ -42,6 +45,10 @@ function previewCard(c){
   const title=lang==='ja'?(ja[c.slug]||c.name):lang==='en'?(short[c.slug]||c.name):c.name.replace('日月潭伊達邵碼頭','日月潭').replace('阿里山小笠原觀景台','阿里山').replace('阿里山二延平步道','二延平步道').replace('奎壁山摩西分海','摩西分海')
   return '<span class="pane">'+cover(c,false)+live(c)+'<span class="sceneTitle">'+title+'</span><span class="watchNow">'+icon('play')+'</span></span>'
 }
+const weather=createWeatherFilter({cams,lang,observe,icon,choose:chooseWeather,changed:weatherChanged})
+const heading=$('#featureHeader span'),originalHeading=heading.textContent
+const room=$('#cinemaRoom')
+const film=cinema({room,icon,frame,selectSpot:featureSpot})
 const floats=floatingPlayers({frame,icon,openPlayer,toast})
 function clearMap(reset){
   if(reset){
@@ -52,8 +59,18 @@ function clearMap(reset){
 }
 let spotlight=cams[0],sequence=[],stopSpot,stopPreview,stopPlayer
 const link=c=>'./camera/'+c.slug+'/'
+function languageLinks(c){
+  $$('.language').forEach(a=>{
+    const next=new URL(a.href)
+    next.searchParams.delete('place')
+    if(weather.kind)next.searchParams.set('weather',weather.kind)
+    else next.searchParams.delete('weather')
+    if(c&&(selection===c||(!weather.kind&&c!==cams[0])))next.searchParams.set('place',c.slug)
+    a.href=next.href
+  })
+}
 function featureSpot(c){
-  if(!c)return
+  if(!c||(weather.kind&&!results.includes(c)))return
   spotlight=c
   const preview=c.story.split(/(?<=[。!?]|\. )/)[0]
   const placeName=lang==='en'?c.district+', '+c.city:c.city+' · '+c.district
@@ -64,12 +81,7 @@ function featureSpot(c){
   line.className='weatherLine'
   $('#spotlight .local').after(line)
   stopSpot=watchWeather(c,line)
-  $$('.language').forEach(a=>{
-    const next=new URL(a.href)
-    next.searchParams.delete('place')
-    if(selection===c || c!==cams[0])next.searchParams.set('place',c.slug)
-    a.href=next.href
-  })
+  languageLinks(c)
   $$('[data-preview]').forEach(el=>el.classList.toggle('current',el.dataset.preview===c.id))
 }
 function viewsChanged(ids){
@@ -78,8 +90,9 @@ function viewsChanged(ids){
   featureSpot(sequence.includes(spotlight)?spotlight:sequence[0])
 }
 function cueStep(delta){
-  if(!sequence.length)return
-  featureSpot(sequence[(sequence.indexOf(spotlight)+delta+sequence.length)%sequence.length])
+  const pool=weather.kind?results:sequence
+  if(!pool.length)return
+  featureSpot(pool[(pool.indexOf(spotlight)+delta+pool.length)%pool.length])
 }
 $('#prev').onclick=()=>cueStep(-1)
 $('#next').onclick=()=>cueStep(1)
@@ -95,6 +108,7 @@ function renderPreview(){
   stopPreview=watchWeather(c,weather,'film')
 }
 function select(c){
+  if(c&&weather.kind&&!results.includes(c))return
   selection=c
   if(c)featureSpot(c)
   $$('#list .row').forEach(row=>row.classList.toggle('active',row.dataset.id===c?.id))
@@ -111,10 +125,27 @@ const cityOrder='臺北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗
 const cities=cityOrder.map(city=>cams.find(c=>(c.cityZh||c.city)===city)?.city).filter(Boolean)
 $('#cityOptions').innerHTML=['',...cities].map(s=>'<button data-city="'+s+'">'+(s||t('全台'))+'</button>').join('')
 $('#topics').innerHTML=['全部','城市','山林','海岸','湖泊','人文'].map(s=>'<button data-topic="'+s+'">'+t(s)+'</button>').join('')
+function weatherSpotlight(){
+  const active=!!weather.kind
+  heading.textContent=active?weather.label+' · '+results.length:originalHeading
+  $('#prev').disabled=$('#next').disabled=active&&results.length<2
+  if(active&&!results.length){
+    stopSpot?.()
+    spotlight=null
+    $('#spotlight').textContent=weather.emptyText()
+  }else if(!spotlight||(active&&!results.includes(spotlight))){
+    featureSpot(results[0]||sequence[0])
+  }
+  languageLinks(spotlight)
+}
 function refresh(action=''){
   const faves=mode==='favorites'
-  results=cams.filter(c=>(!faves||saved.has(c.id))&&(topic==='全部'||(c.categoryZh||c.category)===topic)&&(!city||city===c.city)&&matches(c,query.value))
+  const scope=cams.filter(c=>(!faves||saved.has(c.id))&&(topic==='全部'||(c.categoryZh||c.category)===topic)&&(!city||city===c.city)&&matches(c,query.value))
+  weather.setScope(scope)
+  results=weather.kind?scope.filter(c=>weather.matches(c)):scope
   if(!results.includes(selection))selection=null
+  $('#cinema').disabled=$('#listFilm').disabled=!results.some(c=>!c.maintenance)
+  weatherSpotlight()
   $('#count').textContent=results.length
   $('#listHeading').textContent=faves?t('我的收藏'):t('探索鏡頭')
   $('#random').disabled=!results.length
@@ -124,15 +155,20 @@ function refresh(action=''){
   $$('[data-city]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===city))
   $$('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.topic===topic))
   const empty=faves&&!saved.size
-  list.innerHTML=results.length?results.map(row).join(''):'<div class="empty">'+icon(empty?'heart':'map-pin-off')+'<b>'+(empty?t('還沒有收藏鏡頭'):t('找不到符合的鏡頭'))+'</b><span>'+(empty?t('點景點旁的愛心，就能在這裡找到它。'):t('試試其他地名，或清除篩選條件。'))+'</span><button data-reset>'+(empty?t('回地圖探索'):t('清除篩選'))+'</button></div>'
+  if(weather.kind&&!results.length&&!empty){
+    weather.showEmpty(list,t('清除篩選'))
+  }else if(results.length){
+    list.innerHTML=results.map(row).join('')
+    weather.annotate(list,results)
+  }else list.innerHTML='<div class="empty">'+icon(empty?'heart':'map-pin-off')+'<b>'+(empty?t('還沒有收藏鏡頭'):t('找不到符合的鏡頭'))+'</b><span>'+(empty?t('點景點旁的愛心，就能在這裡找到它。'):t('試試其他地名，或清除篩選條件。'))+'</span><button data-reset>'+(empty?t('回地圖探索'):t('清除篩選'))+'</button></div>'
   if(action)list.scrollTop=0
   renderPreview()
-  map.set(results,selection,action,mode==='map'&&results.length===cams.length)
+  map.set(results,selection,action,!weather.kind&&mode==='map'&&results.length===cams.length)
 }
 function filter(){
   selection=null
-  refresh(city||query.value.trim()||mode==='favorites'?'bounds':'reset')
-  if(results.length===1)featureSpot(results[0])
+  refresh(weather.kind||city||query.value.trim()||mode==='favorites'?'bounds':'reset')
+  if(results.length===1&&spotlight!==results[0])featureSpot(results[0])
 }
 function save(c){
   const add=!saved.has(c.id)
@@ -151,6 +187,7 @@ function expand(open){
 function collapse(closed){
   document.body.classList.toggle('closed',closed)
   $('#sidebar').inert=closed
+  $('#storyRail').inert=!closed
   $('#collapse').setAttribute('aria-expanded',!closed)
   $('#collapse').title=closed?t('展開清單'):t('收起清單')
   $('#collapse').setAttribute('aria-label',$('#collapse').title)
@@ -167,7 +204,7 @@ function switchMode(next){
   if(!wall.hidden){renderWall();return}
   city='';topic='全部';query.value='';selection=null
   collapse(mode==='map');expand(mode==='favorites')
-  refresh(mode==='favorites'&&saved.size?'bounds':'reset')
+  refresh(weather.kind||(mode==='favorites'&&saved.size)?'bounds':'reset')
 }
 function frame(c,mute=false){
   const q=new URLSearchParams({autoplay:'1',playsinline:'1',rel:'0',origin:location.origin,hl:lang==='zh-Hant'?'zh-TW':lang,mute:mute?'1':'0'})
@@ -179,11 +216,11 @@ function urlWith(c){
   return url
 }
 function openPlayer(c,fromURL=false){
-  if(!c)return
+  if(!c||(weather.kind&&!results.includes(c)))return
   playing=c
   featureSpot(c)
   if(!fromURL)history.replaceState(null,'',urlWith(c))
-  const pool=results.includes(c)?results:cams
+  const pool=weather.kind||results.includes(c)?results:cams
   const buttons=pool.length>1?'<button data-step="-1" aria-label="'+t('上一支直播')+'" class="iconBtn">'+icon('chevron-left')+'</button><button data-step="1" aria-label="'+t('下一支直播')+'" class="iconBtn">'+icon('chevron-right')+'</button>':''
   player.innerHTML='<div class="titleBar"><div class="by">'+live(c)+'<h2>'+c.name+'</h2></div><div class="actions">'+buttons+close+'</div></div><div class="frame">'+frame(c)+'</div><div class="details"><div class="caption">'+place(c)+'<div class="source">'+c.channel+'</div></div>'+heart(c)+'<button data-share class="iconBtn" title="'+t('複製分享連結')+'" aria-label="'+t('複製分享連結')+'">'+icon('share-2')+'</button></div><div class="foot"><a href="'+link(c)+'">'+t('景點故事與位置')+' '+icon('arrow-right')+'</a>'+ext(c)+'</div>'
   stopPlayer?.()
@@ -199,7 +236,8 @@ player.addEventListener('close',()=>{
   if(location.hash.startsWith('#watch='))history.replaceState(null,'',urlWith(null))
 })
 function step(n){
-  const pool=results.includes(playing)?results:cams
+  const pool=weather.kind||results.includes(playing)?results:cams
+  if(pool.length<2)return
   openPlayer(pool[(pool.indexOf(playing)+n+pool.length)%pool.length])
 }
 function checkHash(){
@@ -283,7 +321,10 @@ document.addEventListener('click',e=>{
   else if(d.select)select(byId(d.select))
   else if(d.topic){topic=d.topic;filter();if(mobile())expand(true)}
   else if('city' in d){city=d.city;filter();if(mobile())expand(true)}
-  else if('reset' in d)switchMode(mode==='favorites'&&saved.size?'favorites':'map')
+  else if('reset' in d){
+    if(weather.kind)setWeather('')
+    switchMode(mode==='favorites'&&saved.size?'favorites':'map')
+  }
   else if('dismiss' in d)select(null)
   else if('close' in d)b.closest('dialog').close()
   else if('about' in d||b.id==='about')$('#info').showModal()
@@ -324,21 +365,87 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/'&&document.activeElement!==query){e.preventDefault();collapse(false);if(mobile())expand(true);query.focus()}
 })
 matchMedia('(max-width: 800px)').addEventListener('change',()=>{if(mode!=='wall'){collapse(true);expand(false);select(null)}})
-if(!sequence.length)viewsChanged(cams.slice(0,6).map(c=>c.id))
-collapse(true)
-refresh()
-checkHash()
-const requested=cams.find(c=>c.slug&&c.slug===new URLSearchParams(location.search).get('place'))
-if(requested)select(requested)
-
-import {cinema} from './movie.js?v=8'
-const film=cinema({room:$('#cinemaRoom'),cams,icon,frame,selectSpot:featureSpot})
-function launchFilm(first){
-  floats.closeAll()
-  const pool=results.length?results:cams
-  if(first?.maintenance)toast(t('此景點近期維護中，將從其他景點開始巡遊'))
-  film(pool.includes(first)&&!first?.maintenance?first:pool.find(c=>!c.maintenance)||cams[0],pool)
+function openResults(){
+  collapse(false)
+  if(mobile())expand(true)
 }
-$('#cinema').onclick=()=>launchFilm(spotlight)
-const filmSlug=new URL(location.href).searchParams.get('film')
-if(filmSlug)launchFilm(cams.find(c=>c.slug===filmSlug)||cams[0])
+function setWeather(key){
+  weather.set(key)
+  fittingWeather=!weather.ready
+  const url=new URL(location.href)
+  if(weather.kind)url.searchParams.set('weather',weather.kind)
+  else url.searchParams.delete('weather')
+  url.searchParams.delete('film')
+  url.searchParams.delete('place')
+  history.replaceState(null,'',url)
+  pendingLink=null
+}
+function chooseWeather(key){
+  floats.closeAll()
+  setWeather(key)
+  filter()
+  openResults()
+  const focus=$('#listFilm').disabled?$('#sidebar [data-weather-picker]'):$('#listFilm')
+  focus.focus({preventScroll:true})
+}
+function weatherChanged(){
+  if(mode==='wall')return
+  const before=results
+  const ready=weather.ready
+  refresh()
+  // A county may finish before the rest. Fit the complete set once all have
+  // answered, and refit when the set changes, never for a temperature change.
+  const moved=results.length!==before.length||results.some((c,i)=>c!==before[i])
+  if(!selection&&ready&&(moved||fittingWeather)){
+    map.set(results,null,results.length?'bounds':'reset')
+  }
+  if(ready)fittingWeather=false
+  if(room.open){
+    film.updatePool(results)
+    if(!results.length)openResults()
+  }
+  if(picker.open&&moved&&$$('#picker [data-pick]').some(b=>!results.includes(byId(b.dataset.pick))))picker.close()
+  if(player.open&&!results.includes(playing)){
+    player.close()
+    openResults()
+  }
+  followLink()
+}
+function launchFilm(first){
+  const pool=results.filter(c=>!c.maintenance)
+  if(!pool.length){
+    openResults()
+    const url=new URL(location.href)
+    url.searchParams.delete('film')
+    history.replaceState(null,'',url)
+    return
+  }
+  floats.closeAll()
+  if(first?.maintenance)toast(t('此景點近期維護中，將從其他景點開始巡遊'))
+  film(pool.includes(first)?first:pool[0],pool,weather.label)
+}
+function followLink(){
+  if(!pendingLink||!weather.ready)return
+  const params=pendingLink
+  pendingLink=null
+  const slug=params.get('film')
+  if(slug){launchFilm(cams.find(c=>c.slug===slug));return}
+  checkHash()
+  const requested=results.find(c=>c.slug===params.get('place'))
+  if(requested)select(requested)
+}
+function playResults(){
+  pendingLink=null
+  launchFilm(spotlight)
+}
+$('#cinema').onclick=$('#listFilm').onclick=playResults
+if(!sequence.length)viewsChanged(cams.slice(0,6).map(c=>c.id))
+let pendingLink=new URLSearchParams(location.search)
+const requestedWeather=pendingLink.get('weather')
+if(requestedWeather)weather.set(requestedWeather)
+let fittingWeather=!weather.ready
+if(requestedWeather&&!weather.kind)pendingLink.delete('film')
+collapse(true)
+refresh(weather.kind?'bounds':'')
+if(weather.kind)openResults()
+followLink()

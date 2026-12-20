@@ -30,9 +30,10 @@
   <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="/daylight.css?v=7">
   <link rel="stylesheet" href="/weather.css?v=8">
-  <link rel="stylesheet" href="/movie.css?v=8">
+  <link rel="stylesheet" href="/weather-filter.css?v=9">
+  <link rel="stylesheet" href="/movie.css?v=9">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=8"></script>
+  <script type="module" src="/app.js?v=9"></script>
 </head>
 <body class="closed">
   <header>
@@ -86,7 +87,8 @@
       </div>
       <div class="railActions">
         <button id="cinema" class="primary"><i data-icon="play"></i>{{電影模式|Film tour|シネマツアー}}</button>
-        <button id="showList"><i data-icon="search"></i>{{搜尋景點|Find a place|場所を探す}}</button>
+        <button id="chooseWeather" data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">{{天氣|Weather|天気}}</button>
+        <button id="showList" aria-label="{{搜尋景點|Find a place|場所を探す}}"><i data-icon="search"></i>{{搜尋|Search|検索}}</button>
       </div>
       <div id="featureHeader"><span>{{精選風景|In the spotlight|おすすめの風景}}</span><button id="prev" aria-label="{{前一景點|Previous place|前のスポット}}"><i data-icon="chevron-left"></i></button><button id="next" aria-label="{{下一景點|Next place|次のスポット}}"><i data-icon="chevron-right"></i></button></div>
       <section id="spotlight" aria-live="polite"></section>
@@ -128,6 +130,13 @@
         </div>
         <div id="cityOptions" class="surface menu" hidden></div>
         <div class="chips" id="topics" aria-label="{{景觀類別|Type of scenery|風景の種類}}"></div>
+        <div class="listActions">
+          <div class="weatherChoice">
+            <button data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">{{不限天氣|Any weather|すべての天気}}</button>
+            <button id="removeWeather" aria-label="{{清除天氣篩選|Clear weather filter|天気の絞り込みを解除}}" hidden><i data-icon="x"></i></button>
+          </div>
+          <button id="listFilm" class="primary"><i data-icon="play"></i>{{電影模式|Film tour|シネマツアー}}</button>
+        </div>
         <div id="cityTag" hidden></div>
       </div>
       <div id="list"></div>
@@ -135,6 +144,16 @@
     <button id="collapse" aria-label="{{收起清單|Collapse list|一覧を閉じる}}" aria-expanded="true" title="{{收起清單|Collapse list|一覧を閉じる}}"><i data-icon="chevron-left"></i></button>
     <section id="wall" hidden aria-label="{{多畫面直播電視牆|Multiple live views|ライブカメラ同時視聴}}"></section>
   </main>
+  <dialog id="weatherPicker" class="paper" aria-labelledby="weatherTitle" aria-describedby="weatherNote">
+    <div class="titleBar"><h2 id="weatherTitle">{{依天氣找風景|Explore by weather|天気で風景を探す}}</h2><button data-close class="iconBtn" aria-label="{{關閉|Close|閉じる}}"><i data-icon="x"></i></button></div>
+    <p id="weatherNote">{{選一種天氣，電影模式就只走訪符合的景點。|Pick a weather condition to visit only matching places on your film tour.|天気を選ぶと、シネマツアーは該当する場所だけを巡ります。}}</p>
+    <div id="weatherGrid"></div>
+    <div class="weatherFooter">
+      <button data-weather="">{{不限天氣|Any weather|すべての天気}}</button>
+      <span id="weatherCoverage" role="status"></span>
+    </div>
+    <p class="weatherSource">{{依中央氣象署鄰近測站觀測，實景可能有差異。下雨包含雷雨。|Rain includes thunderstorms with rain. Nearby CWA observations may differ from the live view.|台湾中央気象署の周辺観測値です。現地と異なる場合があります。雨には雷雨も含みます。}}</p>
+  </dialog>
   <dialog id="player" aria-label="{{觀看直播|Watch live|ライブを見る}}"></dialog>
   <dialog id="info" class="paper" aria-label="{{關於網站|About this site|このサイトについて}}">
     <div class="titleBar"><h2>{{關於島嶼此刻|About Taiwan View|Taiwan View について}}</h2><button data-close class="iconBtn" aria-label="{{關閉|Close|閉じる}}"><i data-icon="x"></i></button></div>
@@ -143,6 +162,7 @@
       <h3>{{看風景|Watching the views|風景を楽しむ}}</h3>
       <p>{{點地圖上的照片開啟浮動直播，可拖曳上方的地名移動視窗。「電影模式」會自動帶你到下一站，抵達後播放靜音直播。暫停巡遊就能留在這一站，也能選「只看地圖」。|Select a photo on the map to open a live view. Drag the title to move it. Film tour flies between places and plays each live stream on mute. Pause the tour to stay or select Map only to keep flying.|地図上の写真を選ぶとライブ映像が開きます。地名をドラッグすると画面を移動できます。シネマツアーは各地を巡り、到着すると消音で再生します。気に入った場所で巡回を止めたり、地図だけを楽しんだりできます。}}</p>
       <p>{{點地圖上的時鐘，可以預覽不同天色，或選「跟隨台灣時間」。日出和日落以台灣中部估算。城市燈火依衛星夜光資料繪製，直播畫面不受影響。|Use the clock to preview the sky or follow Taiwan time. Sunrise and sunset are estimated for central Taiwan. City lights are illustrated using satellite data. Live video stays unchanged.|地図の時計で空の色を選ぶか、台湾時間に合わせられます。日の出と日の入りは台湾中部の推定時刻です。街の明かりは衛星データをもとに描いており、ライブ映像には影響しません。}}</p>
+      <p>{{點「天氣」選擇下雨、晴朗、多雲、陰天、有霧或下雪，再開啟電影模式。觀測更新時，路線也會跟著變化。只剩一站就停留，沒有符合的景點時巡遊會結束。|Choose Weather, then Film tour. Your route follows nearby station reports. With one matching place, the tour stays there. With none, it ends.|「天気」で条件を選んでシネマツアーを始めると、観測に合わせてルートが変わります。残り1か所ならその場所に留まり、該当する場所がなくなると終了します。}}</p>
       <p>{{照片旁的插畫來自景點附近的測站。點時鐘查看觀測時間。山區、海邊和市區的天氣可能相差很大，實景請看直播。測站停報或資料逾 75 分鐘時，當地插畫會暫時隱藏。|Weather illustrations use nearby stations. Open the clock for observation times. Conditions at the camera can differ, especially in the mountains and near the coast. Reports over 75 minutes old are hidden.|写真のそばの天気は付近の観測所の情報です。時計から観測時刻を確認できます。山間部や海沿いではカメラの場所と天候が異なることがあります。75 分を過ぎた観測値は表示しません。}} <a href="https://www.cwa.gov.tw/V8/{{C|E|C}}/W/OBS_County.html" target="_blank" rel="noopener">{{交通部中央氣象署測站觀測資料|Taiwan Central Weather Administration|台湾中央気象署の観測データ}}</a></p>
       <p>{{照片為景點示意照或頻道封面，地圖標記是概略位置。畫面、播出時段和嵌入權限由原頻道決定。收藏存放在這台裝置。|Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.|写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りはこの端末に保存されます。}}</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_{{zh|en|ja}}&amp;utm_content=about" target="_blank" rel="noopener">{{更多免費工具與小遊戲|More free tools and games|無料ツールとゲーム}} · SecTools.tw <i data-icon="external-link"></i></a></p>

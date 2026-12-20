@@ -68,6 +68,8 @@
 .meter i{display:block;transform-origin:left;background:var(--ochre);height:100%;border-radius:4px}
 .filmBtns{gap:3px}
 .filmBtns button{padding:0;width:39px;height:39px;border:none;background:none}
+.filmBtns button:disabled{opacity:.38;cursor:default}
+.console .stay[hidden]{display:none}
 .filmBtns .hold{width:44px;height:44px}
 .filmBtns .hold,.console .jump{background:var(--pine);color:var(--ivory);border:0;font-weight:620}
 .filmBtns .hold:hover:enabled,.console .jump:hover:enabled{background:var(--type);color:white}

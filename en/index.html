@@ -30,9 +30,10 @@
   <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="/daylight.css?v=7">
   <link rel="stylesheet" href="/weather.css?v=8">
-  <link rel="stylesheet" href="/movie.css?v=8">
+  <link rel="stylesheet" href="/weather-filter.css?v=9">
+  <link rel="stylesheet" href="/movie.css?v=9">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=8"></script>
+  <script type="module" src="/app.js?v=9"></script>
 </head>
 <body class="closed">
   <header>
@@ -86,7 +87,8 @@
       </div>
       <div class="railActions">
         <button id="cinema" class="primary"><i data-icon="play"></i>Film tour</button>
-        <button id="showList"><i data-icon="search"></i>Find a place</button>
+        <button id="chooseWeather" data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">Weather</button>
+        <button id="showList" aria-label="Find a place"><i data-icon="search"></i>Search</button>
       </div>
       <div id="featureHeader"><span>In the spotlight</span><button id="prev" aria-label="Previous place"><i data-icon="chevron-left"></i></button><button id="next" aria-label="Next place"><i data-icon="chevron-right"></i></button></div>
       <section id="spotlight" aria-live="polite"></section>
@@ -128,6 +130,13 @@
         </div>
         <div id="cityOptions" class="surface menu" hidden></div>
         <div class="chips" id="topics" aria-label="Type of scenery"></div>
+        <div class="listActions">
+          <div class="weatherChoice">
+            <button data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">Any weather</button>
+            <button id="removeWeather" aria-label="Clear weather filter" hidden><i data-icon="x"></i></button>
+          </div>
+          <button id="listFilm" class="primary"><i data-icon="play"></i>Film tour</button>
+        </div>
         <div id="cityTag" hidden></div>
       </div>
       <div id="list"></div>
@@ -135,6 +144,16 @@
     <button id="collapse" aria-label="Collapse list" aria-expanded="true" title="Collapse list"><i data-icon="chevron-left"></i></button>
     <section id="wall" hidden aria-label="Multiple live views"></section>
   </main>
+  <dialog id="weatherPicker" class="paper" aria-labelledby="weatherTitle" aria-describedby="weatherNote">
+    <div class="titleBar"><h2 id="weatherTitle">Explore by weather</h2><button data-close class="iconBtn" aria-label="Close"><i data-icon="x"></i></button></div>
+    <p id="weatherNote">Pick a weather condition to visit only matching places on your film tour.</p>
+    <div id="weatherGrid"></div>
+    <div class="weatherFooter">
+      <button data-weather="">Any weather</button>
+      <span id="weatherCoverage" role="status"></span>
+    </div>
+    <p class="weatherSource">Rain includes thunderstorms with rain. Nearby CWA observations may differ from the live view.</p>
+  </dialog>
   <dialog id="player" aria-label="Watch live"></dialog>
   <dialog id="info" class="paper" aria-label="About this site">
     <div class="titleBar"><h2>About Taiwan View</h2><button data-close class="iconBtn" aria-label="Close"><i data-icon="x"></i></button></div>
@@ -143,6 +162,7 @@
       <h3>Watching the views</h3>
       <p>Select a photo on the map to open a live view. Drag the title to move it. Film tour flies between places and plays each live stream on mute. Pause the tour to stay or select Map only to keep flying.</p>
       <p>Use the clock to preview the sky or follow Taiwan time. Sunrise and sunset are estimated for central Taiwan. City lights are illustrated using satellite data. Live video stays unchanged.</p>
+      <p>Choose Weather, then Film tour. Your route follows nearby station reports. With one matching place, the tour stays there. With none, it ends.</p>
       <p>Weather illustrations use nearby stations. Open the clock for observation times. Conditions at the camera can differ, especially in the mountains and near the coast. Reports over 75 minutes old are hidden. <a href="https://www.cwa.gov.tw/V8/E/W/OBS_County.html" target="_blank" rel="noopener">Taiwan Central Weather Administration</a></p>
       <p>Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=about" target="_blank" rel="noopener">More free tools and games · SecTools.tw <i data-icon="external-link"></i></a></p>

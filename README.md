@@ -8,6 +8,8 @@
 
 - 地圖、漁船插畫和電影模式預設跟隨台灣時間。點時間可預覽[晨曦](https://taiwan-view.sectools.tw/?sky=dawn)、[白天](https://taiwan-view.sectools.tw/?sky=day)、[黃昏](https://taiwan-view.sectools.tw/?sky=dusk)、[夜晚](https://taiwan-view.sectools.tw/?sky=night)。點電影模式左上角的站名即可回首頁。
 - 照片上的天氣插畫與溫度來自附近測站。點地圖上方的時間可查觀測時間、測站及與鏡頭的概略距離。日夜預覽不會改變氣象資料。
+- 點「天氣」查看[哪裡在下雨](https://taiwan-view.sectools.tw/?weather=rain)，也可以直接開始[雨景電影模式](https://taiwan-view.sectools.tw/?weather=rain&film=auto)。雨景包含雷雨。只剩一處時會留在該處，沒有符合的鏡頭時會回到清單。測站觀測與鏡頭現場可能有差異。
+- 天氣可搭配地名、縣市、景觀類別和收藏。網址中的 `weather` 支援 `rain`、`clear`、`partly`、`cloudy`、`fog`、`snow`。選擇天氣時，地圖和巡遊會排除維護中或缺乏有效觀測的鏡頭。
 - 點地圖上的預覽照打開浮動直播，拖曳標題列重新排列。最多同時開四個，窄螢幕為兩個。電視牆可以指定四個景點，各格獨立播放。
 - 點「電影模式」沿著航線跟飛、環繞、俯瞰。預設運鏡 8 秒，抵達後以靜音播放 24 秒，再前往下一站。可指定運鏡方式、調整速度、延長停留、只看地圖或暫停換站。直播的攝影機角度由原頻道控制。
 - 按 `/` 搜尋地名，台和臺都能找到。以左右鍵切換單一播放器的鏡頭或電影模式的站點，按 Esc 退出。
@@ -21,6 +23,8 @@
 ```sh
 node scripts/test-solar.mjs
 node scripts/test-weather.mjs
+node scripts/test-weather-filter.mjs
+node scripts/test-movie-pool.mjs
 node scripts/build.mjs
 python3 -m http.server 8000
 ```

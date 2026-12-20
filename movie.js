@@ -76,25 +76,66 @@ function fallback(div){
   }
   return {move,destroy:()=>canvas.remove()}
 }
-export function cinema({room,cams,icon,frame,selectSpot}){
-  let renderer,queue,raf,token=0,index=0,elapsed=0,angle=0,liveSeconds=24,paused=false,live=false,then=0,seconds=8,shot=0
-  let weatherCamera,unwatch
+function tour(pool){
+  const route=pool.filter(c=>!c.maintenance)
+  const featured=path.map(slug=>route.find(c=>c.slug===slug)).filter(Boolean)
+  return [...featured,...route.filter(c=>!featured.includes(c)).sort((a,b)=>b.lat-a.lat)]
+}
+export function cinema({room,icon,frame,selectSpot}){
+  let renderer,queue=[],label='',raf,token=0,index=0,elapsed=0,angle=0,liveSeconds=24,paused=false,live=false,then=0,seconds=8,shot=0
+  let weatherCamera,unwatch,loading
   const q=sel=>room.querySelector(sel)
   const current=()=>queue[index]
+  const findStop=spot=>queue.findIndex(c=>(c.slug||c.id)===(spot?.slug||spot?.id))
   const prior=()=>queue[(index+queue.length-1)%queue.length]
   const lens=()=>circuits[angle?angle-1:shot%3]
   const duration=()=>live?(liveSeconds||24):seconds
+  const needsFlight=()=>room.open&&(!live||queue.length>1)
+  function stopFlight(){
+    if(raf!=null)cancelAnimationFrame(raf)
+    raf=null
+    renderer?.destroy();renderer=null
+  }
+  async function loadFlight(id){
+    // The dialog can close, reopen or shrink to one live feed during either await.
+    const needed=()=>id===token&&needsFlight()
+    const canvas=q('.world')
+    let next
+    try{
+      const lib=await import('/flight.js?v=7')
+      if(!needed())return
+      next=await lib.createFlight(canvas)
+    }catch{
+      if(!needed())return
+      next=fallback(canvas)
+    }finally{
+      if(id===token)loading=null
+    }
+    if(!needed()){next.destroy();return}
+    renderer=next;then=performance.now();paint();raf=requestAnimationFrame(loop)
+  }
+  function updateRoute(){
+    const c=current(),solo=queue.length===1
+    const route=live?c.channel:solo?locationName(c):prior().name+'  →  '+c.name
+    q('.routeWord').textContent=(label?label+' · ':'')+route
+    q('.chapter').textContent=String(index+1).padStart(2,'0')+'  /  '+String(queue.length).padStart(2,'0')
+    for(const selector of ['.back','.forward','.hold'])q(selector).disabled=solo
+    q('.stay').hidden=q('.meter').hidden=solo
+    if(!needsFlight())stopFlight()
+    else if(!renderer&&!loading)loading=loadFlight(token)
+  }
   function paint(){
-    if(!room.open)return
+    if(!room.open||!queue.length)return
     const t=clamp(elapsed/duration(),0,1)
     if(!live&&renderer){
       try{renderer.move(prior(),current(),t,lens())}
       catch{renderer.destroy();renderer=fallback(q('.world'));renderer.move(prior(),current(),t,lens())}
     }
     q('.meter i').style.transform='scaleX('+t+')'
-    q('.countdown').textContent=paused?say('已暫停','Paused','停止中'):Math.ceil(duration()-elapsed)+say(' 秒','s','秒')
+    q('.countdown').textContent=queue.length===1?'':paused?say('已暫停','Paused','停止中'):Math.ceil(duration()-elapsed)+say(' 秒','s','秒')
   }
-  function startLeg(delta){
+  function startLeg(delta,mapOnly=false){
+    if(!queue.length||(delta&&queue.length===1))return
     index=(index+delta+queue.length)%queue.length
     if(delta)shot=(shot+1)%3
     const c=current()
@@ -112,24 +153,24 @@ export function cinema({room,cams,icon,frame,selectSpot}){
     q('.theater').replaceChildren()
     q('.arrive').textContent=c.name
     q('.clue').textContent=locationName(c)
-    q('.routeWord').textContent=prior().name+'  →  '+c.name
-    q('.chapter').textContent=String(index+1).padStart(2,'0')+'  /  '+String(queue.length).padStart(2,'0')
     q('.note').textContent=c.landmark
     q('.storyLink').href='./camera/'+c.slug+'/'
     q('.jump').textContent=say('看直播','Watch live','ライブへ')
     q('.statusText').textContent=angles[circuits.indexOf(lens())+1]
     q('.angle').disabled=false
     q('.station').textContent=c.name
-    if(renderer)paint()
+    if(queue.length===1&&liveSeconds&&!mapOnly)showStream()
+    else{updateRoute();paint()}
   }
   function showStream(){
+    if(live||!queue.length)return
     live=true;elapsed=0;then=performance.now()
     room.classList.add('airing')
     q('.jump').textContent=say('回到航線','View route','地図へ')
     q('.statusText').textContent=say('現場直播','Live','ライブ')
     q('.angle').disabled=true
     const c=current()
-    q('.routeWord').textContent=c.channel
+    updateRoute()
     q('.theater').innerHTML='<div class="liveHeading"><span></span><h2></h2></div>'+frame(c,true)+'<div class="liveCaption"><h3></h3><p></p></div>'
     const stream=q('.theater iframe')
     if(stream)stream.title=c.name+say(' YouTube 直播',' on YouTube Live','のライブ映像')
@@ -140,12 +181,12 @@ export function cinema({room,cams,icon,frame,selectSpot}){
     paint()
   }
   function loop(now){
-    if(!room.open)return
+    if(!needsFlight())return
     const delta=clamp((now-then)/1000,0,.12)
     then=now
     if(!paused&&!document.hidden){
-      elapsed+=delta
-      if(elapsed>=duration()){
+      if(queue.length>1)elapsed+=delta
+      if(queue.length>1&&elapsed>=duration()){
         if(!live&&liveSeconds)showStream()
         else startLeg(1)
       }
@@ -154,6 +195,7 @@ export function cinema({room,cams,icon,frame,selectSpot}){
     raf=requestAnimationFrame(loop)
   }
   function pause(){
+    if(queue.length<2&&!paused)return
     paused=!paused
     q('.hold').innerHTML=paused?icon('play'):'<span class="pauseMark"></span>'
     q('.hold').title=paused?resumeText:pauseText
@@ -170,7 +212,7 @@ export function cinema({room,cams,icon,frame,selectSpot}){
       q('.angle').setAttribute('aria-label',angleText+' · '+angles[angle])
       q('.statusText').textContent=angles[circuits.indexOf(lens())+1];paint()
     }
-    q('.jump').onclick=()=>live?startLeg(0):showStream()
+    q('.jump').onclick=()=>live?startLeg(0,true):showStream()
     q('.stay').onchange=e=>{
       liveSeconds=+e.target.value
       if(live&&!liveSeconds)startLeg(1)
@@ -201,11 +243,11 @@ export function cinema({room,cams,icon,frame,selectSpot}){
   }
   document.addEventListener('fullscreenchange',refreshFullscreen)
   room.addEventListener('close',()=>{
-    token++;cancelAnimationFrame(raf)
+    token++;loading=null;stopFlight()
     unwatch?.();unwatch=null;weatherCamera=null
-    renderer?.destroy();renderer=null
     room.replaceChildren()
-    if(queue)selectSpot(current())
+    if(current())selectSpot(current())
+    queue=[]
     const url=new URL(location.href)
     if(url.searchParams.has('film')){
       url.searchParams.delete('film')
@@ -213,16 +255,14 @@ export function cinema({room,cams,icon,frame,selectSpot}){
     }
   })
   window.addEventListener('resize',()=>{if(paused)paint()})
-  async function start(first,pool){
-    if(room.open||!first)return
-    const id=++token
+  async function start(first,pool,weatherLabel=''){
+    if(room.open)return
+    queue=tour(pool)
+    if(!queue.length)return
+    token++
+    label=weatherLabel
     angle=0;liveSeconds=24;seconds=8;paused=false;shot=0
-    const available=pool.filter(c=>!c.maintenance)
-    const route=available.length>1?available:cams.filter(c=>!c.maintenance)
-    if(!route.length)return
-    const featured=path.map(k=>route.find(c=>c.slug===k)).filter(Boolean)
-    queue=[...featured,...route.filter(c=>!featured.includes(c)).sort((a,b)=>b.lat-a.lat)]
-    index=Math.max(0,queue.indexOf(first))
+    index=Math.max(0,findStop(first))
     room.setAttribute('aria-label',say('電影模式','Cinema mode','シネマツアー'))
     room.innerHTML=`
       <div class="world" aria-hidden="true"></div><div class="scrim"></div>
@@ -263,12 +303,21 @@ export function cinema({room,cams,icon,frame,selectSpot}){
       </div>`
     room.showModal()
     controls();startLeg(0)
-    const canvas=q('.world')
-    let next
-    try{const lib=await import('/flight.js?v=7');next=await lib.createFlight(canvas)}
-    catch{next=fallback(canvas)}
-    if(id!==token||!room.open){next.destroy();return}
-    renderer=next;then=performance.now();paint();raf=requestAnimationFrame(loop)
+    return loading
+  }
+  start.updatePool=pool=>{
+    if(!room.open)return
+    const before=current(),wasSolo=queue.length===1
+    queue=tour(pool)
+    if(!queue.length){room.close();return}
+    const match=findStop(before),solo=queue.length===1
+    index=Math.max(0,match)
+    if(solo&&paused)pause()
+    if(match<0){startLeg(0);return}
+    if(!wasSolo&&solo&&!live&&liveSeconds){showStream();return}
+    if(wasSolo!==solo){elapsed=0;then=performance.now()}
+    updateRoute()
+    paint()
   }
   return start
 }
