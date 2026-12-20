@@ -483,3 +483,6 @@ footer a.sponsor{padding:8px 14px}
   header nav{gap:9px}
   header .language{padding-inline:5px}
 }
+
+.source a.providerLink{white-space:normal;color:var(--muted);display:inline;overflow-wrap:anywhere}
+.source a.providerLink:hover{color:var(--blue)}

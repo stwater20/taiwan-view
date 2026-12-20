@@ -95,6 +95,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     if (!c.slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug) || slugs.has(c.slug)) fail('Missing or duplicate slug')
     slugs.add(c.slug)
     if (!/^[\w-]{11}$/.test(c.id) || c.source !== `https://www.youtube.com/watch?v=${c.id}`) fail('Check YouTube ID and source')
+    if (!c.channelUrl || new URL(c.channelUrl).origin !== 'https://www.youtube.com') fail('Missing or invalid YouTube channel')
     if (![c.name, c.city, c.district, c.category, c.channel, c.tip, c.story, c.landmark, c.reference].every(Boolean)) fail('Missing details')
     if (new URL(c.reference).protocol !== 'https:') fail('Invalid reference')
     if (![c.lat, c.lng].every(Number.isFinite)) fail('Invalid coordinates')
@@ -142,7 +143,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     <link rel="icon" href="/assets/crest.svg">
     <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/base.css?v=5">
-    <link rel="stylesheet" href="/guide.css?v=5">
+    <link rel="stylesheet" href="/guide.css?v=6">
     <script type="application/ld+json">${json}</script>
   </head>
   <body>
@@ -287,7 +288,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
       thumbnailUrl: `https://i.ytimg.com/vi/${c.id}/hqdefault.jpg`,
       uploadDate: c.uploadDate || undefined, embedUrl, sameAs: c.source,
       mainEntityOfPage: abs(path), contentLocation: { '@id': place['@id'] },
-      creator: { '@type': 'Organization', name: channel },
+      creator: { '@type': 'Organization', name: channel, url: c.channelUrl },
     }
     const license = original.get(c.slug).channel === '台灣即時影像監視器'
       ? external('https://creativecommons.org/licenses/by/3.0/tw/', 'CC BY 3.0 TW') : ''
@@ -303,7 +304,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
           <iframe title="${escape(c.name)} YouTube ${tr('直播','live stream', 'ライブ配信')}" src="${escape(embedUrl)}" width="960" height="540"
             referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           <div class="source">
-            <div><span>${escape(c.channel)}</span> ${license}</div>
+            <div><a class="providerLink" href="${escape(c.channelUrl)}" target="_blank" rel="noopener">${escape(c.channel)}</a> ${license}</div>
             ${external(c.source, 'YouTube')}
           </div>
         </div>
