@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Taiwan View｜台灣即時影像地圖</title>
+  <meta name="description" content="在台灣地圖上看風景直播。從象山看台北，到日月潭、阿里山、三仙台及離島，探索全台 22 縣市的 YouTube 即時影像，收藏最愛景點或開啟四格電視牆。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Taiwan View｜台灣即時影像地圖">
+  <meta property="og:description" content="看見此刻的台灣。從城市天際線到山林與海岸，走訪全台 22 縣市的公開風景直播。">
+  <meta property="og:image" content="https://taiwan-view.sectools.tw/assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/terrain.webp">
+  <link rel="preload" as="fetch" href="cameras.json" crossorigin>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a href="./" class="brand" aria-label="Taiwan View 台灣即時影像首頁"><img src="assets/logo.svg" width="40" height="40" alt=""><strong>Taiwan <span>View</span></strong></a>
+    <nav aria-label="主要功能">
+      <button data-mode="map" aria-pressed="true"><i data-icon="map"></i>即時地圖</button>
+      <button data-mode="wall" aria-pressed="false"><i data-icon="layout-grid"></i>電視牆</button>
+      <button data-mode="favorites" aria-pressed="false"><i data-icon="heart"></i>我的收藏</button>
+    </nav>
+    <div class="tools">
+      <div class="time"><span>台灣時間</span><time>--:--:--</time></div>
+      <button class="iconBtn" id="theme" title="切換深色模式" aria-label="切換深色模式"><i data-icon="moon"></i></button>
+      <button class="iconBtn" id="about" title="關於 Taiwan View" aria-label="關於 Taiwan View"><i data-icon="info"></i></button>
+    </div>
+  </header>
+  <main>
+    <div id="map" aria-label="台灣即時影像地圖"></div>
+    <div id="placeLayer"></div>
+    <section id="feature" hidden aria-label="景點預覽"></section>
+    <div class="mapTools">
+      <button class="surface" id="layers" aria-expanded="false" title="切換地圖圖層" aria-label="切換地圖圖層"><i data-icon="layers"></i><span>圖層</span><i data-icon="chevron-down"></i></button>
+      <div id="layerOptions" class="surface menu" hidden>
+        <button data-layer="terrain" aria-pressed="true">立體地形<i data-icon="check"></i></button>
+        <button data-layer="street" aria-pressed="false">街道地圖<i data-icon="check"></i></button>
+      </div>
+    </div>
+    <div class="zoomTools">
+      <button class="surface" id="home" title="全台視野" aria-label="全台視野"><i data-icon="scan"></i></button>
+      <button class="surface" id="near" title="顯示我的位置" aria-label="顯示我的位置"><i data-icon="locate-fixed"></i></button>
+      <div class="surface zoomBox">
+        <button id="in" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+        <button id="out" title="縮小" aria-label="縮小"><i data-icon="minus"></i></button>
+      </div>
+    </div>
+    <div class="islands surface" aria-label="快速前往">
+      <button data-area="台灣" aria-pressed="true">本島</button><button data-area="澎湖">澎湖</button><button data-area="金門">金門</button><button data-area="馬祖">馬祖</button>
+    </div>
+    <div id="credits"><button data-about>地圖資料 © 內政部</button></div>
+    <aside id="sidebar" class="surface" aria-label="景點清單">
+      <button id="handle" aria-label="展開或收起清單"><span></span></button>
+      <div class="filters">
+        <div class="heading">
+          <h1>探索鏡頭</h1><span id="count" aria-live="polite"></span>
+          <button id="random"><i data-icon="shuffle"></i>隨機看</button>
+        </div>
+        <div class="searchBar">
+          <label class="searchBox"><i data-icon="search"></i><input type="search" id="query" aria-label="搜尋景點、縣市或鄉鎮" placeholder="搜尋景點、縣市或鄉鎮" autocomplete="off"></label>
+          <button id="filter" aria-expanded="false" title="依縣市篩選" aria-label="依縣市篩選"><i data-icon="sliders-horizontal"></i></button>
+        </div>
+        <div id="cityOptions" class="surface menu" hidden></div>
+        <div class="chips" id="topics" aria-label="景觀類別"></div>
+        <div id="cityTag" hidden></div>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <button id="collapse" aria-label="收起清單" aria-expanded="true" title="收起清單"><i data-icon="chevron-left"></i></button>
+    <section id="wall" hidden aria-label="多畫面直播電視牆"></section>
+  </main>
+  <dialog id="player" aria-label="觀看直播"></dialog>
+  <dialog id="info" class="paper" aria-label="關於網站">
+    <div class="titleBar"><h2>關於 Taiwan View</h2><button data-close class="iconBtn" aria-label="關閉"><i data-icon="x"></i></button></div>
+    <article>
+      <p>從台灣各地的公開 YouTube 直播出發，看看山上的雲、海邊的浪，或城市亮燈的瞬間。</p>
+      <h3>看直播</h3>
+      <p>點選藍色鏡頭預覽景點，數字表示附近的鏡頭數量。點照片上的播放鍵即可收看。電視牆可自選四個景點，按各格的播放鍵開始。收藏只存在本機瀏覽器。</p>
+      <p>列表與預覽使用景點示意照片或頻道封面。地圖位置為景點概略座標。實際畫面、營運時段與嵌入權限由各頻道決定，可能延遲、暫停或更換網址。</p>
+      <h3>資料與隱私</h3>
+      <p>播放時將連線至 <a href="https://policies.google.com/privacy?hl=zh-TW" target="_blank" rel="noopener">YouTube</a>，少數封面由 YouTube 提供。定位僅用於在你的裝置上尋找附近鏡頭。切換街道地圖會向 OpenStreetMap 要求所瀏覽區域的圖磚。</p>
+      <p>直播著作權屬原頻道所有，播放視窗附提供單位及連結。武嶺亭直播由台灣即時影像監視器提供，依 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a> 標示來源。</p>
+      <p>地形採用內政部<a target="_blank" rel="noopener" href="https://data.gov.tw/dataset/35430">數值地形模型</a>與<a target="_blank" rel="noopener" href="https://data.gov.tw/dataset/7442">縣市界</a>，由 <a target="_blank" rel="noopener" href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a>、<a target="_blank" rel="noopener" href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> 整理。景點照取自交通部觀光署<a target="_blank" rel="noopener" href="https://data.gov.tw/dataset/7777">觀光資訊資料庫</a>，詳見<a target="_blank" rel="noopener" href="assets/photo-credits.json">照片清單</a>。政府資料依<a target="_blank" rel="noopener" href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>利用。象山封面為 <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168（CC0）</a>攝影。</p>
+      <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub 專案與問題回報 <i data-icon="external-link"></i></a>
+    </article>
+  </dialog>
+  <dialog id="picker" class="paper" aria-label="選擇電視牆鏡頭"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>請啟用 JavaScript 來瀏覽台灣即時影像地圖。</noscript>
+</body>
+</html>

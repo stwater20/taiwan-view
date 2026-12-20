@@ -1,0 +1,207 @@
+// The relief is a Web Mercator raster. Positions stay in WGS84 across layers.
+const $ = s => document.querySelector(s)
+const coords = c => [c.lat, c.lng]
+const clamp = (n,min,max) => Math.max(min,Math.min(n,max))
+const labels = [
+ ['台北',25.05,121.53,1,-1],['台中',24.16,120.64,-1,0],['台南',22.99,120.18,-1,0],
+ ['高雄',22.64,120.29,-1,0],['花蓮',23.99,121.62,1,0],['台東',22.76,121.15,1,0],
+ ['新竹',24.8,120.97,-1,0],['宜蘭',24.76,121.75,1,0],['嘉義',23.48,120.43,-1,0],
+ ['屏東',22.67,120.49,1,0],['澎湖',23.57,119.57,-1,0],['金門',24.44,118.34,-1,0],
+ ['馬祖',26.15,119.92,-1,0],['苗栗',24.56,120.82,-1,0],['南投',23.91,120.68,-1,0],
+ ['基隆',25.13,121.74,1,-1],['桃園',24.99,121.3,-1,-1],['綠島',22.66,121.49,1,0],
+ ['蘭嶼',22.05,121.55,1,0],['彰化',24.08,120.54,-1,0],['雲林',23.71,120.54,-1,0],
+ ['恆春',22,120.74,-1,0],['新北',25.01,121.46,-1,0],['七美',23.21,119.43,-1,0]
+]
+const bounds = {
+ '台灣':[[21.84,119.89],[25.36,122.01]],
+ '澎湖':[[23.15,119.35],[23.81,119.76]],
+ '金門':[[24.37,118.19],[24.54,118.49]],
+ '馬祖':[[25.91,119.88],[26.41,120.54]]
+}
+const icon = '<svg viewBox="0 0 22 18" aria-hidden="true"><rect x="0.5" y="2" width="14" height="14" rx="3" fill="white"/><path d="M16 6 20.2 3Q21.6 2 21.6 4V14Q21.6 16 20.2 15L16 12Z" fill="white"/></svg>'
+
+export function createMap({mobile, onSelect, onClose, onGroup, toast}){
+  const map = L.map('map',{attributionControl:false,zoomControl:false,zoomSnap:0.05,zoomDelta:1,minZoom:6,maxZoom:17,
+    maxBounds:[[16,100],[33,139]],maxBoundsViscosity:.92,zoomAnimation:false,fadeAnimation:true})
+  const overlay=$('#placeLayer'), feature=$('#feature')
+  const base=L.layerGroup().addTo(map)
+  const street=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,noWrap:true})
+  const corner=(x,y)=>map.unproject([x*256,y*256],10)
+  L.imageOverlay('assets/terrain.webp',[corner(853,437),corner(860,449)],{interactive:false}).addTo(base)
+  fetch('assets/borders.json').then(r=>r.json()).then(({isles,lines})=>{
+    L.polyline(lines,{color:'#fff',weight:1.25,opacity:.82,interactive:false}).addTo(base)
+    L.polygon(isles,{fillColor:'#bce1a9',color:'#fcffef',weight:1,fillOpacity:1,interactive:false}).addTo(base)
+  }).catch(()=>toast('縣市界線載入失敗，仍可使用地圖'))
+  let cams=[],selected=null,overview=true,area='台灣',groups=[],loc,raf=0
+  const terrain=()=>map.hasLayer(base)
+  const size=()=>{
+    const {x:w,y:h}=map.getSize()
+    const left=mobile()||document.body.classList.contains('closed')?0:$('#sidebar').getBoundingClientRect().width + parseFloat(getComputedStyle($('#sidebar')).left)
+    const bottom=mobile()? Math.min(h*.33,214) : 0
+    return {w,h,left,bottom,space:w-left}
+  }
+  function fit(box,domestic=false,limit=13){
+    const {w,h,left,bottom,space}=size()
+    const shift=domestic&&!mobile()&&space>=810 ? Math.min(space*.058,72) : 0
+    const margin=domestic? (mobile()?32:Math.min(h*.064,68)):60
+    const z=map.getBoundsZoom(box,false,[left+Math.min(125,space*.24),bottom+margin*2])
+    const center=map.project(L.latLngBounds(box).getCenter(),Math.min(z,limit))
+    const zoom=Math.min(z,limit)
+    map.setView(map.unproject(center.subtract([left/2-shift,-bottom/2]),zoom),zoom,{animate:false})
+    if(domestic)map.setMinZoom(Math.min(zoom,Math.max(5,zoom-1.65)))
+    draw()
+  }
+  function chooseArea(name){
+    area=name;overview=true
+    document.querySelectorAll('[data-area]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.area===area))
+    fit(bounds[name],name==="台灣");overview=true
+  }
+  function setLayer(useTerrain){
+    if(useTerrain===terrain())return
+    map.removeLayer(useTerrain?street:base)
+    map.addLayer(useTerrain?base:street)
+    $('#credits').innerHTML=useTerrain?'<button data-about>地圖資料 © 內政部</button>':'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'
+    document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.layer==='terrain')===useTerrain))
+    draw()
+  }
+  function cluster(){
+    const sorted=selected?[selected,...cams.filter(c=>c!==selected)]:cams
+    const result=[]
+    for(const c of sorted){
+      const p=map.latLngToContainerPoint(coords(c))
+      let g=result.find(t=>p.distanceTo(t.p)<(mobile()?38:45))
+      if(g)g.items.push(c)
+      else result.push({p,items:[c]})
+    }
+    return result
+  }
+  function layoutCard(p,frame){
+    const {space,w,h,left}=frame
+    if(!selected||!p||p.x<left||p.x>w+4||p.y<0||p.y>h){feature.hidden=true;return ''}
+    feature.hidden=false
+    if(mobile()){feature.removeAttribute('style');return ''}
+    const cw=Math.round(clamp(space*.305,250,335))
+    feature.style.width=cw+'px'
+    const ch=feature.offsetHeight
+    const right=w-p.x, west=p.x-left
+    const dir=(p.x>=left+space*.45&&right>cw+45)||west<cw+45?1:-1
+    const gap=clamp(space*.115,56,136)
+    let x=clamp(p.x+(dir>0?gap:-gap-cw),left+14,w-cw-22)
+    let y=clamp(p.y-ch*.33,Math.max(20,x+cw>w-148?82:20),h-ch-24)
+    if(p.x>x-32&&p.x<x+cw+32)y=p.y+ch+82<h?p.y+50:p.y-ch-49
+    if(y<10||y+ch>h-5){ y=clamp(y,10,h-ch-10) }
+    if(x+cw>w-84&&y+ch>h-230&&x>left+85)x=w-cw-85
+    feature.style.left=x+'px';feature.style.top=y+'px'
+    const endX=clamp(p.x,x+5,x+cw-5),endY=clamp(p.y,y+42,y+ch-40)
+    return '<svg class="leader" aria-hidden="true"><line x1="'+p.x+'" y1="'+p.y+'" x2="'+endX+'" y2="'+endY+'" stroke="#116cef" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/></svg>'
+  }
+  function draw(){
+    const frame=size(), {w,h}=frame
+    groups=cluster()
+    let html=layoutCard(groups[0]?.p,frame)
+    const occupied=groups.map(({p})=>[p.x,p.y])
+    if(terrain()){
+      const small=map.getZoom()<8
+      for(const [name,lat,lng,dx,dy] of labels){
+        const p=map.latLngToContainerPoint([lat,lng])
+        if(p.x<-100||p.x>w+100||p.y<-30||p.y>h+30)continue
+        const positions=[[dx*40,dy*20],[dx*53,dy*26],[dx*36,-24],[dx*36,24],[0,-38],[0,37],[dx*64,0]]
+        if(map.getZoom()>=9||!cams.length)positions.unshift([0,0])
+        for(const [a,b] of positions){
+          const x=p.x+a,y=p.y+b
+          if(y<11||x<12||x>w-12||y>h-10)continue
+          if(occupied.some(([X,Y])=>Math.abs(X-x)<(small?38:42)&&Math.abs(Y-y)<(small?28:31)))continue
+          html+='<span class="geoLabel" style="left:'+x+'px;top:'+y+'px">'+name+'</span>'
+          occupied.push([x,y]);break
+        }
+      }
+      if(map.getZoom()<9.5&&!mobile()){
+        for(const [name,lat,lng,cls] of [['台灣海峽',24.46,119.64,'strait'],['太平洋',23.08,122.49,'']]){
+          const p=map.latLngToContainerPoint([lat,lng])
+          html+='<span class="ocean '+cls+'" style="left:'+p.x+'px;top:'+p.y+'px">'+name+'</span>'
+        }
+      }
+    }
+    groups.forEach(({p,items},i)=>{
+      if(p.x<-40||p.y<-35||p.x>w+40||p.y>h+35)return
+      const focus=items[0]===selected, many=items.length>1&&!focus
+      const title=many?items.length+' 個鏡頭・點擊展開':items[0].name
+      html+='<button aria-label="'+title+'" class="marker '+(focus?'selected':many?'cluster':'')+'" style="left:'+p.x+'px;top:'+p.y+'px" data-group="'+i+'"><span class="pin">'+(many?items.length:icon)+'</span></button>'
+    })
+    overlay.innerHTML=html
+  }
+  function schedule(){
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})
+  }
+  function set(items,focus,action){
+    cams=items; selected=focus
+    if(action==='reset')chooseArea('台灣')
+    if(action==='bounds'&&items.length){
+      overview=false
+      fit(items.map(coords),false,11)
+    }
+    if(action==='focus'&&focus){
+      const p=map.latLngToContainerPoint(coords(focus)),{left,w,h,bottom}=size()
+      if(p.x<left+48||p.y<52||p.x>w-55||p.y>h-bottom-54||mobile()){
+        overview=false
+        fit([coords(focus),coords(focus)],false,Math.max(map.getZoom(),9.25))
+      }
+    }
+    draw()
+  }
+  overlay.addEventListener('click',e=>{
+    const b=e.target.closest('[data-group]')
+    if(!b)return
+    const {items}=groups[b.dataset.group]
+    if(items[0]===selected){if(items.length===1)onSelect(selected,true);else onGroup(items);return}
+    if(items.length===1){onSelect(items[0]);return}
+    if(map.getZoom()>=13){onGroup(items);return}
+    onClose();overview=false
+    fit(items.map(coords),false,14)
+  })
+  function hover(id){
+    const i=groups.findIndex(g=>g.items.some(c=>c.id===id))
+    overlay.querySelector('.hover')?.classList.remove('hover')
+    if(i>=0)overlay.querySelector('[data-group="'+i+'"]')?.classList.add('hover')
+  }
+  map.on('click',()=>onClose())
+  map.on('dragstart zoomstart',()=>{overview=false})
+  map.on('move',schedule)
+  map.on('moveend',()=>{
+    if(terrain()&&map.getZoom()>10.9){setLayer(false);toast('已切換至街道地圖')}
+    schedule()
+  })
+  function reset(name='台灣'){onClose();chooseArea(name)}
+  $('#in').onclick=()=>map.zoomIn()
+  $('#out').onclick=()=>map.zoomOut()
+  $('#home').onclick=()=>{setLayer(true);reset()}
+  document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{setLayer(true);reset(b.dataset.area)})
+  document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.layer==='terrain'&&map.getZoom()>10.9)map.setZoom(10.85)
+    setLayer(b.dataset.layer==='terrain')
+  })
+  $('#near').onclick=()=>{
+    if(!navigator.geolocation)return toast('此瀏覽器無法定位')
+    toast('正在取得位置…')
+    navigator.geolocation.getCurrentPosition(({coords:{latitude,longitude}})=>{
+      if(!L.latLngBounds([21.5,117.9],[26.6,122.3]).contains([latitude,longitude]))return toast('目前位置超出台灣地圖範圍')
+      onClose();overview=false
+      if(loc)loc.remove()
+      loc=L.circleMarker([latitude,longitude],{color:'#fff',weight:3,fillColor:'#0e6dfd',fillOpacity:1,radius:9}).addTo(map)
+      const nearby=[...cams].sort((a,b)=>loc.getLatLng().distanceTo(coords(a))-loc.getLatLng().distanceTo(coords(b)))[0]
+      fit([[latitude,longitude],nearby?coords(nearby):[latitude,longitude]],false,11)
+      if(nearby)toast('附近鏡頭 · '+nearby.name+' 約 '+(loc.getLatLng().distanceTo(coords(nearby))/1000).toFixed(1)+' 公里')
+    },()=>toast('無法取得位置，請確認瀏覽器定位權限'),{timeout:10000,maximumAge:90000})
+  }
+  function resize(){
+    const restore=overview
+    map.invalidateSize({pan:false})
+    if(restore)chooseArea(area)
+    else if(selected)set(cams,selected,'focus')
+    else draw()
+  }
+  chooseArea('台灣')
+  let timer
+  window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(resize,110)})
+  return {set,hover,resize}
+}
