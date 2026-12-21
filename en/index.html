@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://taiwan-view.sectools.tw/en/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Taiwan View","url":"https://taiwan-view.sectools.tw/en/","inLanguage":"en"}</script>
   <title>Taiwan View – Live webcams and travel stories from Taiwan</title>
-  <meta name="description" content="Explore 63 live webcams in Taiwan, from Taipei to Sun Moon Lake and the offshore islands. Read local stories or take a film tour across the island.">
+  <meta name="description" content="Explore 63 live webcams across Taiwan, with a CWA weather radar map, local stories and film tours that follow the rain from the mountains to the coast.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Taiwan View – Live webcams and travel stories from Taiwan">
@@ -31,9 +31,10 @@
   <link rel="stylesheet" href="/daylight.css?v=7">
   <link rel="stylesheet" href="/weather.css?v=8">
   <link rel="stylesheet" href="/weather-filter.css?v=9">
+  <link rel="stylesheet" href="/radar.css?v=10">
   <link rel="stylesheet" href="/movie.css?v=9">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=9"></script>
+  <script type="module" src="/app.js?v=10"></script>
 </head>
 <body class="closed">
   <header>
@@ -55,6 +56,9 @@
     <div id="map" aria-label="Live webcam map of Taiwan"></div>
     <div id="placeLayer"></div><div id="viewLayer" aria-label="Webcam previews"></div>
     <div id="sky" hidden data-taiwan="Taiwan" data-preview="Preview">
+      <button id="radarToggle" aria-label="Weather radar" aria-controls="radarPanel" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M20.8 8a9.5 9.5 0 1 1-5-4.7M17 11a5 5 0 1 1-4-4M12 12l8-8"/><circle fill="currentColor" cx="12" cy="12" r="1.4"/></svg>Radar
+      </button>
       <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="Taiwan time, sky and weather">
         <svg class="ic skyIcon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
         <span class="skyLead"></span><time></time><span class="skyName"></span><i data-icon="chevron-down"></i>
@@ -79,6 +83,25 @@
         </div>
       </div>
     </div>
+    <section id="radarPanel" hidden aria-label="Radar timeline">
+      <div class="radarTitle">
+        <strong>Radar</strong>
+        <time id="radarStamp"></time>
+        <span class="radarScale" title="Reflectivity">10 <i></i> 50+ dBZ</span>
+        <button id="radarClose" aria-label="Close radar"><i data-icon="x"></i></button>
+      </div>
+      <div class="radarTimeline">
+        <button id="radarPlay" disabled aria-label="Play radar loop"><i data-icon="play"></i></button>
+        <span id="radarStart"></span>
+        <input id="radarScrub" aria-label="Radar observation time" disabled type="range" min="0" max="0" step="1" value="0">
+        <button id="radarLatest" disabled>Latest</button>
+        <button id="chase" class="primary" disabled><i data-icon="play"></i>Follow rain<span id="chaseCount"></span></button>
+      </div>
+      <div class="radarMeta">
+        <a href="https://www.cwa.gov.tw/V8/E/W/OBS_Radar.html" target="_blank" rel="noopener">CWA ↗</a>
+        <span id="radarStatus" role="status"></span><button id="radarRetry" hidden>Retry</button>
+      </div>
+    </section>
     <div id="floats" aria-label="Floating players"></div>
     <aside id="storyRail">
       <div class="intro">
@@ -152,6 +175,7 @@
       <button data-weather="">Any weather</button>
       <span id="weatherCoverage" role="status"></span>
     </div>
+    <button id="openRadar"><i data-icon="layers"></i>View weather radar<i data-icon="arrow-right"></i></button>
     <p class="weatherSource">Rain includes thunderstorms with rain. Nearby CWA observations may differ from the live view.</p>
   </dialog>
   <dialog id="player" aria-label="Watch live"></dialog>
@@ -163,6 +187,9 @@
       <p>Select a photo on the map to open a live view. Drag the title to move it. Film tour flies between places and plays each live stream on mute. Pause the tour to stay or select Map only to keep flying.</p>
       <p>Use the clock to preview the sky or follow Taiwan time. Sunrise and sunset are estimated for central Taiwan. City lights are illustrated using satellite data. Live video stays unchanged.</p>
       <p>Choose Weather, then Film tour. Your route follows nearby station reports. With one matching place, the tour stays there. With none, it ends.</p>
+      <h3>Follow the rain</h3>
+      <p>Choose Radar to replay the last half hour. Arrows estimate motion between scans and do not forecast rain. Follow rain visits webcams within about 10 km of recent echoes, in their direction of motion where detectable. Choose Rain to also require rain at a nearby station.</p>
+      <p><a href="https://data.gov.tw/dataset/76629" target="_blank" rel="noopener">CWA radar reflectivity data</a> · Taiwan time, 10-minute intervals. The first radar loop downloads about 20 MB.</p>
       <p>Weather illustrations use nearby stations. Open the clock for observation times. Conditions at the camera can differ, especially in the mountains and near the coast. Reports over 75 minutes old are hidden. <a href="https://www.cwa.gov.tw/V8/E/W/OBS_County.html" target="_blank" rel="noopener">Taiwan Central Weather Administration</a></p>
       <p>Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=about" target="_blank" rel="noopener">More free tools and games · SecTools.tw <i data-icon="external-link"></i></a></p>

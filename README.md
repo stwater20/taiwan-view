@@ -23,6 +23,8 @@
 ```sh
 node scripts/test-solar.mjs
 node scripts/test-weather.mjs
+node scripts/test-radar-data.mjs
+node scripts/test-radar-motion.mjs
 node scripts/test-weather-filter.mjs
 node scripts/test-movie-pool.mjs
 node scripts/build.mjs
@@ -44,6 +46,13 @@ python3 -m http.server 8000
 - 執行 `node scripts/weather-sites.mjs` 可依[測站分布](https://www.cwa.gov.tw/Data/js/Observe/OSM/C/STMap.json)重建 `weather-sites.js`。每個景點只選同縣市、一定距離內的候選站。高山另設高度條件，離島限制跨海取樣。依觀測新鮮度、距離與氣溫缺值選站。
 - 網頁以隔離的 iframe 讀取氣象署公開網頁使用的縣市資料檔，僅在分頁可見時按需更新，各鏡頭共用同一縣市的回應。正常約每十分鐘重新讀取一次，故障後兩分鐘重試。個別測站觀測間隔不一，超過 75 分鐘、儀器故障或無天氣現象時不推測當地天氣。
 - 觀測時間採台灣時間。地圖與景點頁會連線至 www.cwa.gov.tw。氣象署官網資料格式若有變動，請核對 `weather-source.js` 和 `weather-data.js`。天氣服務中斷時仍可瀏覽直播及景點故事。
+
+## 雷達與追雨電影
+
+- 開啟[雷達回波圖](https://taiwan-view.sectools.tw/?radar=1)可暫停、拖曳回看最近半小時或回到最新觀測。時間為台灣時間。箭頭由相隔十分鐘的局部回波比對推估，方向不明時省略。此為觀測回放，不能預測未來雨勢。
+- [追雨電影](https://taiwan-view.sectools.tw/?radar=1&film=rain)以最新回波選站，在約 10 公里內至少三格達 15 dBZ 的景點中，先看回波覆蓋較廣的區域，再按當地回波移動方向巡遊。褐色標記表示該點或群組中有符合的鏡頭。高空回波未必在地面形成降雨，另可[限定附近測站也回報有雨](https://taiwan-view.sectools.tw/?radar=1&weather=rain&film=rain)。沒有符合的鏡頭或最新資料超過 35 分鐘時會停止追雨。
+- 使用[交通部中央氣象署 O-A0059-001 雷達整合回波格點資料](https://data.gov.tw/dataset/76629)，依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)。經由[氣象署 AWS 開放資料](https://registry.opendata.aws/cwa_opendata/)查詢 O-A0058-006 發布時間及歷史格點。採原始 0.0125 度 TWD67 網格，近似平移並轉為 Web Mercator，顏色為本站自訂。與實際鏡頭位置可能有差異。
+- 只有開啟雷達時才分段讀取上述資料。每張約 4.9 MB，初次四張約 20 MB。瀏覽器若允許 Cache Storage，會保留四張裁切後的格點，佔用約 0.9 MB。分頁可見且雷達啟用期間約每兩分鐘檢查更新。
 
 ## 資料來源與授權
 

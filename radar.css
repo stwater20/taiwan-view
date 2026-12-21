@@ -1,0 +1,93 @@
+#sky{display:flex;align-items:center;gap:7px}
+#radarToggle{
+  border-radius:26px;border:1px solid #fff9;background:var(--glass);box-shadow:var(--shadow);
+  height:36px;padding:0 13px;gap:6px;font-size:13px;backdrop-filter:blur(15px)
+}
+#radarToggle .ic{color:#227466}
+#radarToggle:hover,#openRadar:hover,#radarClose:hover{background:var(--tint)}
+#radarToggle[aria-pressed=true]{background:#215f51;color:#fffcef}
+#radarToggle[aria-pressed=true] .ic{color:#ffe4a4}
+#openRadar{margin:0 20px 15px;width:calc(100% - 40px);border:1px solid var(--line);border-radius:14px;justify-content:start;padding:10px 14px;font-size:14px;gap:9px}
+#openRadar .ic:last-child{margin-left:auto}
+.radarOn :is(.weatherPatch,.islands,#explore){display:none}
+.radarField{position:absolute;pointer-events:none}
+.radarField canvas{display:block;width:100%;height:100%}
+.radarField span{position:absolute;display:grid;place-items:center;width:27px;height:27px;filter:drop-shadow(0 1px 2px #0e354f99)}
+.radarField span svg.ic{width:24px;height:24px;stroke-width:3;color:#fffefa;filter:drop-shadow(0 0 1px #124066)}
+.radarOn .marker:not(.selected) .pin{height:19px;width:19px;border-width:1.5px;font-size:11px;box-shadow:0 1px 5px #0d415888}
+.radarOn .marker:not(.selected) .pin svg{width:10px;height:10px}
+.radarOn .marker.cluster .pin{width:24px;height:24px}
+.radarOn .marker.echo .pin{background:#95561f;color:#fff;border-color:#ffefb3;box-shadow:0 0 0 4px #ffdc8780,0 1px 4px #58341980}
+.radarOn .marker:hover .pin{transform:scale(1.18)}
+.radarOn .marker:not(.echo,.selected,.hover,:hover) .pin{opacity:.78}
+#radarPanel{
+  position:absolute;z-index:7;bottom:calc(20px + env(safe-area-inset-bottom));left:calc((100% + var(--offset))/2);
+  width:min(546px,calc(100% - var(--offset) - 88px));padding:9px 18px 11px;transform:translateX(-50%);
+  background:#fffdf6f0;border:1px solid #fff9;border-radius:23px;box-shadow:var(--shadow),0 9px 40px #102d411c;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-variant-numeric:tabular-nums
+}
+.radarTitle,.radarTimeline,.radarMeta,.radarScale{display:flex;align-items:center;gap:10px}
+.radarTitle{min-height:30px}
+.radarTitle strong{font:700 17px/1.25 var(--serif);letter-spacing:.04em}
+#radarStamp{font-size:16px;font-weight:640;color:var(--blue)}
+.radarScale{margin-left:auto;font-size:11px;gap:5px}
+.radarScale i{height:7px;width:clamp(70px,8vw,106px);border-radius:6px;background:linear-gradient(90deg,#56b8f6,#1979ec,#2d44ca,#00a181,#44c64e,#fbda33,#f58a1c,#d2486d,#8f35ae)}
+#radarClose{margin-right:-7px;border-radius:50%;height:32px;width:32px}
+.radarTimeline{margin-top:5px}
+#radarPlay{width:34px;height:34px;background:var(--tint);color:var(--blue);border-radius:50%;flex:none}
+#radarPlay i{display:block;height:13px;width:11px;border-inline:4px solid currentColor}
+#radarPlay svg,#chase svg{width:14px;height:14px;fill:currentColor}
+#radarStart,#radarLatest{font-size:13px}
+#radarScrub{min-width:0;flex:1;accent-color:#22644f;height:32px;cursor:pointer;margin:0 2px;touch-action:none}
+#radarLatest{height:34px;color:var(--blue);padding:0 3px}
+#radarLatest.current{font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold)}
+#chase{padding:0 15px;height:37px;font-size:14px;gap:6px}
+#chaseCount{font-family:Work,sans-serif}
+.radarMeta{margin-top:5px;font-size:12px;line-height:1.4;min-height:18px;color:var(--muted)}
+.radarMeta a{white-space:nowrap}
+.radarMeta a:hover,#radarRetry{text-decoration:underline}
+#radarRetry{color:var(--blue)}
+@media(min-width:801px) and (max-height:765px){#radarToggle{height:33px}}
+@media(max-width:800px){
+  #radarToggle{height:31px;font-size:12px;padding:0 9px;gap:4px}
+  #radarToggle .ic{width:16px;height:16px}
+  .radarOn .mapTools{top:6px;bottom:auto}
+  .radarOn #layerOptions{bottom:auto;top:44px}
+  .radarOn #feature{bottom:calc(201px + env(safe-area-inset-bottom))}
+  #radarPanel{bottom:calc(67px + env(safe-area-inset-bottom));left:50%;width:min(500px,calc(100% - 2 * var(--edge)));padding:8px 12px;border-radius:20px}
+  .radarTitle,.radarTimeline,.radarMeta{gap:7px}
+  .radarTitle strong{font-size:15px}
+  #radarStamp{font-size:14px}
+  .radarScale{font-size:10px}
+  .radarMeta{font-size:11px;margin-top:5px}
+  #radarStart,#radarLatest{font-size:12px}
+  #chase{height:35px;padding-inline:10px;font-size:13px;gap:4px}
+  .radarTimeline{margin-top:2px}
+  #radarClose{height:30px;width:30px}
+  html:not(:lang(zh)) #chase svg{display:none}
+}
+@media(max-width:500px){
+  #sky{gap:4px}
+  #skyToggle .skyName{display:none}
+  #skyToggle{padding-inline:7px;gap:3px}
+  html:lang(ja) #radarToggle .ic{display:none}
+}
+@media(max-width:374px){
+  #radarToggle{padding-inline:7px}
+  #radarToggle .ic,#radarStart,#chase svg{display:none}
+  .radarScale i{width:44px}
+  .radarTitle strong{font-size:14px}
+}
+@media(max-height:540px) and (max-width:800px){
+  .radarOn .railActions{display:none}
+  #radarPanel{bottom:6px;padding-block:4px}
+  .radarOn #feature{bottom:111px}
+  .radarMeta{margin-top:2px}
+}
+/* Keep focus changes in the time controls from scrolling the whole map to
+   the off-screen results drawer. The drawer has its own scrolling list. */
+main{overflow:clip}
+@media(max-width:800px){
+  #radarPanel:has(.radarMeta span){padding-bottom:10px}
+  html:lang(ja) .radarMeta{font-size:10px;gap:5px}
+}

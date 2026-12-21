@@ -14,6 +14,11 @@ const exitFullscreenText=say('退出全螢幕','Exit full screen','全画面表�
 const locationName=c=>en?c.district+' · '+c.city:c.city+' · '+c.district
 const path=['xiangshan','jiufen','waiao-beach','shitiping','sanxiantai','duoliang-station','sail-rock-beach','shoushan-love-lookout','anping-sunset-platform','ogasawara-lookout','ita-thao-pier','wuling-pass','shihmen-reservoir','tamsui-wharf']
 const pair=c=>[(c.lng+180)*1024/360-853,(1-Math.asinh(Math.tan(c.lat*Math.PI/180))/Math.PI)*512-437]
+// Both renderers use zoom-10 tile units. Extend the outermost radar sample
+// centres by half a grid cell to match the edges of the projected canvas.
+const [west,north]=pair({lng:118.008-.00625,lat:26.498+.00625})
+const [east,south]=pair({lng:124.008+.00625,lat:20.498-.00625})
+const radarBounds=[west,north,east-west,south-north]
 function fallback(div){
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
   const maps=[null,null]
@@ -29,7 +34,7 @@ function fallback(div){
     return maps[i].every(image=>image.naturalWidth)?maps[i]:null
   }
   div.append(canvas)
-  const move=(a,b,t,mode)=>{
+  const move=(a,b,t,mode,radar)=>{
     const w=div.clientWidth,h=div.clientHeight
     if(!w||!h)return
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
@@ -63,6 +68,10 @@ function fallback(div){
       ctx.fillStyle=wash;ctx.globalAlpha=dawn*.32+dusk*.47
       ctx.fillRect(0,0,w,h);ctx.restore()
     }
+    if(radar){
+      ctx.globalAlpha=.9
+      ctx.drawImage(radar,...radarBounds)
+    }
     ctx.globalAlpha=1
     ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((u+x)/2,(v+y)/2-.21*d,u,v)
     ctx.strokeStyle=dark?'#10213cbd':'#fff9e6bc';ctx.lineWidth=4/scale;ctx.stroke()
@@ -76,18 +85,22 @@ function fallback(div){
   }
   return {move,destroy:()=>canvas.remove()}
 }
-function tour(pool){
+function tour(pool,ordered){
   const route=pool.filter(c=>!c.maintenance)
+  if(ordered)return route
   const featured=path.map(slug=>route.find(c=>c.slug===slug)).filter(Boolean)
   return [...featured,...route.filter(c=>!featured.includes(c)).sort((a,b)=>b.lat-a.lat)]
 }
 export function cinema({room,icon,frame,selectSpot}){
   let renderer,queue=[],label='',raf,token=0,index=0,elapsed=0,angle=0,liveSeconds=24,paused=false,live=false,then=0,seconds=8,shot=0
-  let weatherCamera,unwatch,loading
+  let weatherCamera,unwatch,loading,readRadar,keepOrder=false
   const q=sel=>room.querySelector(sel)
   const current=()=>queue[index]
   const findStop=spot=>queue.findIndex(c=>(c.slug||c.id)===(spot?.slug||spot?.id))
-  const prior=()=>queue[(index+queue.length-1)%queue.length]
+  // A radar loop starts over in the first shower, without flying backwards
+  // from the last camera and suggesting that the rain reversed direction.
+  const prior=()=>keepOrder&&index===0?current():queue[(index+queue.length-1)%queue.length]
+  const routeLabel=()=>typeof label==='function'?label(current()):label
   const lens=()=>circuits[angle?angle-1:shot%3]
   const duration=()=>live?(liveSeconds||24):seconds
   const needsFlight=()=>room.open&&(!live||queue.length>1)
@@ -102,9 +115,9 @@ export function cinema({room,icon,frame,selectSpot}){
     const canvas=q('.world')
     let next
     try{
-      const lib=await import('/flight.js?v=7')
+      const lib=await import('/flight.js?v=10')
       if(!needed())return
-      next=await lib.createFlight(canvas)
+      next=await lib.createFlight(canvas,readRadar?radarBounds:null)
     }catch{
       if(!needed())return
       next=fallback(canvas)
@@ -114,10 +127,18 @@ export function cinema({room,icon,frame,selectSpot}){
     if(!needed()){next.destroy();return}
     renderer=next;then=performance.now();paint();raf=requestAnimationFrame(loop)
   }
+  function updateStatus(){
+    const status=live?say('現場直播','Live','ライブ'):angles[circuits.indexOf(lens())+1]
+    // Short landscape screens hide the route line in the bottom controls.
+    q('.statusText').textContent=keepOrder&&routeLabel()&&window.innerHeight<=520?routeLabel():status
+  }
   function updateRoute(){
     const c=current(),solo=queue.length===1
-    const route=live?c.channel:solo?locationName(c):prior().name+'  →  '+c.name
-    q('.routeWord').textContent=(label?label+' · ':'')+route
+    const route=live?c.channel:solo?locationName(c):prior()===c?c.name:prior().name+'  →  '+c.name
+    const word=q('.routeWord')
+    word.textContent=[routeLabel(),route].filter(Boolean).join(' · ')
+    word.title=word.textContent
+    updateStatus()
     q('.chapter').textContent=String(index+1).padStart(2,'0')+'  /  '+String(queue.length).padStart(2,'0')
     for(const selector of ['.back','.forward','.hold'])q(selector).disabled=solo
     q('.stay').hidden=q('.meter').hidden=solo
@@ -128,8 +149,9 @@ export function cinema({room,icon,frame,selectSpot}){
     if(!room.open||!queue.length)return
     const t=clamp(elapsed/duration(),0,1)
     if(!live&&renderer){
-      try{renderer.move(prior(),current(),t,lens())}
-      catch{renderer.destroy();renderer=fallback(q('.world'));renderer.move(prior(),current(),t,lens())}
+      const radar=readRadar?.()
+      try{renderer.move(prior(),current(),t,lens(),radar)}
+      catch{renderer.destroy();renderer=fallback(q('.world'));renderer.move(prior(),current(),t,lens(),radar)}
     }
     q('.meter i').style.transform='scaleX('+t+')'
     q('.countdown').textContent=queue.length===1?'':paused?say('已暫停','Paused','停止中'):Math.ceil(duration()-elapsed)+say(' 秒','s','秒')
@@ -156,7 +178,6 @@ export function cinema({room,icon,frame,selectSpot}){
     q('.note').textContent=c.landmark
     q('.storyLink').href='./camera/'+c.slug+'/'
     q('.jump').textContent=say('看直播','Watch live','ライブへ')
-    q('.statusText').textContent=angles[circuits.indexOf(lens())+1]
     q('.angle').disabled=false
     q('.station').textContent=c.name
     if(queue.length===1&&liveSeconds&&!mapOnly)showStream()
@@ -167,7 +188,6 @@ export function cinema({room,icon,frame,selectSpot}){
     live=true;elapsed=0;then=performance.now()
     room.classList.add('airing')
     q('.jump').textContent=say('回到航線','View route','地図へ')
-    q('.statusText').textContent=say('現場直播','Live','ライブ')
     q('.angle').disabled=true
     const c=current()
     updateRoute()
@@ -210,7 +230,7 @@ export function cinema({room,icon,frame,selectSpot}){
       angle=(angle+1)%4
       q('.angle span').textContent=angles[angle]
       q('.angle').setAttribute('aria-label',angleText+' · '+angles[angle])
-      q('.statusText').textContent=angles[circuits.indexOf(lens())+1];paint()
+      updateStatus();paint()
     }
     q('.jump').onclick=()=>live?startLeg(0,true):showStream()
     q('.stay').onchange=e=>{
@@ -243,7 +263,7 @@ export function cinema({room,icon,frame,selectSpot}){
   }
   document.addEventListener('fullscreenchange',refreshFullscreen)
   room.addEventListener('close',()=>{
-    token++;loading=null;stopFlight()
+    token++;loading=null;readRadar=null;stopFlight()
     unwatch?.();unwatch=null;weatherCamera=null
     room.replaceChildren()
     if(current())selectSpot(current())
@@ -254,12 +274,17 @@ export function cinema({room,icon,frame,selectSpot}){
       history.replaceState(null,'',url)
     }
   })
-  window.addEventListener('resize',()=>{if(paused)paint()})
-  async function start(first,pool,weatherLabel=''){
+  window.addEventListener('resize',()=>{
+    if(room.open&&keepOrder)updateStatus()
+    if(paused)paint()
+  })
+  async function start(first,pool,weatherLabel='',ordered=false,getRadar){
     if(room.open)return
-    queue=tour(pool)
+    keepOrder=ordered===true
+    queue=tour(pool,keepOrder)
     if(!queue.length)return
     token++
+    readRadar=getRadar
     label=weatherLabel
     angle=0;liveSeconds=24;seconds=8;paused=false;shot=0
     index=Math.max(0,findStop(first))
@@ -305,10 +330,11 @@ export function cinema({room,icon,frame,selectSpot}){
     controls();startLeg(0)
     return loading
   }
-  start.updatePool=pool=>{
+  start.updatePool=(pool,weatherLabel=label)=>{
     if(!room.open)return
     const before=current(),wasSolo=queue.length===1
-    queue=tour(pool)
+    label=weatherLabel
+    queue=tour(pool,keepOrder)
     if(!queue.length){room.close();return}
     const match=findStop(before),solo=queue.length===1
     index=Math.max(0,match)

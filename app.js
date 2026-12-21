@@ -1,10 +1,11 @@
 import {weatherOverview,watchWeather} from './weather.js?v=8'
 import {observe} from './weather-source.js?v=8'
 import {createWeatherFilter} from './weather-filter.js?v=9'
-import {cinema} from './movie.js?v=9'
+import {cinema} from './movie.js?v=10'
+import {createRadar} from './radar.js?v=10'
 import {initDaylight} from './daylight.js?v=7'
 import {lang,t} from './language.js?v=5'
-import {createMap} from './geo.js?v=8'
+import {createMap} from './geo.js?v=10'
 import {floatingPlayers} from './float.js?v=8'
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
@@ -90,13 +91,15 @@ function viewsChanged(ids){
   featureSpot(sequence.includes(spotlight)?spotlight:sequence[0])
 }
 function cueStep(delta){
-  const pool=weather.kind?results:sequence
+  const pool=radar.enabled&&radar.route.length?radar.route:weather.kind?results:sequence
   if(!pool.length)return
   featureSpot(pool[(pool.indexOf(spotlight)+delta+pool.length)%pool.length])
 }
 $('#prev').onclick=()=>cueStep(-1)
 $('#next').onclick=()=>cueStep(1)
 const map=createMap({mobile,previewCard,viewsChanged,onSelect:(c,open)=>open?openPlayer(c):select(c),onClose:clearMap,onGroup:group=>showPicker(group),toast})
+let chasing=false
+const radar=createRadar({map,icon,pool:()=>results,change:radarChanged,play:playRain,toggle:toggleRadar})
 function renderPreview(){
   stopPreview?.()
   if(!selection){view.hidden=true;view.innerHTML='';return}
@@ -164,6 +167,8 @@ function refresh(action=''){
   if(action)list.scrollTop=0
   renderPreview()
   map.set(results,selection,action,!weather.kind&&mode==='map'&&results.length===cams.length)
+  radar.refresh()
+  if(radar.enabled)radarSpotlight()
 }
 function filter(){
   selection=null
@@ -195,6 +200,7 @@ function collapse(closed){
 }
 function switchMode(next){
   floats.closeAll()
+  if(next==='wall'&&radar.enabled)toggleRadar(false)
   if(mode==='wall')wall.replaceChildren()
   mode=next
   $$('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
@@ -401,8 +407,11 @@ function weatherChanged(){
   }
   if(ready)fittingWeather=false
   if(room.open){
-    film.updatePool(results)
-    if(!results.length)openResults()
+    if(chasing)film.updatePool(radar.route,radar.label)
+    else{
+      film.updatePool(results)
+      if(!results.length)openResults()
+    }
   }
   if(picker.open&&moved&&$$('#picker [data-pick]').some(b=>!results.includes(byId(b.dataset.pick))))picker.close()
   if(player.open&&!results.includes(playing)){
@@ -411,6 +420,60 @@ function weatherChanged(){
   }
   followLink()
 }
+function syncRadarURL(active){
+  for(const el of [null,...$$('.language')]){
+    const url=new URL(el?el.href:location.href)
+    if(active)url.searchParams.set('radar','1')
+    else url.searchParams.delete('radar')
+    if(!active&&url.searchParams.get('film')==='rain')url.searchParams.delete('film')
+    if(el)el.href=url.href
+    else history.replaceState(null,'',url)
+  }
+}
+function toggleRadar(active){
+  pendingLink=null
+  if($('#skyToggle').getAttribute('aria-expanded')==='true')$('#skyToggle').click()
+  if(active){
+    floats.closeAll()
+    collapse(true)
+    expand(false)
+    if(selection)select(null)
+  }
+  syncRadarURL(active)
+  radar.set(active)
+  if(!active){
+    weatherSpotlight()
+    if(!weather.kind&&!selection&&sequence.length&&!sequence.includes(spotlight))featureSpot(sequence[0])
+  }
+}
+function radarSpotlight(){
+  const stops=radar.route
+  if(stops.length&&!selection){
+    heading.textContent=radar.title+' · '+stops.length
+    $('#prev').disabled=$('#next').disabled=stops.length===1
+    if(!stops.includes(spotlight))featureSpot(stops[0])
+  }else if(!selection)weatherSpotlight()
+}
+function radarChanged(){
+  radarSpotlight()
+  if(chasing&&room.open)film.updatePool(radar.route,radar.label)
+  followLink()
+}
+function playRain(){
+  pendingLink=null
+  const url=new URL(location.href)
+  if(!radar.route.length||!radar.ready){
+    url.searchParams.delete('film')
+    history.replaceState(null,'',url)
+    return
+  }
+  floats.closeAll()
+  chasing=true
+  url.searchParams.set('film','rain')
+  history.replaceState(null,'',url)
+  film(radar.route[0],radar.route,radar.label,true,()=>radar.latestCanvas)
+}
+room.addEventListener('close',()=>{chasing=false})
 function launchFilm(first){
   const pool=results.filter(c=>!c.maintenance)
   if(!pool.length){
@@ -425,8 +488,13 @@ function launchFilm(first){
   film(pool.includes(first)?first:pool[0],pool,weather.label)
 }
 function followLink(){
-  if(!pendingLink||!weather.ready)return
+  // The station index can finish before its debounced results reach the map.
+  if(!pendingLink||!weather.ready||fittingWeather)return
   const params=pendingLink
+  if(params.get('film')==='rain'){
+    if(radar.enabled&&radar.ready)playRain()
+    return
+  }
   pendingLink=null
   const slug=params.get('film')
   if(slug){launchFilm(cams.find(c=>c.slug===slug));return}
@@ -447,5 +515,8 @@ let fittingWeather=!weather.ready
 if(requestedWeather&&!weather.kind)pendingLink.delete('film')
 collapse(true)
 refresh(weather.kind?'bounds':'')
-if(weather.kind)openResults()
+if(pendingLink.get('radar')==='1'||pendingLink.get('film')==='rain'){
+  syncRadarURL(true)
+  radar.set(true)
+}else if(weather.kind)openResults()
 followLink()

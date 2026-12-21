@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://taiwan-view.sectools.tw/ja/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Taiwan View","url":"https://taiwan-view.sectools.tw/ja/","inLanguage":"ja"}</script>
   <title>Taiwan View｜台湾のライブカメラと旅の物語</title>
-  <meta name="description" content="台北の象山から日月潭、阿里山、離島まで。台湾全土のライブカメラ63か所を地図で巡り、土地の物語やシネマツアーを楽しめます。">
+  <meta name="description" content="台湾のライブカメラを地図と雨雲レーダーで探す。台北の象山から日月潭、墾丁まで、全22県市63か所の風景と旅の物語を、雨を追うシネマツアーで楽しめます。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="Taiwan View｜台湾のライブカメラと旅の物語">
@@ -31,9 +31,10 @@
   <link rel="stylesheet" href="/daylight.css?v=7">
   <link rel="stylesheet" href="/weather.css?v=8">
   <link rel="stylesheet" href="/weather-filter.css?v=9">
+  <link rel="stylesheet" href="/radar.css?v=10">
   <link rel="stylesheet" href="/movie.css?v=9">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=9"></script>
+  <script type="module" src="/app.js?v=10"></script>
 </head>
 <body class="closed">
   <header>
@@ -55,6 +56,9 @@
     <div id="map" aria-label="台湾のライブカメラマップ"></div>
     <div id="placeLayer"></div><div id="viewLayer" aria-label="ライブカメラのプレビュー"></div>
     <div id="sky" hidden data-taiwan="台湾" data-preview="プレビュー">
+      <button id="radarToggle" aria-label="雨雲レーダー" aria-controls="radarPanel" aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M20.8 8a9.5 9.5 0 1 1-5-4.7M17 11a5 5 0 1 1-4-4M12 12l8-8"/><circle fill="currentColor" cx="12" cy="12" r="1.4"/></svg>レーダー
+      </button>
       <button id="skyToggle" aria-controls="skyMenu" aria-expanded="false" title="台湾時間と各地の天気">
         <svg class="ic skyIcon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>
         <span class="skyLead"></span><time></time><span class="skyName"></span><i data-icon="chevron-down"></i>
@@ -79,6 +83,25 @@
         </div>
       </div>
     </div>
+    <section id="radarPanel" hidden aria-label="雨雲レーダーの時間軸">
+      <div class="radarTitle">
+        <strong>雨雲レーダー</strong>
+        <time id="radarStamp"></time>
+        <span class="radarScale" title="反射強度">10 <i></i> 50+ dBZ</span>
+        <button id="radarClose" aria-label="レーダーを閉じる"><i data-icon="x"></i></button>
+      </div>
+      <div class="radarTimeline">
+        <button id="radarPlay" disabled aria-label="レーダーを再生"><i data-icon="play"></i></button>
+        <span id="radarStart"></span>
+        <input id="radarScrub" aria-label="レーダー観測時刻" disabled type="range" min="0" max="0" step="1" value="0">
+        <button id="radarLatest" disabled>最新</button>
+        <button id="chase" class="primary" disabled><i data-icon="play"></i>雨を追う<span id="chaseCount"></span></button>
+      </div>
+      <div class="radarMeta">
+        <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener">台湾中央気象署 ↗</a>
+        <span id="radarStatus" role="status"></span><button id="radarRetry" hidden>再試行</button>
+      </div>
+    </section>
     <div id="floats" aria-label="フローティング再生"></div>
     <aside id="storyRail">
       <div class="intro">
@@ -152,6 +175,7 @@
       <button data-weather="">すべての天気</button>
       <span id="weatherCoverage" role="status"></span>
     </div>
+    <button id="openRadar"><i data-icon="layers"></i>雨雲レーダーを見る<i data-icon="arrow-right"></i></button>
     <p class="weatherSource">台湾中央気象署の周辺観測値です。現地と異なる場合があります。雨には雷雨も含みます。</p>
   </dialog>
   <dialog id="player" aria-label="ライブを見る"></dialog>
@@ -163,6 +187,9 @@
       <p>地図上の写真を選ぶとライブ映像が開きます。地名をドラッグすると画面を移動できます。シネマツアーは各地を巡り、到着すると消音で再生します。気に入った場所で巡回を止めたり、地図だけを楽しんだりできます。</p>
       <p>地図の時計で空の色を選ぶか、台湾時間に合わせられます。日の出と日の入りは台湾中部の推定時刻です。街の明かりは衛星データをもとに描いており、ライブ映像には影響しません。</p>
       <p>「天気」で条件を選んでシネマツアーを始めると、観測に合わせてルートが変わります。残り1か所ならその場所に留まり、該当する場所がなくなると終了します。</p>
+      <h3>雨を追う</h3>
+      <p>「レーダー」で直近30分を再生できます。矢印は観測間の動きの推定で、予報ではありません。「雨を追う」は最新のエコーから約10 km以内のカメラを、動きが分かる場合はその方向へ巡ります。「雨」で付近の観測所が降雨を報告した場所に絞れます。</p>
+      <p><a href="https://data.gov.tw/dataset/76629" target="_blank" rel="noopener">台湾中央気象署の合成レーダー格子データ</a> · 台湾時間、10分間隔。初回の通信量は約20 MBです。</p>
       <p>写真のそばの天気は付近の観測所の情報です。時計から観測時刻を確認できます。山間部や海沿いではカメラの場所と天候が異なることがあります。75 分を過ぎた観測値は表示しません。 <a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">台湾中央気象署の観測データ</a></p>
       <p>写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りはこの端末に保存されます。</p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=about" target="_blank" rel="noopener">無料ツールとゲーム · SecTools.tw <i data-icon="external-link"></i></a></p>

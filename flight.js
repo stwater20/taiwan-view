@@ -52,6 +52,11 @@ const terrainVS = `
 // even when the camera skims the horizon on a small screen.
 const terrainFS = `
   uniform sampler2D sea, island, nightSea, nightIsland;
+  #ifdef RADAR
+    uniform sampler2D radar;
+    uniform vec4 radarRect;
+    uniform bool showRadar;
+  #endif
   uniform vec3 period;
   uniform float distanceToFocus;
   varying vec3 world, slope;
@@ -99,6 +104,16 @@ const terrainFS = `
       vec3 nocturne=mix(bay,ridge,towns.a*smoothstep(0.,.007,edge));
       base=mix(base,nocturne,night);
     }
+    #ifdef RADAR
+      if(showRadar){
+        vec2 uv=(p-radarRect.xy)/radarRect.zw;
+        vec2 inside=min(uv,1.-uv);
+        vec4 echo=texture2D(radar,uv);
+        // Premultiplied colour keeps the edges of small rain cells soft.
+        float opacity=.9*step(0.,min(inside.x,inside.y));
+        base+=opacity*(echo.rgb-base*echo.a);
+      }
+    #endif
     float haze=1.-exp(-.029*min(dist,9.)-.57*max(0.,dist/distanceToFocus-1.));
     haze=max(haze,1.-smoothstep(.03,.32,eye.y));
     vec3 mist=vec3(.983,.962,.896)*max(0.,1.-dawn-dusk-night)
@@ -201,7 +216,7 @@ const beaconFS = `
   }
 `
 
-export async function createFlight(container) {
+export async function createFlight(container,radarBounds) {
   const canvas=document.createElement('canvas')
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'})
   if (!gl) throw new Error('WebGL 2 unavailable')
@@ -272,6 +287,26 @@ export async function createFlight(container) {
     const period={value:new THREE.Vector3()}
     const shared={screen:{value:screen},period}
     const base={sea:{},island:{},nightSea:{},nightIsland:{},distanceToFocus,period}
+    if(radarBounds){
+      const [x,y,w,h]=radarBounds
+      // The 2D atlas origin is the NW corner of the DEM. WebGL uses its centre.
+      base.radarRect={value:new THREE.Vector4(x-3.5,y-6,w,h)}
+      base.radar={value:null}
+      base.showRadar={value:false}
+    }
+    function updateRadar(image){
+      const old=base.radar.value
+      if((old?.image??null)===image)return
+      release(old)
+      base.radar.value=null
+      base.showRadar.value=!!image
+      if(!image)return
+      const tex=new THREE.CanvasTexture(image)
+      tex.flipY=false
+      tex.premultiplyAlpha=true
+      textures.add(tex)
+      base.radar.value=tex
+    }
     function updateLight(){
       const {dawn,dusk,night}=light
       for(let i=0;i<2;i++){
@@ -296,6 +331,7 @@ export async function createFlight(container) {
     canvas.setAttribute('aria-hidden','true')
     const terrain=new THREE.Mesh(reliefGeometry(heights,compact?2:1),new THREE.ShaderMaterial({
       vertexShader:terrainVS, fragmentShader:terrainFS,
+      defines:radarBounds?{RADAR:1}:{},
       uniforms:base
     }))
     scene.add(terrain)
@@ -334,10 +370,11 @@ export async function createFlight(container) {
     container.appendChild(canvas)
 
     let lastFrom,lastTo,length=0,azimuth=0
-    function move(from,to,t,angle='fly'){
+    function move(from,to,t,angle='fly',radar=null){
       if(disposed) return
       if(gl.isContextLost()) throw new Error('WebGL context lost')
       updateLight()
+      if(radarBounds)updateRadar(radar)
       if(lastFrom!==from||lastTo!==to){
         lastFrom=from
         lastTo=to

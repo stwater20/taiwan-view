@@ -59,10 +59,28 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
   }
   let cams=[],selected=null,overview=true,area='台灣',groups=[],raf=0
   const terrain=()=>map.hasLayer(base)
+  let radar
+  const radarPane=map.createPane('echo')
+  radarPane.style.cssText='z-index:425;pointer-events:none'
+  function setRadar(next){
+    const changed=!!radar!==!!next
+    radar=next
+    if(!next)radarPane.replaceChildren()
+    else if(radarPane.firstChild!==next.layer)radarPane.replaceChildren(next.layer)
+    if(changed&&overview)chooseArea(area)
+    else draw()
+  }
+  function locateRadar(){
+    const {layer,nw,se}=radar
+    const p=map.latLngToLayerPoint(nw),q=map.latLngToLayerPoint(se)
+    L.DomUtil.setPosition(layer,p)
+    layer.style.width=q.x-p.x+'px'
+    layer.style.height=q.y-p.y+'px'
+  }
   const size=()=>{
     const {x:w,y:h}=map.getSize()
     const left=mobile()?0:$('#storyRail').offsetWidth+parseFloat(getComputedStyle($('#storyRail')).left)+15
-    const bottom=mobile()? (h>540||w<=620?118:68): h<460?63:79
+    const bottom=radar?(mobile()?(h<410?109:188):137):mobile()? (h>540||w<=620?118:68): h<460?63:79
     return {w,h,left,bottom,space:w-left}
   }
   function fit(box,domestic=false,limit=13){
@@ -144,7 +162,8 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
   }
   function draw(){
     const frame=size(), {w,h}=frame
-    const gallery=layer==='island'&&browsing&&area==='台灣'&&overview&&!selected
+    if(radar)locateRadar()
+    const gallery=!radar&&layer==='island'&&browsing&&area==='台灣'&&overview&&!selected
     viewLayer.hidden=!gallery
     document.body.classList.toggle('atlas',gallery)
     if(gallery){
@@ -182,7 +201,7 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
       if(p.x<frame.left+9||p.y<-35||p.x>w-6||p.y>h+35)return
       const focus=items[0]===selected, many=items.length>1&&!focus
       const title=many?items.length+' '+t('個鏡頭・點擊展開'):items[0].name
-      html+='<button aria-label="'+title+'" class="marker '+(focus?'selected':many?'cluster':'')+'" style="--zone:'+'#097af7'+';left:'+p.x+'px;top:'+p.y+'px" data-group="'+i+'"><span class="pin">'+(many?items.length:icon)+'</span></button>'
+      html+='<button aria-label="'+title+'" class="marker '+(radar&&items.some(c=>radar.active.has(c.id))?'echo ':'')+(focus?'selected':many?'cluster':'')+'" style="--zone:'+'#097af7'+';left:'+p.x+'px;top:'+p.y+'px" data-group="'+i+'"><span class="pin">'+(many?items.length:icon)+'</span></button>'
     })
     overlay.innerHTML=html
     const region=overview&&area!=='台灣'?L.latLngBounds(bounds[area]):null
@@ -266,5 +285,5 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
     page++
     reset()
   }
-  return {set,hover,resize,cycle}
+  return {set,hover,resize,cycle,setRadar}
 }
