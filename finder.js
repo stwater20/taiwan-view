@@ -15,7 +15,7 @@ const dirs={N:tr('北上','North','北行'),S:tr('南下','South','南行'),E:tr
 const compass={N:'北',S:'南',W:'西',E:'東',NE:'東北',NW:'西北',SE:'東南',SW:'西南'}
 const chips={all:tr('全部','All','すべて'),collision:tr('車禍','Crashes','事故'),freeway:tr('國道事故','Freeway crashes','高速の事故'),
  works:tr('道路施工','Works','工事'),closure:tr('封閉管制','Closures','通行規制')}
-const section=$('.sections a')
+const section=$$('.sections a')
 const hasReports=section.some(a=>a.dataset.find==='reports')
 const where=$('#where'),input=$('#point'),query=$('#keywords'),route=$('#route'),direction=$('#direction')
 const radius=$('#radius'),list=$('#results'),summary=$('#summary span'),note=$('#notice'),gps=$('#gps')

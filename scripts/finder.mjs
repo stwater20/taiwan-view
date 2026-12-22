@@ -78,7 +78,7 @@ export function buildFinders({prefix,id,lang,og}){
   <link rel="stylesheet" href="/finder.css?v=11">
   <link rel="stylesheet" href="/road-viewer.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/finder.js?v=12"></script>
+  <script type="module" src="/finder.js?v=13"></script>
 </head>
 <body data-section="${mode}">
   ${nav}
