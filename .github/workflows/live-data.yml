@@ -1,0 +1,64 @@
+name: Refresh public road data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: traffic-feeds
+  cancel-in-progress: false
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Taipei
+    steps:
+      - uses: actions/checkout@v6
+      - name: Open the data-only branch
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/live-data; then
+            git fetch --depth=1 origin live-data
+            git worktree add --detach _live FETCH_HEAD
+          else
+            git worktree add --orphan -b live-data _live
+          fi
+      - name: Refresh the two road catalogs daily
+        id: cameras
+        continue-on-error: true
+        shell: bash
+        run: |
+          errors=0
+          for feed in freeways highways; do
+            file="$feed.json"
+            if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" || ! -s _live/"$file" ]] || ! grep -q "\"checked\":\"$(date +%F)\"" _live/"$file"; then
+              if python3 scripts/"$feed".py && python3 scripts/publish-catalog.py assets/"$file" _live/"$file"; then
+                echo "$feed refreshed"
+              else
+                errors=1
+              fi
+            fi
+            if [[ -f _live/"$file" ]]; then cp _live/"$file" assets/; fi
+          done
+          exit "$errors"
+      - name: Get recent PBS notices
+        id: pbs
+        continue-on-error: true
+        run: python3 scripts/pbs.py _live/reports.json
+      - name: Publish successful updates independently
+        working-directory: _live
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for file in freeways.json highways.json reports.json; do
+            if [ -f "$file" ]; then git add -- "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -qm "Refresh public reports and camera indexes"
+            git push origin HEAD:refs/heads/live-data
+          fi
+      - name: Flag failed sources
+        if: steps.cameras.outcome != 'success' || steps.pbs.outcome != 'success'
+        run: exit 1
