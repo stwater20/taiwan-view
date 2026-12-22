@@ -1,0 +1,4 @@
+# Built daily on live-data, never bundled in the static site.
+/assets/freeways.json
+/assets/highways.json
+__pycache__/

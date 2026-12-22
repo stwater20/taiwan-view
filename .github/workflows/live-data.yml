@@ -33,6 +33,7 @@ jobs:
           errors=0
           for feed in freeways highways; do
             file="$feed.json"
+            if [[ -f _live/"$file" ]]; then cp _live/"$file" assets/; fi
             if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" || ! -s _live/"$file" ]] || ! grep -q "\"checked\":\"$(date +%F)\"" _live/"$file"; then
               if python3 scripts/"$feed".py && python3 scripts/publish-catalog.py assets/"$file" _live/"$file"; then
                 echo "$feed refreshed"

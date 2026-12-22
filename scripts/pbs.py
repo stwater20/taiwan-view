@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import html
 from html.parser import HTMLParser
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -29,13 +30,13 @@ WIDTH = str.maketrans({n: n - 0xfee0 for n in range(0xff01, 0xff5f)
                        if chr(n).isalnum() or chr(n) in "－＋／＠"})
 PRIVATE = re.compile(
     r"https?://\S+|www\.\S+|[\w.+-]+@[\w.-]+"
-    r"|(?:聯絡人|聯繫人|姓名|電話|手機|住址|身分證|車牌|車號|LINE\s*ID)[^，。；;、]*"
+    r"|(?:聯絡人|聯繫人|姓名|電話|手機|住址|身分證|車牌|車號|LINE\s*ID)[^，。；;、,]*"
     r"|[\u4e00-\u9fff〇○某]{1,4}(?:先生|小姐|女士|太太|同學)"
     r"|[A-Z][12]\d{8}"
-    r"|(?:\+?886[- ]?|0)(?:\(?\d{1,4}\)?[ .-]?){1,3}\d{4}(?:#\d+)?"
-    r"|(?<!\d)\d{3,4}[- ]\d{4}(?!\d)"
+    r"|(?:\+?886[- .]?|\(?0)[2-9]\d?\)?(?:[ .-]?\d){7,8}(?:#\d+)?"
+    r"|(?<!\d)(?!(?:[01]\d|2[0-3])[0-5]\d-(?:[01]\d|2[0-3])[0-5]\d)\d{3,4}[- ]\d{4}(?!\d)"
     r"|(?<![A-Z0-9])(?:[A-Z]{2,3}[- ]?\d{2,4}|\d{2,4}[- ]?[A-Z]{2,3}|"
-    r"[A-Z0-9]{2,3}-\d{3,4}|\d{3,4}-[A-Z0-9]{2,3})(?![A-Z0-9])", re.I)
+    r"(?:[A-Z]\d|\d[A-Z])-\d{3,4}|\d{3,4}-(?:[A-Z]\d|\d[A-Z]))(?<!KM)(?![A-Z0-9])", re.I)
 
 
 def clean(text):
@@ -101,7 +102,9 @@ def report(row, now):
     km = distance(row.get("mile") or detail)
     road = road_name(area, detail, km)
     closed = bool(re.search(r"封閉|封路|封鎖|管制|交管|禁止通行|不開放通行|中斷|禁行", kind + detail))
-    status = re.sub(r"(?:未|待|將|前往|協助|進行|儘速|加速)(?:排除|結束)|(?:排除|結束)中", "", detail)
+    status = re.sub(r"(?:預計|預定|估計|預估)[^。，,；;*]{0,20}(?:排除|結束|解除管制)"
+                    r"|(?:未|待|將|前往|協助|進行|儘速|加速)(?:排除|結束|解除管制)"
+                    r"|(?:排除|結束)中", "", detail)
     cleared = bool(row.get("canceled") or re.search(
         r"排除|已解除|解除管制|恢復正常通行|已恢復通車|結束(?!時間)|處理完畢", status))
     # HTML has no per-item modification time. Retain ongoing works only when
@@ -190,7 +193,8 @@ def parse(data, source, now):
     if not items:
         raise ValueError("No current reports")
     ordered = sorted(items.values(), key=lambda r: (r["updated"] or r["at"], r["at"]), reverse=True)
-    return {"fetched": now.isoformat(timespec="seconds"), "source": source, "items": ordered}
+    return {"fetched": now.isoformat(timespec="seconds"), "published": newest.isoformat(),
+            "source": source, "items": ordered}
 
 
 def download(url):
@@ -201,7 +205,7 @@ def download(url):
 def collect(now, fetch=download):
     try:
         return parse(fetch(API), API, now)
-    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+    except (OSError, HTTPException, ValueError, TypeError, KeyError, AttributeError) as exc:
         print(f"Police API unavailable ({type(exc).__name__}), trying the bulletin.", file=sys.stderr)
         return parse(fetch(PAGE), PAGE, now)
 
