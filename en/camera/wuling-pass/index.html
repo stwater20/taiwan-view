@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/wuling-pass/#video","name":"Wuling Pass, Hehuanshan Live Cam","description":"Watch the live view of Wuling Pass, Hehuanshan in Ren’ai Township, Nantou County. Pick a day with broken clouds and sunshine.","thumbnailUrl":"https://i.ytimg.com/vi/2lVMTs_Fj0M/hqdefault.jpg","uploadDate":"2023-10-18T06:19:05-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/2lVMTs_Fj0M?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=2lVMTs_Fj0M","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/wuling-pass/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/wuling-pass/#place"},"creator":{"@type":"Organization","name":"Taiwan Live Webcams (台灣即時影像監視器)","url":"https://www.youtube.com/channel/UCrMMEtV0e_88nv8-SYQSMqg"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/wuling-pass/#place","name":"Wuling Pass, Hehuanshan","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Nantou County","addressLocality":"Ren’ai Township"},"geo":{"@type":"GeoCoordinates","latitude":24.1372,"longitude":121.277},"image":"https://taiwan-view.sectools.tw/assets/photos/2lVMTs_Fj0M.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.1372,121.277"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Nantou County","item":"https://taiwan-view.sectools.tw/en/places/nantou/"},{"@type":"ListItem","position":4,"name":"Wuling Pass, Hehuanshan","item":"https://taiwan-view.sectools.tw/en/camera/wuling-pass/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UCrMMEtV0e_88nv8-SYQSMqg" target="_blank" rel="noopener">Taiwan Live Webcams (台灣即時影像監視器)</a> <a href="https://creativecommons.org/licenses/by/3.0/tw/" target="_blank" rel="noopener">CC BY 3.0 TW <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a></div>
           <a href="https://www.youtube.com/watch?v=2lVMTs_Fj0M" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="wuling-pass" data-lat="24.1372" data-lng="121.277" hidden></div>
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Nantou County · Ren’ai Township · Mountains</p>
         <div>
           <p class="coords">24.1372° N &ensp; 121.2770° E</p>
-          <div id="guideWeather" data-slug="wuling-pass" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="View and locate">
           <a href="/en/?film=wuling-pass"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> Film tour</a>
+          <a href="/en/nearby/?center=wuling-pass"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> Nearby cameras</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=24.1372,121.277" target="_blank" rel="noopener">Google Maps <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

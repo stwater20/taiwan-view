@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/white-dolphin-house/#video","name":"白いイルカの家のライブカメラ","description":"彰化県伸港郷にある白いイルカの家のライブ映像。日が傾いたら白い壁がうっすらと灰色に変わる境目を探しましょう。風が弱ければ、水に映る曲線がどちらへ反っているかも見比べられます。","thumbnailUrl":"https://i.ytimg.com/vi/xwBG32yOwtQ/hqdefault.jpg","uploadDate":"2026-06-03T00:26:14-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/xwBG32yOwtQ?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=xwBG32yOwtQ","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/white-dolphin-house/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/white-dolphin-house/#place"},"creator":{"@type":"Organization","name":"彰化トラベル","url":"https://www.youtube.com/channel/UCcq-jAioupQTR_Oiwm2gglw"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/white-dolphin-house/#place","name":"白いイルカの家","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"彰化県","addressLocality":"伸港郷"},"geo":{"@type":"GeoCoordinates","latitude":24.1579,"longitude":120.45642},"image":"https://i.ytimg.com/vi/xwBG32yOwtQ/mqdefault.jpg","hasMap":"https://www.google.com/maps/search/?api=1&query=24.1579,120.45642"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"彰化県","item":"https://taiwan-view.sectools.tw/ja/places/changhua/"},{"@type":"ListItem","position":4,"name":"白いイルカの家","item":"https://taiwan-view.sectools.tw/ja/camera/white-dolphin-house/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UCcq-jAioupQTR_Oiwm2gglw" target="_blank" rel="noopener">彰化トラベル</a> </div>
           <a href="https://www.youtube.com/watch?v=xwBG32yOwtQ" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="white-dolphin-house" data-lat="24.1579" data-lng="120.45642" hidden></div>
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 彰化県 · 伸港郷 · 海岸</p>
         <div>
           <p class="coords">24.1579° N &ensp; 120.4564° E</p>
-          <div id="guideWeather" data-slug="white-dolphin-house" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="視聴と地図">
           <a href="/ja/?film=white-dolphin-house"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> シネマツアー</a>
+          <a href="/ja/nearby/?center=white-dolphin-house"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 周辺のカメラ</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=24.1579,120.45642" target="_blank" rel="noopener">Google マップ <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

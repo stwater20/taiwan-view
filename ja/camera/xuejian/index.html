@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/xuejian/#video","name":"雪見遊楽区のライブカメラ","description":"苗栗県泰安郷にある雪見遊楽区のライブ映像。霧が少し引いた頃、梢の間から遠くを眺めてみましょう。数分後に同じ場所を見て、尾根が何重に見えるか数えてみてください。","thumbnailUrl":"https://i.ytimg.com/vi/2KDE860OW_A/hqdefault.jpg","uploadDate":"2025-08-03T19:37:36-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/2KDE860OW_A?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=2KDE860OW_A","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/xuejian/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/xuejian/#place"},"creator":{"@type":"Organization","name":"雪覇国家公園","url":"https://www.youtube.com/channel/UCeD02IpoPOw86lK0ipaRhZQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/xuejian/#place","name":"雪見遊楽区","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"苗栗県","addressLocality":"泰安郷"},"geo":{"@type":"GeoCoordinates","latitude":24.42461,"longitude":121.01336},"image":"https://taiwan-view.sectools.tw/assets/photos/2KDE860OW_A.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.42461,121.01336"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"苗栗県","item":"https://taiwan-view.sectools.tw/ja/places/miaoli/"},{"@type":"ListItem","position":4,"name":"雪見遊楽区","item":"https://taiwan-view.sectools.tw/ja/camera/xuejian/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UCeD02IpoPOw86lK0ipaRhZQ" target="_blank" rel="noopener">雪覇国家公園</a> </div>
           <a href="https://www.youtube.com/watch?v=2KDE860OW_A" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="xuejian" data-lat="24.42461" data-lng="121.01336" hidden></div>
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 苗栗県 · 泰安郷 · 山と森</p>
         <div>
           <p class="coords">24.4246° N &ensp; 121.0134° E</p>
-          <div id="guideWeather" data-slug="xuejian" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="視聴と地図">
           <a href="/ja/?film=xuejian"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> シネマツアー</a>
+          <a href="/ja/nearby/?center=xuejian"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 周辺のカメラ</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=24.42461,121.01336" target="_blank" rel="noopener">Google マップ <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/nanliao-coast/#video","name":"南寮海岸即時影像","description":"觀看新竹市北區的南寮海岸即時影像，直播由中央氣象署提供。午後試著找一片反光的海面，看看細碎的波紋從哪一頭開始變密，又往哪個方向移動。","thumbnailUrl":"https://i.ytimg.com/vi/87vhu6N_AMg/hqdefault.jpg","uploadDate":"2026-12-08T23:10:37-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/87vhu6N_AMg?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=87vhu6N_AMg","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/nanliao-coast/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/nanliao-coast/#place"},"creator":{"@type":"Organization","name":"中央氣象署","url":"https://www.youtube.com/@cwa-tw"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/nanliao-coast/#place","name":"南寮海岸","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"新竹市","addressLocality":"北區"},"geo":{"@type":"GeoCoordinates","latitude":24.84902,"longitude":120.92806},"image":"https://taiwan-view.sectools.tw/assets/photos/87vhu6N_AMg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.84902,120.92806"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"新竹市","item":"https://taiwan-view.sectools.tw/places/hsinchu-city/"},{"@type":"ListItem","position":4,"name":"南寮海岸","item":"https://taiwan-view.sectools.tw/camera/nanliao-coast/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/@cwa-tw" target="_blank" rel="noopener">中央氣象署</a> </div>
           <a href="https://www.youtube.com/watch?v=87vhu6N_AMg" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="nanliao-coast" data-lat="24.84902" data-lng="120.92806" hidden></div>
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 新竹市 · 北區 · 海岸</p>
         <div>
           <p class="coords">24.8490° N &ensp; 120.9281° E</p>
-          <div id="guideWeather" data-slug="nanliao-coast" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="觀看與位置">
           <a href="/?film=nanliao-coast"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> 電影模式</a>
+          <a href="/nearby/?center=nanliao-coast"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 附近鏡頭</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=24.84902,120.92806" target="_blank" rel="noopener">Google 地圖 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

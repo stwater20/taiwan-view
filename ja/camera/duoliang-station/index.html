@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/duoliang-station/#video","name":"多良駅のライブカメラ","description":"台東県太麻里郷にある多良駅のライブ映像。列車が通りかかったら、最後尾の車両を目で追ってみてください。山沿いのカーブを曲がるにつれ、車体の向きも変わります。","thumbnailUrl":"https://i.ytimg.com/vi/UCG1aXVO8H8/hqdefault.jpg","uploadDate":"2021-07-28T01:37:38-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/UCG1aXVO8H8?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=UCG1aXVO8H8","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/duoliang-station/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/duoliang-station/#place"},"creator":{"@type":"Organization","name":"Amazing Taitung","url":"https://www.youtube.com/channel/UCT4jEYvUdpdN9oUALaypGfQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/duoliang-station/#place","name":"多良駅","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"台東県","addressLocality":"太麻里郷"},"geo":{"@type":"GeoCoordinates","latitude":22.50753,"longitude":120.95888},"image":"https://taiwan-view.sectools.tw/assets/photos/UCG1aXVO8H8.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=22.50753,120.95888"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"台東県","item":"https://taiwan-view.sectools.tw/ja/places/taitung/"},{"@type":"ListItem","position":4,"name":"多良駅","item":"https://taiwan-view.sectools.tw/ja/camera/duoliang-station/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UCT4jEYvUdpdN9oUALaypGfQ" target="_blank" rel="noopener">Amazing Taitung</a> </div>
           <a href="https://www.youtube.com/watch?v=UCG1aXVO8H8" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="duoliang-station" data-lat="22.50753" data-lng="120.95888" hidden></div>
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 台東県 · 太麻里郷 · 文化</p>
         <div>
           <p class="coords">22.5075° N &ensp; 120.9589° E</p>
-          <div id="guideWeather" data-slug="duoliang-station" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="視聴と地図">
           <a href="/ja/?film=duoliang-station"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> シネマツアー</a>
+          <a href="/ja/nearby/?center=duoliang-station"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 周辺のカメラ</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=22.50753,120.95888" target="_blank" rel="noopener">Google マップ <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

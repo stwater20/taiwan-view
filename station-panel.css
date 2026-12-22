@@ -1,0 +1,67 @@
+/* The panel can sit in a narrow camera sidebar or under a full-width stream. */
+.stationPanel{
+  container:station / inline-size;display:block;min-width:0;color:#193f37;
+  font:480 13px/1.4 var(--font,system-ui);font-variant-numeric:tabular-nums;
+  text-align:left;letter-spacing:normal
+}
+.stationPanel .spGrid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);
+  padding:12px 0;border:1px solid #315a481e;border-radius:16px;
+  background:linear-gradient(108deg,#fff8e9 0%,#f9f8ef 47%,#eef5ec 100%)
+}
+.stationPanel .spReading{
+  display:flex;flex-direction:column;justify-content:center;min-width:0;
+  gap:3px;padding:0 clamp(12px,3.4cqi,24px)
+}
+.stationPanel .spRain{border-left:1px solid #315a482e}
+.stationPanel .spHero{
+  display:flex;align-items:center;gap:clamp(7px,2cqi,15px);min-height:42px;
+  margin-bottom:2px;color:#1d564a;font-size:15px;font-weight:600
+}
+.stationPanel .spValues{min-width:0}
+.stationPanel .tv-weather-art{flex:none;width:clamp(38px,10cqi,55px);height:auto}
+.stationPanel .spDrop{flex:none;width:30px;height:auto}
+.stationPanel .spCondition{display:block;font-size:13px;font-weight:550;line-height:1.23}
+.stationPanel .spTemperature{
+  display:block;color:#173e35;font:640 23px/1.16 var(--font,system-ui);
+  letter-spacing:-.04em;white-space:nowrap
+}
+.stationPanel .spTemperature .spUnit{margin-left:2px;font-size:16px;font-weight:520}
+.stationPanel .spRain .spValues{display:grid;gap:3px;width:100%;max-width:200px}
+.stationPanel .spAmount,.stationPanel .spSite{
+  display:flex;align-items:baseline;gap:5px;min-width:0
+}
+.stationPanel .spAmount{justify-content:space-between;font-size:13px;font-weight:510}
+.stationPanel .spNumber{font-size:14px;font-weight:650;color:#184d45;white-space:nowrap}
+.stationPanel .spNumber .spUnit{font-size:12px;font-weight:500}
+.stationPanel .spSite{
+  font-size:12px;line-height:1.45;max-width:100%;text-decoration:none;color:#31594d
+}
+.stationPanel .spSite:hover .spName,.stationPanel .spSite:focus-visible .spName{text-decoration:underline}
+.stationPanel .spType,.stationPanel .spDistance{white-space:nowrap;flex:none}
+.stationPanel .spName{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:590}
+.stationPanel .spDistance::before{content:'·';margin-right:5px}
+.stationPanel .spTime,.stationPanel .spMissing{color:#516b62;font-size:12px;line-height:1.35}
+.stationPanel .spTime{white-space:nowrap}
+@container station (max-width:465px){
+  .stationPanel .spGrid{padding:10px 0;border-radius:13px}
+  .stationPanel .spReading{padding:0 10px}
+  .stationPanel .spHero{gap:5px}
+  .stationPanel .spDrop{display:none}
+  .stationPanel .spCondition,.stationPanel .spAmount{font-size:12px}
+  .stationPanel .spSite,.stationPanel .spTime{font-size:11.5px}
+  .stationPanel:lang(en) .spType,.stationPanel:lang(ja) .spType{display:none}
+}
+@container station (max-width:355px){
+  .stationPanel .spReading{padding:0 8px}
+  .stationPanel .spTemperature{font-size:21px}
+  .stationPanel .tv-weather-art{width:32px}
+  .stationPanel .spType{display:none}
+  .stationPanel .spNumber{font-size:13px}
+  .stationPanel .spNumber .spUnit{font-size:11px}
+}
+@container station (max-width:256px){
+  .stationPanel .spGrid{grid-template-columns:1fr;gap:8px}
+  .stationPanel .spReading{padding:0 12px}
+  .stationPanel .spRain{border-left:none;border-top:1px solid #315a482e;padding-top:8px}
+}

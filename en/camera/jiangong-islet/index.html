@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/jiangong-islet/#video","name":"Jiangong Islet Live Cam","description":"Watch the live view of Jiangong Islet in Jincheng Township, Kinmen County. Compare the width of the mudflats on either side of the path as the tide falls.","thumbnailUrl":"https://i.ytimg.com/vi/uh_yNAE01w8/hqdefault.jpg","uploadDate":"2022-04-22T01:41:08-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/uh_yNAE01w8?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=uh_yNAE01w8","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/jiangong-islet/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/jiangong-islet/#place"},"creator":{"@type":"Organization","name":"Kinmen Travel","url":"https://www.youtube.com/channel/UC6LcWhmbz6dbPtrIZXJn79A"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/jiangong-islet/#place","name":"Jiangong Islet","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Kinmen County","addressLocality":"Jincheng Township"},"geo":{"@type":"GeoCoordinates","latitude":24.42744,"longitude":118.30008},"image":"https://taiwan-view.sectools.tw/assets/photos/uh_yNAE01w8.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.42744,118.30008"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Kinmen County","item":"https://taiwan-view.sectools.tw/en/places/kinmen/"},{"@type":"ListItem","position":4,"name":"Jiangong Islet","item":"https://taiwan-view.sectools.tw/en/camera/jiangong-islet/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UC6LcWhmbz6dbPtrIZXJn79A" target="_blank" rel="noopener">Kinmen Travel</a> </div>
           <a href="https://www.youtube.com/watch?v=uh_yNAE01w8" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="jiangong-islet" data-lat="24.42744" data-lng="118.30008" hidden></div>
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Kinmen County · Jincheng Township · Coast</p>
         <div>
           <p class="coords">24.4274° N &ensp; 118.3001° E</p>
-          <div id="guideWeather" data-slug="jiangong-islet" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="View and locate">
           <a href="/en/?film=jiangong-islet"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> Film tour</a>
+          <a href="/en/nearby/?center=jiangong-islet"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> Nearby cameras</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=24.42744,118.30008" target="_blank" rel="noopener">Google Maps <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

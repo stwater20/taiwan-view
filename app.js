@@ -1,3 +1,4 @@
+import {stationPanel} from './station-panel.js?v=11'
 import {weatherOverview,watchWeather} from './weather.js?v=8'
 import {observe} from './weather-source.js?v=8'
 import {createWeatherFilter} from './weather-filter.js?v=9'
@@ -231,9 +232,12 @@ function openPlayer(c,fromURL=false){
   player.innerHTML='<div class="titleBar"><div class="by">'+live(c)+'<h2>'+c.name+'</h2></div><div class="actions">'+buttons+close+'</div></div><div class="frame">'+frame(c)+'</div><div class="details"><div class="caption">'+place(c)+'<div class="source">'+c.channel+'</div></div>'+heart(c)+'<button data-share class="iconBtn" title="'+t('複製分享連結')+'" aria-label="'+t('複製分享連結')+'">'+icon('share-2')+'</button></div><div class="foot"><a href="'+link(c)+'">'+t('景點故事與位置')+' '+icon('arrow-right')+'</a>'+ext(c)+'</div>'
   stopPlayer?.()
   const line=document.createElement('div')
-  line.className='weatherLine'
-  player.querySelector('.caption').append(line)
-  stopPlayer=watchWeather(c,line)
+  player.querySelector('.details').before(line)
+  stopPlayer=stationPanel(line,c)
+  const near=document.createElement('a')
+  near.href='./nearby/?center='+c.slug
+  near.textContent=lang==='en'?'Nearby':lang==='ja'?'周辺のカメラ':'附近鏡頭'
+  player.querySelector('.foot a').after(near)
   if(!player.open)player.showModal()
 }
 player.addEventListener('close',()=>{
@@ -498,6 +502,7 @@ function followLink(){
   pendingLink=null
   const slug=params.get('film')
   if(slug){launchFilm(cams.find(c=>c.slug===slug));return}
+  if(['favorites','wall'].includes(params.get('mode'))){switchMode(params.get('mode'));return}
   checkHash()
   const requested=results.find(c=>c.slug===params.get('place'))
   if(requested)select(requested)

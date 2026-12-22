@@ -16,11 +16,23 @@
 - [象山故事頁](https://taiwan-view.sectools.tw/camera/xiangshan/)有位置、觀景提示、原始頻道與鄰近景點。可以從這裡[回地圖定位](https://taiwan-view.sectools.tw/?place=xiangshan)，或從象山開始巡遊。
 - 收藏和電視牆選擇存於瀏覽器 localStorage。沒有自設分析追蹤器。播放器與部分封面連線到 YouTube，切換至街道地圖會向 OpenStreetMap 要求圖磚。
 
+## 附近鏡頭與路況
+
+- [附近的風景鏡頭](https://taiwan-view.sectools.tw/nearby/)可輸入十進位座標、點地圖，或按「我的位置」授權一次定位。座標只用於目前頁面的距離與方位計算，不寫入儲存空間或網址。街道圖向 OpenStreetMap 請求可見範圍的圖磚。景點座標與拍攝範圍都只供參考。
+- [道路影像](https://taiwan-view.sectools.tw/traffic/)使用[交通部公路局](https://thbapp.thb.gov.tw/opendata/)省道與快速公路資料。按路線、方向、里程或鄰近地名查詢，僅連線到正在觀看的鏡頭。失敗時改用標明為單張的快照。國道影像直接連到[高速公路 1968](https://1968.freeway.gov.tw/roadcctv)。
+- [警廣即時路況](https://taiwan-view.sectools.tw/reports/)顯示[警政署警廣即時路況](https://data.gov.tw/dataset/15221)或[警廣官方公告](https://www.pbs.gov.tw/pbs-road)。保留中文通報原文，過濾聯絡資訊等欄位。部分通報沒有座標，若附近 2 公里有同一路線的里程標就以鏡頭位置估算，並提供里程相差 5 公里內的影像。國道事故可單獨篩選。通報可能延遲，請以現場交管指示為準。
+- [GitHub Actions 更新工作](.github/workflows/live-data.yml)排程每 10 分鐘檢查警廣、每日檢查省道清單。排程可能延遲。資料只發布至 live-data 分支，網頁不內建一份舊通報。警廣擷取滿 45 分鐘或來源時間滿 60 分鐘後隱藏。道路清單自來源日期或最後同步日的台灣時間零點起滿 72 小時後隱藏。無資料時可直接連到官方來源。
+- 播放器、景點故事與道路影像分別從氣象署逐時與 10 分鐘觀測、雨量資料取值。氣溫與雨量站可能不同，各自顯示距離和台灣觀測時間。交通與觀測資料依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用。
+
 ## 維護
 
 網站使用靜態 HTML、CSS 和 ES modules。GitHub Pages 從 main 分支根目錄發布，CNAME 指向 taiwan-view.sectools.tw。執行以下指令後在瀏覽器開啟 http://localhost:8000/ 。
 
 ```sh
+node scripts/test-locator.mjs
+node scripts/test-road-data.mjs
+node scripts/test-station-panel.mjs
+python3 -B scripts/test_pbs.py
 node scripts/test-solar.mjs
 node scripts/test-weather.mjs
 node scripts/test-radar-data.mjs

@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/green-island-fanchuanbi/#video","name":"緑島・帆船鼻のライブカメラ","description":"台東県緑島郷にある緑島・帆船鼻のライブ映像。晴れて風のある日は、草の先と海のさざ波を交互に見てみましょう。緑と青が一緒に揺れると、岬を吹き抜ける風まで感じられそうです。","thumbnailUrl":"https://i.ytimg.com/vi/fv1yFousBvc/hqdefault.jpg","uploadDate":"2026-03-17T00:36:31-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/fv1yFousBvc?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=fv1yFousBvc","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/green-island-fanchuanbi/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/green-island-fanchuanbi/#place"},"creator":{"@type":"Organization","name":"東部海岸国家風景区管理処","url":"https://www.youtube.com/channel/UC5FiBoG6GcB5QqsiOsGe22A"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/green-island-fanchuanbi/#place","name":"緑島・帆船鼻","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"台東県","addressLocality":"緑島郷"},"geo":{"@type":"GeoCoordinates","latitude":22.63614,"longitude":121.50437},"image":"https://taiwan-view.sectools.tw/assets/photos/fv1yFousBvc.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=22.63614,121.50437"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"台東県","item":"https://taiwan-view.sectools.tw/ja/places/taitung/"},{"@type":"ListItem","position":4,"name":"緑島・帆船鼻","item":"https://taiwan-view.sectools.tw/ja/camera/green-island-fanchuanbi/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UC5FiBoG6GcB5QqsiOsGe22A" target="_blank" rel="noopener">東部海岸国家風景区管理処</a> </div>
           <a href="https://www.youtube.com/watch?v=fv1yFousBvc" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="green-island-fanchuanbi" data-lat="22.63614" data-lng="121.50437" hidden></div>
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 台東県 · 緑島郷 · 海岸</p>
         <div>
           <p class="coords">22.6361° N &ensp; 121.5044° E</p>
-          <div id="guideWeather" data-slug="green-island-fanchuanbi" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="視聴と地図">
           <a href="/ja/?film=green-island-fanchuanbi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> シネマツアー</a>
+          <a href="/ja/nearby/?center=green-island-fanchuanbi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 周辺のカメラ</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=22.63614,121.50437" target="_blank" rel="noopener">Google マップ <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

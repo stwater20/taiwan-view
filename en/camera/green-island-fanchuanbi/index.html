@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/green-island-fanchuanbi/#video","name":"Fanchuanbi Cape, Green Island Live Cam","description":"Watch the live view of Fanchuanbi Cape, Green Island in Ludao Township, Taitung County. On a bright, breezy day, watch the grass tips and the ripples on the water in turn.","thumbnailUrl":"https://i.ytimg.com/vi/fv1yFousBvc/hqdefault.jpg","uploadDate":"2026-03-17T00:36:31-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/fv1yFousBvc?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=fv1yFousBvc","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/green-island-fanchuanbi/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/green-island-fanchuanbi/#place"},"creator":{"@type":"Organization","name":"East Coast National Scenic Area Administration","url":"https://www.youtube.com/channel/UC5FiBoG6GcB5QqsiOsGe22A"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/green-island-fanchuanbi/#place","name":"Fanchuanbi Cape, Green Island","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Taitung County","addressLocality":"Ludao Township"},"geo":{"@type":"GeoCoordinates","latitude":22.63614,"longitude":121.50437},"image":"https://taiwan-view.sectools.tw/assets/photos/fv1yFousBvc.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=22.63614,121.50437"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Taitung County","item":"https://taiwan-view.sectools.tw/en/places/taitung/"},{"@type":"ListItem","position":4,"name":"Fanchuanbi Cape, Green Island","item":"https://taiwan-view.sectools.tw/en/camera/green-island-fanchuanbi/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UC5FiBoG6GcB5QqsiOsGe22A" target="_blank" rel="noopener">East Coast National Scenic Area Administration</a> </div>
           <a href="https://www.youtube.com/watch?v=fv1yFousBvc" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="green-island-fanchuanbi" data-lat="22.63614" data-lng="121.50437" hidden></div>
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Taitung County · Ludao Township · Coast</p>
         <div>
           <p class="coords">22.6361° N &ensp; 121.5044° E</p>
-          <div id="guideWeather" data-slug="green-island-fanchuanbi" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="View and locate">
           <a href="/en/?film=green-island-fanchuanbi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> Film tour</a>
+          <a href="/en/nearby/?center=green-island-fanchuanbi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> Nearby cameras</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=22.63614,121.50437" target="_blank" rel="noopener">Google Maps <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

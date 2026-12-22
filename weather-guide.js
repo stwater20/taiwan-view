@@ -1,4 +1,4 @@
-import {watchWeather} from './weather.js?v=8'
+import {stationPanel} from './station-panel.js?v=11'
 import {taiwanSky} from './solar.js?v=7'
 
 const el = document.getElementById('guideWeather')
@@ -8,7 +8,7 @@ if (el?.dataset.slug) {
   function start() {
     syncSky()
     timer = setInterval(syncSky, 60_000)
-    unwatch = watchWeather({slug: el.dataset.slug}, el, 'detail')
+    unwatch = stationPanel(el, el.dataset)
   }
   start()
   window.addEventListener('pagehide', () => {

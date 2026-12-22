@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/qimei-nanhu-harbor/#video","name":"七美・南滬港のライブカメラ","description":"澎湖県七美郷にある七美・南滬港のライブ映像。日中に船が入ってきたら、船尾から伸びる波の曲がり方に注目。船が止まったあとも、港の中にはいくつもの波紋が広がります。","thumbnailUrl":"https://i.ytimg.com/vi/UOZdA4M4Lng/hqdefault.jpg","uploadDate":"2026-12-08T02:13:27-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/UOZdA4M4Lng?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=UOZdA4M4Lng","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/qimei-nanhu-harbor/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/qimei-nanhu-harbor/#place"},"creator":{"@type":"Organization","name":"澎湖国家風景区管理処","url":"https://www.youtube.com/channel/UCxTqE-VM_Tfe6pAjrJHMByQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/qimei-nanhu-harbor/#place","name":"七美・南滬港","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"澎湖県","addressLocality":"七美郷"},"geo":{"@type":"GeoCoordinates","latitude":23.196,"longitude":119.42519},"image":"https://taiwan-view.sectools.tw/assets/photos/UOZdA4M4Lng.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.196,119.42519"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"澎湖県","item":"https://taiwan-view.sectools.tw/ja/places/penghu/"},{"@type":"ListItem","position":4,"name":"七美・南滬港","item":"https://taiwan-view.sectools.tw/ja/camera/qimei-nanhu-harbor/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UCxTqE-VM_Tfe6pAjrJHMByQ" target="_blank" rel="noopener">澎湖国家風景区管理処</a> </div>
           <a href="https://www.youtube.com/watch?v=UOZdA4M4Lng" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="qimei-nanhu-harbor" data-lat="23.196" data-lng="119.42519" hidden></div>
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 澎湖県 · 七美郷 · 海岸</p>
         <div>
           <p class="coords">23.1960° N &ensp; 119.4252° E</p>
-          <div id="guideWeather" data-slug="qimei-nanhu-harbor" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="視聴と地図">
           <a href="/ja/?film=qimei-nanhu-harbor"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> シネマツアー</a>
+          <a href="/ja/nearby/?center=qimei-nanhu-harbor"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 周辺のカメラ</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=23.196,119.42519" target="_blank" rel="noopener">Google マップ <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

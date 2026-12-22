@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/wanggong-port/#video","name":"王功漁港即時影像","description":"觀看彰化縣芳苑鄉的王功漁港即時影像，直播由愛玩彰化 Changhua Travels提供。傍晚先別急著找太陽。看看潮水在泥灘上留下哪些窄窄的水路，夕光打低時，這些細線往往先亮起來。","thumbnailUrl":"https://i.ytimg.com/vi/bsmxwRLdB3k/hqdefault.jpg","uploadDate":"2026-04-09T21:31:38-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/bsmxwRLdB3k?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=bsmxwRLdB3k","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/wanggong-port/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/wanggong-port/#place"},"creator":{"@type":"Organization","name":"愛玩彰化 Changhua Travels","url":"https://www.youtube.com/channel/UCcq-jAioupQTR_Oiwm2gglw"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/wanggong-port/#place","name":"王功漁港","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"彰化縣","addressLocality":"芳苑鄉"},"geo":{"@type":"GeoCoordinates","latitude":23.9698,"longitude":120.3266},"image":"https://taiwan-view.sectools.tw/assets/photos/bsmxwRLdB3k.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.9698,120.3266"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"彰化縣","item":"https://taiwan-view.sectools.tw/places/changhua/"},{"@type":"ListItem","position":4,"name":"王功漁港","item":"https://taiwan-view.sectools.tw/camera/wanggong-port/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UCcq-jAioupQTR_Oiwm2gglw" target="_blank" rel="noopener">愛玩彰化 Changhua Travels</a> </div>
           <a href="https://www.youtube.com/watch?v=bsmxwRLdB3k" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="wanggong-port" data-lat="23.9698" data-lng="120.3266" hidden></div>
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 彰化縣 · 芳苑鄉 · 海岸</p>
         <div>
           <p class="coords">23.9698° N &ensp; 120.3266° E</p>
-          <div id="guideWeather" data-slug="wanggong-port" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="觀看與位置">
           <a href="/?film=wanggong-port"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> 電影模式</a>
+          <a href="/nearby/?center=wanggong-port"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 附近鏡頭</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=23.9698,120.3266" target="_blank" rel="noopener">Google 地圖 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/chishang-heaven-road/#video","name":"池上・天堂路のライブカメラ","description":"台東県池上郷にある池上・天堂路のライブ映像。風のある午後、道の曲がり角を目印にしばらく眺めてみましょう。稲の葉がいっせいに傾くと、風の通り道が見えてきます。","thumbnailUrl":"https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault.jpg","uploadDate":"2024-01-23T00:45:28-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/6kUEK3LVrro?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=6kUEK3LVrro","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/chishang-heaven-road/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/chishang-heaven-road/#place"},"creator":{"@type":"Organization","name":"Amazing Taitung","url":"https://www.youtube.com/channel/UCT4jEYvUdpdN9oUALaypGfQ"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/chishang-heaven-road/#place","name":"池上・天堂路","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"台東県","addressLocality":"池上郷"},"geo":{"@type":"GeoCoordinates","latitude":23.09504,"longitude":121.21569},"image":"https://taiwan-view.sectools.tw/assets/photos/6kUEK3LVrro.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.09504,121.21569"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"台東県","item":"https://taiwan-view.sectools.tw/ja/places/taitung/"},{"@type":"ListItem","position":4,"name":"池上・天堂路","item":"https://taiwan-view.sectools.tw/ja/camera/chishang-heaven-road/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UCT4jEYvUdpdN9oUALaypGfQ" target="_blank" rel="noopener">Amazing Taitung</a> </div>
           <a href="https://www.youtube.com/watch?v=6kUEK3LVrro" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="chishang-heaven-road" data-lat="23.09504" data-lng="121.21569" hidden></div>
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 台東県 · 池上郷 · 文化</p>
         <div>
           <p class="coords">23.0950° N &ensp; 121.2157° E</p>
-          <div id="guideWeather" data-slug="chishang-heaven-road" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="視聴と地図">
           <a href="/ja/?film=chishang-heaven-road"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> シネマツアー</a>
+          <a href="/ja/nearby/?center=chishang-heaven-road"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 周辺のカメラ</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=23.09504,121.21569" target="_blank" rel="noopener">Google マップ <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

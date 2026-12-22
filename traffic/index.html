@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8ef">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>省道與快速公路影像 | 島嶼此刻</title>
+  <meta name="description" content="用行車方向、里程或目前位置，查台 9 線、台 61 線等省道與快速公路即時影像。國道影像可直接前往高速公路 1968 查看。">
+  <link rel="canonical" href="https://taiwan-view.sectools.tw/traffic/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://taiwan-view.sectools.tw/traffic/">
+  <link rel="alternate" hreflang="en" href="https://taiwan-view.sectools.tw/en/traffic/">
+  <link rel="alternate" hreflang="ja" href="https://taiwan-view.sectools.tw/ja/traffic/">
+  <link rel="alternate" hreflang="x-default" href="https://taiwan-view.sectools.tw/traffic/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="省道與快速公路影像 | 島嶼此刻">
+  <meta property="og:description" content="用行車方向、里程或目前位置，查台 9 線、台 61 線等省道與快速公路即時影像。國道影像可直接前往高速公路 1968 查看。">
+  <meta property="og:url" content="https://taiwan-view.sectools.tw/traffic/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://taiwan-view.sectools.tw/assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"省道與快速公路影像","description":"用行車方向、里程或目前位置，查台 9 線、台 61 線等省道與快速公路即時影像。國道影像可直接前往高速公路 1968 查看。","inLanguage":"zh-Hant","url":"https://taiwan-view.sectools.tw/traffic/","isPartOf":{"@type":"WebSite","name":"島嶼此刻","url":"https://taiwan-view.sectools.tw/"}}</script>
+  <link rel="icon" href="/assets/crest.svg">
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/base.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=11">
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <link rel="stylesheet" href="/finder.css?v=11">
+  <link rel="stylesheet" href="/road-viewer.css?v=11">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script type="module" src="/finder.js?v=11"></script>
+</head>
+<body data-section="traffic">
+  <header>
+    <a href="/" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>島嶼此刻</strong></a>
+    <nav aria-label="主要功能">
+      <a href="/">風景地圖</a>
+      <a href="/nearby/" data-find="nearby">附近鏡頭</a>
+      <a href="/traffic/" data-find="traffic" aria-current="page">即時路況</a>
+      <a href="/places/">景點故事</a>
+      <a href="/?mode=wall">電視牆</a>
+      <a href="/?mode=favorites">收藏</a>
+    </nav>
+    <div class="tools">
+      <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"/></svg></a>
+      <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=support" target="_blank" rel="noopener" aria-label="小額贊助"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>贊助</span></a>
+      <div class="languages"><a class="language" href="/en/traffic/" lang="en" hreflang="en">EN</a><a class="language" href="/ja/traffic/" lang="ja" hreflang="ja">日本語</a></div>
+    </div>
+  </header>
+  <main id="finder">
+    <div class="canvas">
+      <div id="atlas" aria-label="點選地圖設定位置"></div>
+      <button id="overview"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map"/></svg>全台</button>
+      <div class="mapTip"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"/></svg>點地圖找附近</div>
+    </div>
+    <section id="panel">
+      <div class="sections"><a data-find="nearby" href="/nearby/" data-title="附近的風景鏡頭" data-desc="想知道附近哪裡有景觀監視器？用定位、經緯度或地圖選點，找最近的台灣景點即時影像，對照地標、距離、方位和測站天氣。"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#mountain"/></svg>風景</a><a data-find="traffic" href="/traffic/" data-title="省道與快速公路影像" data-desc="用行車方向、里程或目前位置，查台 9 線、台 61 線等省道與快速公路即時影像。國道影像可直接前往高速公路 1968 查看。" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>道路影像</a><a data-find="reports" href="/reports/" data-title="警廣即時路況" data-desc="查看警察廣播電臺的車禍、國道事故、道路施工與封閉管制通報。依路名或地點查詢，對照事發路段附近的公開道路影像。"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#radio"/></svg>警廣通報</a></div>
+      <div class="panelHead">
+        <div class="findTitle"><h1>省道與快速公路影像</h1><button id="help" aria-label="使用說明與資料來源"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg></button></div>
+        <form id="pointForm" autocomplete="off">
+          <button type="button" id="gps"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"/></svg>我的位置</button>
+          <div class="coordinate"><input type="text" id="point" maxlength="65" placeholder="經緯度 25.03, 121.56" aria-label="輸入緯度、經度"><button type="submit" aria-label="用座標搜尋"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"/></svg></button></div>
+        </form>
+        <div id="where" role="status" hidden></div>
+        <div class="lookup"><label><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><input type="search" id="keywords" aria-label="搜尋" autocomplete="off"></label><select id="radius" aria-label="距離範圍" hidden><option value="0">不限距離</option><option value="1">1 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="25">25 km</option><option value="50">50 km</option></select></div>
+        <div id="roadFilters" hidden><select id="route" aria-label="路線"></select><select id="direction" aria-label="方向"></select></div>
+        <div id="categories" hidden></div>
+        <a class="officialRoad" href="https://1968.freeway.gov.tw/roadcctv" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>國道即時影像<span>高公局 1968 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"/></svg></span></a>
+        <div id="summary"><span role="status"></span><button id="clearSearch" hidden>清除篩選</button></div>
+        <div id="freshness" hidden></div>
+      </div>
+      <div id="results" tabindex="0"><p class="empty">用行車方向、里程或目前位置，查台 9 線、台 61 線等省道與快速公路即時影像。國道影像可直接前往高速公路 1968 查看。</p></div>
+      <div id="notice"></div>
+    </section>
+  </main>
+  <dialog id="viewer" aria-labelledby="currentName"></dialog>
+  <dialog id="sources"><button class="exit" aria-label="關閉"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#x"/></svg></button>
+    <h2>怎麼看這張地圖</h2>
+    <p>點地圖、貼上座標，或按「我的位置」後允許定位。距離與方位從選取點算起。精確位置只在此頁記憶體中使用，不寫入網址。街道圖會向 OpenStreetMap 請求該區域的圖磚。</p>
+    <p>景點座標是概略位置。鏡頭可能轉動、遮擋或延遲，請在開放的步道或廣場比對地標。道路方向指行車方向。通報可能已變動，請依現場號誌和交管指示通行。</p>
+    <p><a href="https://1968.freeway.gov.tw/roadcctv">高速公路 1968 · 國道即時影像</a><br><a href="https://thbapp.thb.gov.tw/opendata/">交通部公路局 · CCTV</a><br><a href="https://data.gov.tw/dataset/15221">內政部警政署 · 警察廣播電臺</a><br><a href="https://data.gov.tw/license">2026 · 政府資料開放授權條款 1.0</a></p>
+    <a href="/#about">關於與其他資料來源 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"/></svg></a>
+  </dialog>
+</body></html>

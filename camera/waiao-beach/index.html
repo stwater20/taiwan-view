@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/waiao-beach/#video","name":"外澳沙灘即時影像","description":"觀看宜蘭縣頭城鎮的外澳沙灘即時影像，直播由東北角及宜蘭海岸國家風景區管理處提供。挑光線斜照沙灘的時候看。前一道浪退下去，下一道還沒到，濕沙上有短短幾秒能映出天色。","thumbnailUrl":"https://i.ytimg.com/vi/JbYreNO6deY/hqdefault.jpg","uploadDate":"2026-12-15T02:49:56-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/JbYreNO6deY?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=JbYreNO6deY","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/waiao-beach/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/waiao-beach/#place"},"creator":{"@type":"Organization","name":"東北角及宜蘭海岸國家風景區管理處","url":"https://www.youtube.com/@necoastnsa2903"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/waiao-beach/#place","name":"外澳沙灘","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"宜蘭縣","addressLocality":"頭城鎮"},"geo":{"@type":"GeoCoordinates","latitude":24.87804,"longitude":121.8415},"image":"https://taiwan-view.sectools.tw/assets/photos/JbYreNO6deY.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.87804,121.8415"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"宜蘭縣","item":"https://taiwan-view.sectools.tw/places/yilan/"},{"@type":"ListItem","position":4,"name":"外澳沙灘","item":"https://taiwan-view.sectools.tw/camera/waiao-beach/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/@necoastnsa2903" target="_blank" rel="noopener">東北角及宜蘭海岸國家風景區管理處</a> </div>
           <a href="https://www.youtube.com/watch?v=JbYreNO6deY" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="waiao-beach" data-lat="24.87804" data-lng="121.8415" hidden></div>
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 宜蘭縣 · 頭城鎮 · 海岸</p>
         <div>
           <p class="coords">24.8780° N &ensp; 121.8415° E</p>
-          <div id="guideWeather" data-slug="waiao-beach" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="觀看與位置">
           <a href="/?film=waiao-beach"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> 電影模式</a>
+          <a href="/nearby/?center=waiao-beach"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 附近鏡頭</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=24.87804,121.8415" target="_blank" rel="noopener">Google 地圖 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

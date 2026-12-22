@@ -27,23 +27,26 @@
   <link rel="preload" as="fetch" href="cameras.json?v=5" crossorigin>
   <link rel="stylesheet" href="/vendor/leaflet.css">
   <link rel="stylesheet" href="/base.css?v=5">
-  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=11">
   <link rel="stylesheet" href="/daylight.css?v=7">
   <link rel="stylesheet" href="/weather.css?v=8">
   <link rel="stylesheet" href="/weather-filter.css?v=9">
   <link rel="stylesheet" href="/radar.css?v=10">
   <link rel="stylesheet" href="/movie.css?v=9">
+  <link rel="stylesheet" href="/station-panel.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=10"></script>
+  <script type="module" src="/app.js?v=11"></script>
 </head>
 <body class="closed">
   <header>
     <a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>島嶼此刻</strong></a>
     <nav aria-label="主要功能">
       <button data-mode="map" aria-pressed="true">風景地圖</button>
+      <a href="./nearby/" data-find="nearby">附近鏡頭</a>
+      <a href="./traffic/" data-find="traffic">即時路況</a>
       <a href="./places/">景點故事</a>
       <button data-mode="wall" aria-pressed="false">電視牆</button>
-      <button data-mode="favorites" aria-pressed="false">我的收藏</button>
+      <button data-mode="favorites" aria-pressed="false">收藏</button>
     </nav>
     <div class="tools">
       <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw <i data-icon="external-link"></i></a>

@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/shitiping/#video","name":"石梯坪即時影像","description":"觀看花蓮縣豐濱鄉的石梯坪即時影像，直播由東部海岸國家風景區管理處提供。別急著跟著浪頭移動，先挑一處岩縫看幾波浪。白沫從哪裡冒出，又在哪一級石階停得最久？","thumbnailUrl":"https://i.ytimg.com/vi/mXnigLvIL0Q/hqdefault.jpg","uploadDate":"2023-01-22T16:57:31-08:00","embedUrl":"https://www.youtube-nocookie.com/embed/mXnigLvIL0Q?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=mXnigLvIL0Q","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/shitiping/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/shitiping/#place"},"creator":{"@type":"Organization","name":"東部海岸國家風景區管理處","url":"https://www.youtube.com/channel/UC5FiBoG6GcB5QqsiOsGe22A"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/shitiping/#place","name":"石梯坪","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"花蓮縣","addressLocality":"豐濱鄉"},"geo":{"@type":"GeoCoordinates","latitude":23.48525,"longitude":121.51173},"image":"https://taiwan-view.sectools.tw/assets/photos/mXnigLvIL0Q.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=23.48525,121.51173"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"花蓮縣","item":"https://taiwan-view.sectools.tw/places/hualien/"},{"@type":"ListItem","position":4,"name":"石梯坪","item":"https://taiwan-view.sectools.tw/camera/shitiping/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UC5FiBoG6GcB5QqsiOsGe22A" target="_blank" rel="noopener">東部海岸國家風景區管理處</a> </div>
           <a href="https://www.youtube.com/watch?v=mXnigLvIL0Q" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="shitiping" data-lat="23.48525" data-lng="121.51173" hidden></div>
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 花蓮縣 · 豐濱鄉 · 海岸</p>
         <div>
           <p class="coords">23.4853° N &ensp; 121.5117° E</p>
-          <div id="guideWeather" data-slug="shitiping" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="觀看與位置">
           <a href="/?film=xiangshan"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> 電影模式</a>
+          <a href="/nearby/?center=shitiping"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 附近鏡頭</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=23.48525,121.51173" target="_blank" rel="noopener">Google 地圖 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

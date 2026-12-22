@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8ef">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Nearby webcams | Taiwan View</title>
+  <meta name="description" content="Use a map pin, coordinates or your location to find nearby Taiwan webcams. Compare distances, landmarks, local weather and live views.">
+  <link rel="canonical" href="https://taiwan-view.sectools.tw/en/nearby/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://taiwan-view.sectools.tw/nearby/">
+  <link rel="alternate" hreflang="en" href="https://taiwan-view.sectools.tw/en/nearby/">
+  <link rel="alternate" hreflang="ja" href="https://taiwan-view.sectools.tw/ja/nearby/">
+  <link rel="alternate" hreflang="x-default" href="https://taiwan-view.sectools.tw/nearby/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nearby webcams | Taiwan View">
+  <meta property="og:description" content="Use a map pin, coordinates or your location to find nearby Taiwan webcams. Compare distances, landmarks, local weather and live views.">
+  <meta property="og:url" content="https://taiwan-view.sectools.tw/en/nearby/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://taiwan-view.sectools.tw/assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Nearby webcams","description":"Use a map pin, coordinates or your location to find nearby Taiwan webcams. Compare distances, landmarks, local weather and live views.","inLanguage":"en","url":"https://taiwan-view.sectools.tw/en/nearby/","isPartOf":{"@type":"WebSite","name":"Taiwan View","url":"https://taiwan-view.sectools.tw/en/"}}</script>
+  <link rel="icon" href="/assets/crest.svg">
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/base.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=11">
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <link rel="stylesheet" href="/finder.css?v=11">
+  <link rel="stylesheet" href="/road-viewer.css?v=11">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script type="module" src="/finder.js?v=11"></script>
+</head>
+<body data-section="nearby">
+  <header>
+    <a href="/en/" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>Taiwan View</strong></a>
+    <nav aria-label="Main navigation">
+      <a href="/en/">Live map</a>
+      <a href="/en/nearby/" data-find="nearby" aria-current="page">Nearby</a>
+      <a href="/en/traffic/" data-find="traffic">Traffic</a>
+      <a href="/en/places/">Stories</a>
+      <a href="/en/?mode=wall">Wall</a>
+      <a href="/en/?mode=favorites">Saved</a>
+    </nav>
+    <div class="tools">
+      <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"/></svg></a>
+      <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=support" target="_blank" rel="noopener" aria-label="Support SecTools.tw"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Support</span></a>
+      <div class="languages"><a class="language" href="/nearby/" lang="zh-Hant" hreflang="zh-Hant">中文</a><a class="language" href="/ja/nearby/" lang="ja" hreflang="ja">日本語</a></div>
+    </div>
+  </header>
+  <main id="finder">
+    <div class="canvas">
+      <div id="atlas" aria-label="Choose a point on the map"></div>
+      <button id="overview"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map"/></svg>Taiwan</button>
+      <div class="mapTip"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"/></svg>Tap the map to explore nearby</div>
+    </div>
+    <section id="panel">
+      <div class="sections"><a data-find="nearby" href="/en/nearby/" data-title="Nearby webcams" data-desc="Use a map pin, coordinates or your location to find nearby Taiwan webcams. Compare distances, landmarks, local weather and live views." aria-current="page"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#mountain"/></svg>Scenery</a><a data-find="traffic" href="/en/traffic/" data-title="Taiwan traffic cameras" data-desc="Find cameras and rainfall along expressways and provincial roads in Taiwan. Open Freeway 1968 for national highway cameras."><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Roads</a><a data-find="reports" href="/en/reports/" data-title="PBS traffic reports" data-desc="Read Taiwan Police Broadcasting Service reports on crashes, roadworks and closures in the original Chinese, with nearby road cameras."><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#radio"/></svg>Reports</a></div>
+      <div class="panelHead">
+        <div class="findTitle"><h1>Nearby webcams</h1><button id="help" aria-label="Help and sources"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg></button></div>
+        <form id="pointForm" autocomplete="off">
+          <button type="button" id="gps"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"/></svg>Locate me</button>
+          <div class="coordinate"><input type="text" id="point" maxlength="65" placeholder="Lat, lng 25.03, 121.56" aria-label="Latitude and longitude"><button type="submit" aria-label="Use coordinates"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"/></svg></button></div>
+        </form>
+        <div id="where" role="status" hidden></div>
+        <div class="lookup"><label><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><input type="search" id="keywords" aria-label="Search" autocomplete="off"></label><select id="radius" aria-label="Radius" hidden><option value="0">Any distance</option><option value="1">1 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="25">25 km</option><option value="50">50 km</option></select></div>
+        <div id="roadFilters" hidden><select id="route" aria-label="Road"></select><select id="direction" aria-label="Direction"></select></div>
+        <div id="categories" hidden></div>
+        <a class="officialRoad" href="https://1968.freeway.gov.tw/roadcctv" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Freeway cameras<span>Freeway 1968 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"/></svg></span></a>
+        <div id="summary"><span role="status"></span><button id="clearSearch" hidden>Clear filters</button></div>
+        <div id="freshness" hidden></div>
+      </div>
+      <div id="results" tabindex="0"><p class="empty">Use a map pin, coordinates or your location to find nearby Taiwan webcams. Compare distances, landmarks, local weather and live views.</p></div>
+      <div id="notice"></div>
+    </section>
+  </main>
+  <dialog id="viewer" aria-labelledby="currentName"></dialog>
+  <dialog id="sources"><button class="exit" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#x"/></svg></button>
+    <h2>Reading the map</h2>
+    <p>Tap the map, enter coordinates or allow location access. Distances and bearings start at the pin. Your coordinates stay in page memory, out of the URL. OpenStreetMap receives tile requests for the visible area.</p>
+    <p>Scenic pins are approximate. Views can rotate, lag or be obstructed. Compare landmarks from public areas. Road directions indicate traffic flow. Follow local signs and officials.</p>
+    <p><a href="https://1968.freeway.gov.tw/roadcctv">高速公路 1968 · 國道即時影像</a><br><a href="https://thbapp.thb.gov.tw/opendata/">交通部公路局 · CCTV</a><br><a href="https://data.gov.tw/dataset/15221">內政部警政署 · 警察廣播電臺</a><br><a href="https://data.gov.tw/license">2026 · 政府資料開放授權條款 1.0</a></p>
+    <a href="/en/#about">More sources <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"/></svg></a>
+  </dialog>
+</body></html>

@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/shifen-falls/#video","name":"十分瀑布のライブカメラ","description":"新北市平渓区にある十分瀑布のライブ映像。晴れた日は、滝の下で風に舞う細かな水しぶきに注目。斜めに日が差したら、しぶきの縁に淡い虹の弧を探してみてください。","thumbnailUrl":"https://i.ytimg.com/vi/HirBQsQEUeA/hqdefault.jpg","uploadDate":"2024-08-29T02:40:08-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/HirBQsQEUeA?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=HirBQsQEUeA","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/shifen-falls/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/shifen-falls/#place"},"creator":{"@type":"Organization","name":"新北市政府観光旅遊局","url":"https://www.youtube.com/@ntctour"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/shifen-falls/#place","name":"十分瀑布","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"新北市","addressLocality":"平渓区"},"geo":{"@type":"GeoCoordinates","latitude":25.04896,"longitude":121.78745},"image":"https://taiwan-view.sectools.tw/assets/photos/HirBQsQEUeA.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=25.04896,121.78745"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"新北市","item":"https://taiwan-view.sectools.tw/ja/places/new-taipei/"},{"@type":"ListItem","position":4,"name":"十分瀑布","item":"https://taiwan-view.sectools.tw/ja/camera/shifen-falls/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/@ntctour" target="_blank" rel="noopener">新北市政府観光旅遊局</a> </div>
           <a href="https://www.youtube.com/watch?v=HirBQsQEUeA" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="shifen-falls" data-lat="25.04896" data-lng="121.78745" hidden></div>
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 新北市 · 平渓区 · 山と森</p>
         <div>
           <p class="coords">25.0490° N &ensp; 121.7875° E</p>
-          <div id="guideWeather" data-slug="shifen-falls" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="視聴と地図">
           <a href="/ja/?film=shifen-falls"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> シネマツアー</a>
+          <a href="/ja/nearby/?center=shifen-falls"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 周辺のカメラ</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=25.04896,121.78745" target="_blank" rel="noopener">Google マップ <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

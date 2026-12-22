@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/dadaocheng/#video","name":"大稻埕碼頭即時影像","description":"觀看臺北市大同區的大稻埕碼頭即時影像，直播由台北觀光即時影像提供。有船駛過的時候，先把目光留在船尾。等船開遠了，再看兩道波紋怎麼切開水面上的霞光。","thumbnailUrl":"https://i.ytimg.com/vi/Ndo_8RuefH4/hqdefault.jpg","uploadDate":"2022-08-11T20:14:00-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/Ndo_8RuefH4?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=Ndo_8RuefH4","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/dadaocheng/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/dadaocheng/#place"},"creator":{"@type":"Organization","name":"台北觀光即時影像","url":"https://www.youtube.com/@taipeitravelofficial"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/dadaocheng/#place","name":"大稻埕碼頭","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"臺北市","addressLocality":"大同區"},"geo":{"@type":"GeoCoordinates","latitude":25.05648,"longitude":121.50756},"image":"https://taiwan-view.sectools.tw/assets/photos/Ndo_8RuefH4.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=25.05648,121.50756"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"臺北市","item":"https://taiwan-view.sectools.tw/places/taipei/"},{"@type":"ListItem","position":4,"name":"大稻埕碼頭","item":"https://taiwan-view.sectools.tw/camera/dadaocheng/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/@taipeitravelofficial" target="_blank" rel="noopener">台北觀光即時影像</a> </div>
           <a href="https://www.youtube.com/watch?v=Ndo_8RuefH4" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="dadaocheng" data-lat="25.05648" data-lng="121.50756" hidden></div>
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 臺北市 · 大同區 · 城市</p>
         <div>
           <p class="coords">25.0565° N &ensp; 121.5076° E</p>
-          <div id="guideWeather" data-slug="dadaocheng" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="觀看與位置">
           <a href="/?film=dadaocheng"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> 電影模式</a>
+          <a href="/nearby/?center=dadaocheng"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 附近鏡頭</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=25.05648,121.50756" target="_blank" rel="noopener">Google 地圖 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

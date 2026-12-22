@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/en/camera/yongzhen/#video","name":"Yongzhen Coastal Station Live Cam","description":"Watch the live view of Yongzhen Coastal Station in Zhuangwei Township, Yilan County. After an early look at Yongzhen, switch to Wai’ao Beach farther north.","thumbnailUrl":"https://i.ytimg.com/vi/pGZ9b29W9eg/hqdefault.jpg","uploadDate":"2026-10-25T05:11:23-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/pGZ9b29W9eg?playsinline=1&rel=0&hl=en","sameAs":"https://www.youtube.com/watch?v=pGZ9b29W9eg","mainEntityOfPage":"https://taiwan-view.sectools.tw/en/camera/yongzhen/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/en/camera/yongzhen/#place"},"creator":{"@type":"Organization","name":"Northeast and Yilan Coast National Scenic Area Administration","url":"https://www.youtube.com/@necoastnsa2903"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/en/camera/yongzhen/#place","name":"Yongzhen Coastal Station","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Yilan County","addressLocality":"Zhuangwei Township"},"geo":{"@type":"GeoCoordinates","latitude":24.77563,"longitude":121.81573},"image":"https://taiwan-view.sectools.tw/assets/photos/pGZ9b29W9eg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.77563,121.81573"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Map","item":"https://taiwan-view.sectools.tw/en/"},{"@type":"ListItem","position":2,"name":"Places","item":"https://taiwan-view.sectools.tw/en/places/"},{"@type":"ListItem","position":3,"name":"Yilan County","item":"https://taiwan-view.sectools.tw/en/places/yilan/"},{"@type":"ListItem","position":4,"name":"Yongzhen Coastal Station","item":"https://taiwan-view.sectools.tw/en/camera/yongzhen/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/@necoastnsa2903" target="_blank" rel="noopener">Northeast and Yilan Coast National Scenic Area Administration</a> </div>
           <a href="https://www.youtube.com/watch?v=pGZ9b29W9eg" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="yongzhen" data-lat="24.77563" data-lng="121.81573" hidden></div>
       </div>
       <aside aria-label="Location and viewing tips">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Yilan County · Zhuangwei Township · Coast</p>
         <div>
           <p class="coords">24.7756° N &ensp; 121.8157° E</p>
-          <div id="guideWeather" data-slug="yongzhen" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> What to watch for</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="View and locate">
           <a href="/en/?film=yongzhen"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> Film tour</a>
+          <a href="/en/nearby/?center=yongzhen"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> Nearby cameras</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=24.77563,121.81573" target="_blank" rel="noopener">Google Maps <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

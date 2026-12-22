@@ -87,6 +87,9 @@
   <url><loc>https://taiwan-view.sectools.tw/camera/qimei-nanhu-harbor/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/camera/qilin-mountain/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/camera/dongyin-zhongzhu-harbor/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/nearby/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/traffic/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/reports/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/places/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/places/taipei/</loc></url>
@@ -174,6 +177,9 @@
   <url><loc>https://taiwan-view.sectools.tw/en/camera/qimei-nanhu-harbor/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/camera/qilin-mountain/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/camera/dongyin-zhongzhu-harbor/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/nearby/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/traffic/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/reports/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/places/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/places/taipei/</loc></url>
@@ -261,4 +267,7 @@
   <url><loc>https://taiwan-view.sectools.tw/ja/camera/qimei-nanhu-harbor/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/camera/qilin-mountain/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/camera/dongyin-zhongzhu-harbor/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/nearby/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/traffic/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/reports/</loc></url>
 </urlset>

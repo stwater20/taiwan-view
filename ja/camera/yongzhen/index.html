@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/ja/camera/yongzhen/#video","name":"永鎮海岸休憩所のライブカメラ","description":"宜蘭県壮囲郷にある永鎮海岸休憩所のライブ映像。早朝の永鎮を眺めたら、北にある外澳ビーチに切り替えてみましょう。両方から亀山島が見えたら、島の形を見比べてみてください。","thumbnailUrl":"https://i.ytimg.com/vi/pGZ9b29W9eg/hqdefault.jpg","uploadDate":"2026-10-25T05:11:23-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/pGZ9b29W9eg?playsinline=1&rel=0&hl=ja","sameAs":"https://www.youtube.com/watch?v=pGZ9b29W9eg","mainEntityOfPage":"https://taiwan-view.sectools.tw/ja/camera/yongzhen/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/ja/camera/yongzhen/#place"},"creator":{"@type":"Organization","name":"東北角・宜蘭海岸国家風景区管理処","url":"https://www.youtube.com/@necoastnsa2903"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/ja/camera/yongzhen/#place","name":"永鎮海岸休憩所","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"宜蘭県","addressLocality":"壮囲郷"},"geo":{"@type":"GeoCoordinates","latitude":24.77563,"longitude":121.81573},"image":"https://taiwan-view.sectools.tw/assets/photos/pGZ9b29W9eg.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.77563,121.81573"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"地図","item":"https://taiwan-view.sectools.tw/ja/"},{"@type":"ListItem","position":2,"name":"一覧","item":"https://taiwan-view.sectools.tw/ja/places/"},{"@type":"ListItem","position":3,"name":"宜蘭県","item":"https://taiwan-view.sectools.tw/ja/places/yilan/"},{"@type":"ListItem","position":4,"name":"永鎮海岸休憩所","item":"https://taiwan-view.sectools.tw/ja/camera/yongzhen/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/@necoastnsa2903" target="_blank" rel="noopener">東北角・宜蘭海岸国家風景区管理処</a> </div>
           <a href="https://www.youtube.com/watch?v=pGZ9b29W9eg" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="yongzhen" data-lat="24.77563" data-lng="121.81573" hidden></div>
       </div>
       <aside aria-label="所在地と見どころ">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 宜蘭県 · 壮囲郷 · 海岸</p>
         <div>
           <p class="coords">24.7756° N &ensp; 121.8157° E</p>
-          <div id="guideWeather" data-slug="yongzhen" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> ここに注目</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="視聴と地図">
           <a href="/ja/?film=yongzhen"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> シネマツアー</a>
+          <a href="/ja/nearby/?center=yongzhen"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 周辺のカメラ</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=24.77563,121.81573" target="_blank" rel="noopener">Google マップ <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

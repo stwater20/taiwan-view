@@ -27,8 +27,8 @@
   <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css?v=5">
   <link rel="stylesheet" href="/guide.css?v=6">
-  <link rel="stylesheet" href="/weather.css?v=8">
-  <script type="module" src="/weather-guide.js?v=8"></script>
+  <link rel="stylesheet" href="/station-panel.css?v=11">
+  <script type="module" src="/weather-guide.js?v=11"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","@id":"https://taiwan-view.sectools.tw/camera/qilin-mountain/#video","name":"麒麟山森林公園即時影像","description":"觀看金門縣烈嶼鄉的麒麟山森林公園即時影像，直播由樂遊金門提供。空氣清透時，從近處的樹梢往水道對岸看。若能辨出橋身，試試沿著橋的方向尋找另一端的陸地。","thumbnailUrl":"https://i.ytimg.com/vi/M4EJtf_iP8s/hqdefault.jpg","uploadDate":"2025-05-08T00:27:19-07:00","embedUrl":"https://www.youtube-nocookie.com/embed/M4EJtf_iP8s?playsinline=1&rel=0&hl=zh-TW","sameAs":"https://www.youtube.com/watch?v=M4EJtf_iP8s","mainEntityOfPage":"https://taiwan-view.sectools.tw/camera/qilin-mountain/","contentLocation":{"@id":"https://taiwan-view.sectools.tw/camera/qilin-mountain/#place"},"creator":{"@type":"Organization","name":"樂遊金門","url":"https://www.youtube.com/channel/UC6LcWhmbz6dbPtrIZXJn79A"}},{"@type":"Place","@id":"https://taiwan-view.sectools.tw/camera/qilin-mountain/#place","name":"麒麟山森林公園","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"金門縣","addressLocality":"烈嶼鄉"},"geo":{"@type":"GeoCoordinates","latitude":24.43916,"longitude":118.25456},"image":"https://taiwan-view.sectools.tw/assets/photos/M4EJtf_iP8s.webp","hasMap":"https://www.google.com/maps/search/?api=1&query=24.43916,118.25456"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"即時地圖","item":"https://taiwan-view.sectools.tw/"},{"@type":"ListItem","position":2,"name":"景點索引","item":"https://taiwan-view.sectools.tw/places/"},{"@type":"ListItem","position":3,"name":"金門縣","item":"https://taiwan-view.sectools.tw/places/kinmen/"},{"@type":"ListItem","position":4,"name":"麒麟山森林公園","item":"https://taiwan-view.sectools.tw/camera/qilin-mountain/"}]}]}</script>
 </head>
 <body>
@@ -57,12 +57,12 @@
           <div><a class="providerLink" href="https://www.youtube.com/channel/UC6LcWhmbz6dbPtrIZXJn79A" target="_blank" rel="noopener">樂遊金門</a> </div>
           <a href="https://www.youtube.com/watch?v=M4EJtf_iP8s" target="_blank" rel="noopener">YouTube <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </div>
+        <div id="guideWeather" data-slug="qilin-mountain" data-lat="24.43916" data-lng="118.25456" hidden></div>
       </div>
       <aside aria-label="景點位置和觀景提示">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> 金門縣 · 烈嶼鄉 · 山林</p>
         <div>
           <p class="coords">24.4392° N &ensp; 118.2546° E</p>
-          <div id="guideWeather" data-slug="qilin-mountain" hidden></div>
         </div>
         <div class="tip">
           <h2><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#binoculars"></use></svg> 觀景提示</h2>
@@ -71,6 +71,7 @@
         </div>
         <nav aria-label="觀看與位置">
           <a href="/?film=qilin-mountain"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#monitor-play"></use></svg> 電影模式</a>
+          <a href="/nearby/?center=qilin-mountain"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"></use></svg> 附近鏡頭</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=24.43916,118.25456" target="_blank" rel="noopener">Google 地圖 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
         </nav>
       </aside>

@@ -1,6 +1,7 @@
 // Run with node scripts/build.mjs. Edit the catalogs in cameras.json en/cameras.json and ja/cameras.json.
 import './translate-data.mjs'
 import './home.mjs'
+import {buildFinders} from './finder.mjs'
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
@@ -144,8 +145,8 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/base.css?v=5">
     <link rel="stylesheet" href="/guide.css?v=6">${video ? `
-    <link rel="stylesheet" href="/weather.css?v=8">
-    <script type="module" src="/weather-guide.js?v=8"></script>` : ''}
+    <link rel="stylesheet" href="/station-panel.css?v=11">
+    <script type="module" src="/weather-guide.js?v=11"></script>` : ''}
     <script type="application/ld+json">${json}</script>
   </head>
   <body>
@@ -309,12 +310,12 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
             <div><a class="providerLink" href="${escape(c.channelUrl)}" target="_blank" rel="noopener">${escape(c.channel)}</a> ${license}</div>
             ${external(c.source, 'YouTube')}
           </div>
+          <div id="guideWeather" data-slug="${escape(c.slug)}" data-lat="${c.lat}" data-lng="${c.lng}" hidden></div>
         </div>
         <aside aria-label="${tr('景點位置和觀景提示','Location and viewing tips', '所在地と見どころ')}">
           <p class="eyebrow">${icon('map-pin')} ${escape(c.city)} · ${escape(c.district)} · ${escape(c.category)}</p>
           <div>
             <p class="coords">${c.lat.toFixed(4)}° N &ensp; ${c.lng.toFixed(4)}° E</p>
-            <div id="guideWeather" data-slug="${escape(c.slug)}" hidden></div>
           </div>
           <div class="tip">
             <h2>${icon('binoculars')} ${tr('觀景提示','What to watch for', 'ここに注目')}</h2>
@@ -323,6 +324,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
           </div>
           <nav aria-label="${tr('觀看與位置','View and locate', '視聴と地図')}">
             <a href="${home[1]}?film=${c.maintenance ? 'xiangshan' : c.slug}">${icon('monitor-play')} ${tr('電影模式','Film tour', 'シネマツアー')}</a>
+            <a href="${home[1]}nearby/?center=${c.slug}">${icon('locate-fixed')} ${tr('附近鏡頭','Nearby cameras','周辺のカメラ')}</a>
             ${external(mapUrl, tr('Google 地圖','Google Maps', 'Google マップ'))}
           </nav>
         </aside>
@@ -351,7 +353,10 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
   for (const camera of cameras) watch(camera)
 }
 
-for (const locale of locales) buildGuide(locale)
+for (const locale of locales) {
+  buildGuide(locale)
+  urls.push(...buildFinders(locale))
+}
 
 writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
