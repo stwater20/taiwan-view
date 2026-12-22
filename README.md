@@ -33,6 +33,7 @@ node scripts/test-locator.mjs
 node scripts/test-road-data.mjs
 node scripts/test-station-panel.mjs
 python3 -B scripts/test_pbs.py
+python3 -B scripts/test_highways.py
 node scripts/test-solar.mjs
 node scripts/test-weather.mjs
 node scripts/test-radar-data.mjs

@@ -1,6 +1,17 @@
 name: Refresh public road data
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/live-data.yml
+      - scripts/highways.py
+      - scripts/publish-catalog.py
+      - scripts/pbs.py
+      - scripts/test_highways.py
+      - scripts/test_pbs.py
+      - scripts/test-road-data.mjs
+      - road-data.js
   schedule:
     - cron: '7,17,27,37,47,57 * * * *'
 permissions:
@@ -16,6 +27,12 @@ jobs:
       TZ: Asia/Taipei
     steps:
       - uses: actions/checkout@v6
+      - name: Verify camera exclusions, incident parsing and expiry
+        if: github.event_name != 'schedule'
+        run: |
+          python3 -B scripts/test_highways.py
+          python3 -B scripts/test_pbs.py
+          node scripts/test-road-data.mjs
       - name: Open the data-only branch
         shell: bash
         run: |
@@ -30,7 +47,7 @@ jobs:
         continue-on-error: true
         shell: bash
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || ! -s _live/highways.json ]] || ! grep -q "\"checked\":\"$(date +%F)\"" _live/highways.json; then
+          if [[ "$GITHUB_EVENT_NAME" != schedule || ! -s _live/highways.json ]] || ! grep -q "\"checked\":\"$(date +%F)\"" _live/highways.json; then
             python3 scripts/highways.py
             python3 scripts/publish-catalog.py assets/highways.json _live/highways.json
           fi
