@@ -13,7 +13,7 @@ on:
       - scripts/test-road-data.mjs
       - road-data.js
   schedule:
-    - cron: '7,17,27,37,47,57 * * * *'
+    - cron: '8,18,28,38,48,58 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -51,22 +51,33 @@ jobs:
             python3 scripts/highways.py
             python3 scripts/publish-catalog.py assets/highways.json _live/highways.json
           fi
-      - name: Get recent PBS notices
+      - name: Check PBS freshness without publishing notices
         id: pbs
         continue-on-error: true
         run: |
           if [ -s _live/highways.json ]; then cp _live/highways.json assets/; fi
-          python3 scripts/pbs.py _live/reports.json
-      - name: Publish successful updates independently
+          python3 scripts/pbs.py "$RUNNER_TEMP/pbs-check.json"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          from pathlib import Path
+          data = json.loads((Path(os.environ["RUNNER_TEMP"]) / "pbs-check.json").read_text())
+          print("### PBS freshness check")
+          print("| Trigger | Fetched in Taiwan | Source time in Taiwan | Notices checked |")
+          print("|---|---|---|---|")
+          print(f"| {os.environ['GITHUB_EVENT_NAME']} | {data['fetched']} | {data['published']} | {len(data['items'])} |")
+          PY
+      - name: Publish the camera index and keep the legacy bulletin endpoint empty
         working-directory: _live
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Previously cached clients must not see an old or newly fetched report.
+          printf '%s\n' '{"items":[]}' > reports.json
           for file in highways.json reports.json; do
             if [ -f "$file" ]; then git add -- "$file"; fi
           done
           if ! git diff --cached --quiet; then
-            git commit -qm "Refresh public reports and camera indexes"
+            git commit -qm "Maintain the highway camera index with public notices paused"
             git push origin HEAD:refs/heads/live-data
           fi
       - name: Flag failed sources

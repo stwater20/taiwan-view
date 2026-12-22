@@ -15,7 +15,8 @@ const dirs={N:tr('北上','North','北行'),S:tr('南下','South','南行'),E:tr
 const compass={N:'北',S:'南',W:'西',E:'東',NE:'東北',NW:'西北',SE:'東南',SW:'西南'}
 const chips={all:tr('全部','All','すべて'),collision:tr('車禍','Crashes','事故'),freeway:tr('國道事故','Freeway crashes','高速の事故'),
  works:tr('道路施工','Works','工事'),closure:tr('封閉管制','Closures','通行規制')}
-const section=$$('.sections a')
+const section=$('.sections a')
+const hasReports=section.some(a=>a.dataset.find==='reports')
 const where=$('#where'),input=$('#point'),query=$('#keywords'),route=$('#route'),direction=$('#direction')
 const radius=$('#radius'),list=$('#results'),summary=$('#summary span'),note=$('#notice'),gps=$('#gps')
 const links={
@@ -45,7 +46,7 @@ function fillRoads(){
 }
 direction.add(new Option(tr('雙向','All directions','両方向'),''))
 for(const [key,d] of Object.entries(dirs))direction.add(new Option(d,key))
-$('#categories').innerHTML=Object.entries(chips).map(([k,text])=>'<button data-kind="'+k+'">'+text+'</button>').join('')
+if(hasReports)$('#categories').innerHTML=Object.entries(chips).map(([k,text])=>'<button data-kind="'+k+'">'+text+'</button>').join('')
 function state(){
   const road=mode==='traffic',reports=mode==='reports'
   const waiting=tabs[mode].some(k=>!feed.get(k)&&feed.pending.has(k))
@@ -248,9 +249,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!$('dialog[open]')&&e.target.tagName!=='INPUT'){e.preventDefault();query.focus()}
 })
 function enter(next){
+  const tab=section.find(a=>a.dataset.find===next)
+  if(!tab){location.replace('../traffic/');return}
   mode=next
   document.body.dataset.section=mode
-  const tab=section.find(a=>a.dataset.find===mode)
   for(const a of $$('[data-find]')){
     const active=a.dataset.find===(a.closest('header')&&mode==='reports'?'traffic':mode)
     if(active)a.setAttribute('aria-current','page')

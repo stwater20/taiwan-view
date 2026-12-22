@@ -1,7 +1,8 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 
 const site='https://taiwan-view.sectools.tw'
-const modes=['nearby','traffic','reports']
+// Reports stay off until scheduled runs demonstrate reliable fresh observations.
+const modes=['nearby','traffic']
 const langs={'zh-Hant':'',en:'/en',ja:'/ja'}
 const icon=id=>`<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#${id}"/></svg>`
 export function buildFinders({prefix,id,lang,og}){
@@ -20,6 +21,25 @@ export function buildFinders({prefix,id,lang,og}){
       tr('用行車方向、里程或目前位置，查台 9 線、台 61 線等省道與快速公路即時影像。國道影像可直接前往高速公路 1968 查看。','Find cameras and rainfall along expressways and provincial roads in Taiwan. Open Freeway 1968 for national highway cameras.','台湾の快速道路と省道のライブ映像。方面、距離標、現在地から道路カメラと降水量を確認できます。高速道路の映像は公式サイト1968へ。')],
     reports:[tr('警廣即時路況','PBS traffic reports','警察広播電台の道路情報'),tr('警廣通報','Reports','交通情報'),
       tr('查看警察廣播電臺的車禍、國道事故、道路施工與封閉管制通報。依路名或地點查詢，對照事發路段附近的公開道路影像。','Read Taiwan Police Broadcasting Service reports on crashes, roadworks and closures in the original Chinese, with nearby road cameras.','台湾の警察広播電台による交通事故、高速道路の事故、工事、通行止めのお知らせを中国語原文で掲載。近くの道路映像も確認できます。')]
+  }
+  // Retire bookmarked links (including ?type=...) without loading a feed.
+  if(!modes.includes('reports')){
+    const folder=new URL('reports/',root)
+    const next=prefix+'/traffic/'
+    const label=tr('查看道路影像','View road cameras','道路映像を見る')
+    mkdirSync(folder,{recursive:true})
+    writeFileSync(new URL('index.html',folder),`<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0;url=${next}">
+  <title>${label} | ${brand}</title>
+  <link rel="canonical" href="${site}${next}">
+</head>
+<body><a href="${next}">${label}</a></body>
+</html>\n`)
   }
   return modes.map(mode=>{
     const path=prefix+'/'+mode+'/',url=site+path
@@ -58,7 +78,7 @@ export function buildFinders({prefix,id,lang,og}){
   <link rel="stylesheet" href="/finder.css?v=11">
   <link rel="stylesheet" href="/road-viewer.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/finder.js?v=11"></script>
+  <script type="module" src="/finder.js?v=12"></script>
 </head>
 <body data-section="${mode}">
   ${nav}
@@ -92,8 +112,8 @@ export function buildFinders({prefix,id,lang,og}){
   <dialog id="sources"><button class="exit" aria-label="${tr('關閉','Close','閉じる')}">${icon('x')}</button>
     <h2>${tr('怎麼看這張地圖','Reading the map','地図の見方')}</h2>
     <p>${tr('點地圖、貼上座標，或按「我的位置」後允許定位。距離與方位從選取點算起。精確位置只在此頁記憶體中使用，不寫入網址。街道圖會向 OpenStreetMap 請求該區域的圖磚。','Tap the map, enter coordinates or allow location access. Distances and bearings start at the pin. Your coordinates stay in page memory, out of the URL. OpenStreetMap receives tile requests for the visible area.','地図、緯度経度、現在地から選択。距離と方角は選択地点が起点です。座標はページのメモリ内でのみ使い、URL には含めません。街路図の表示範囲は OpenStreetMap に送信されます。')}</p>
-    <p>${tr('景點座標是概略位置。鏡頭可能轉動、遮擋或延遲，請在開放的步道或廣場比對地標。道路方向指行車方向。通報可能已變動，請依現場號誌和交管指示通行。','Scenic pins are approximate. Views can rotate, lag or be obstructed. Compare landmarks from public areas. Road directions indicate traffic flow. Follow local signs and officials.','景勝地の位置は目安です。カメラの向きや遅延、遮蔽物に注意し、公共の場所から目印を確認してください。道路の方向は車の進行方向です。現場の標識や指示に従ってください。')}</p>
-    <p><a href="https://1968.freeway.gov.tw/roadcctv">高速公路 1968 · 國道即時影像</a><br><a href="https://thbapp.thb.gov.tw/opendata/">交通部公路局 · CCTV</a><br><a href="https://data.gov.tw/dataset/15221">內政部警政署 · 警察廣播電臺</a><br><a href="https://data.gov.tw/license">2026 · 政府資料開放授權條款 1.0</a></p>
+    <p>${tr('景點座標是概略位置。鏡頭可能轉動、遮擋或延遲，請在開放的步道或廣場比對地標。道路方向指行車方向。請依現場號誌和交管指示通行。','Scenic pins are approximate. Views can rotate, lag or be obstructed. Compare landmarks from public areas. Road directions indicate traffic flow. Follow local signs and officials.','景勝地の位置は目安です。カメラの向きや遅延、遮蔽物に注意し、公共の場所から目印を確認してください。道路の方向は車の進行方向です。現場の標識や指示に従ってください。')}</p>
+    <p><a href="https://1968.freeway.gov.tw/roadcctv">高速公路 1968 · 國道即時影像</a><br><a href="https://thbapp.thb.gov.tw/opendata/">交通部公路局 · CCTV</a><br><a href="https://data.gov.tw/license">2026 · 政府資料開放授權條款 1.0</a></p>
     <a href="${prefix}/#about">${tr('關於與其他資料來源','More sources','その他の出典')} ${icon('arrow-right')}</a>
   </dialog>
 </body></html>\n`)

@@ -2,84 +2,11 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#fbf8ef">
-  <meta name="robots" content="max-image-preview:large">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>警察広播電台の道路情報 | Taiwan View</title>
-  <meta name="description" content="台湾の警察広播電台による交通事故、高速道路の事故、工事、通行止めのお知らせを中国語原文で掲載。近くの道路映像も確認できます。">
-  <link rel="canonical" href="https://taiwan-view.sectools.tw/ja/reports/">
-  <link rel="alternate" hreflang="zh-Hant" href="https://taiwan-view.sectools.tw/reports/">
-  <link rel="alternate" hreflang="en" href="https://taiwan-view.sectools.tw/en/reports/">
-  <link rel="alternate" hreflang="ja" href="https://taiwan-view.sectools.tw/ja/reports/">
-  <link rel="alternate" hreflang="x-default" href="https://taiwan-view.sectools.tw/reports/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="警察広播電台の道路情報 | Taiwan View">
-  <meta property="og:description" content="台湾の警察広播電台による交通事故、高速道路の事故、工事、通行止めのお知らせを中国語原文で掲載。近くの道路映像も確認できます。">
-  <meta property="og:url" content="https://taiwan-view.sectools.tw/ja/reports/">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://taiwan-view.sectools.tw/assets/social.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"警察広播電台の道路情報","description":"台湾の警察広播電台による交通事故、高速道路の事故、工事、通行止めのお知らせを中国語原文で掲載。近くの道路映像も確認できます。","inLanguage":"ja","url":"https://taiwan-view.sectools.tw/ja/reports/","isPartOf":{"@type":"WebSite","name":"Taiwan View","url":"https://taiwan-view.sectools.tw/ja/"}}</script>
-  <link rel="icon" href="/assets/crest.svg">
-  <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="/base.css?v=5">
-  <link rel="stylesheet" href="/style.css?v=11">
-  <link rel="stylesheet" href="/station-panel.css?v=11">
-  <link rel="stylesheet" href="/finder.css?v=11">
-  <link rel="stylesheet" href="/road-viewer.css?v=11">
-  <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/finder.js?v=11"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0;url=/ja/traffic/">
+  <title>道路映像を見る | Taiwan View</title>
+  <link rel="canonical" href="https://taiwan-view.sectools.tw/ja/traffic/">
 </head>
-<body data-section="reports">
-  <header>
-    <a href="/ja/" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>Taiwan View</strong></a>
-    <nav aria-label="メインメニュー">
-      <a href="/ja/">風景地図</a>
-      <a href="/ja/nearby/" data-find="nearby">周辺</a>
-      <a href="/ja/traffic/" data-find="traffic" aria-current="page">道路情報</a>
-      <a href="/ja/places/">旅の物語</a>
-      <a href="/ja/?mode=wall">同時視聴</a>
-      <a href="/ja/?mode=favorites">保存</a>
-    </nav>
-    <div class="tools">
-      <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"/></svg></a>
-      <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=support" target="_blank" rel="noopener" aria-label="運営を応援"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>応援</span></a>
-      <div class="languages"><a class="language" href="/reports/" lang="zh-Hant" hreflang="zh-Hant">中文</a><a class="language" href="/en/reports/" lang="en" hreflang="en">EN</a></div>
-    </div>
-  </header>
-  <main id="finder">
-    <div class="canvas">
-      <div id="atlas" aria-label="地図で地点を選択"></div>
-      <button id="overview"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map"/></svg>台湾全域</button>
-      <div class="mapTip"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map-pin"/></svg>地図をタップして検索</div>
-    </div>
-    <section id="panel">
-      <div class="sections"><a data-find="nearby" href="/ja/nearby/" data-title="周辺の風景カメラ" data-desc="現在地、緯度経度、地図のピンから台湾の観光ライブカメラを検索。距離や方角、目印、付近の天気を確認できます。"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#mountain"/></svg>風景</a><a data-find="traffic" href="/ja/traffic/" data-title="台湾の道路ライブカメラ" data-desc="台湾の快速道路と省道のライブ映像。方面、距離標、現在地から道路カメラと降水量を確認できます。高速道路の映像は公式サイト1968へ。"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>道路映像</a><a data-find="reports" href="/ja/reports/" data-title="警察広播電台の道路情報" data-desc="台湾の警察広播電台による交通事故、高速道路の事故、工事、通行止めのお知らせを中国語原文で掲載。近くの道路映像も確認できます。" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#radio"/></svg>交通情報</a></div>
-      <div class="panelHead">
-        <div class="findTitle"><h1>警察広播電台の道路情報</h1><button id="help" aria-label="ヘルプと出典"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg></button></div>
-        <form id="pointForm" autocomplete="off">
-          <button type="button" id="gps"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#locate-fixed"/></svg>現在地</button>
-          <div class="coordinate"><input type="text" id="point" maxlength="65" placeholder="緯度経度 25.03, 121.56" aria-label="緯度、経度を入力"><button type="submit" aria-label="座標で検索"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"/></svg></button></div>
-        </form>
-        <div id="where" role="status" hidden></div>
-        <div class="lookup"><label><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><input type="search" id="keywords" aria-label="検索" autocomplete="off"></label><select id="radius" aria-label="検索範囲" hidden><option value="0">全距離</option><option value="1">1 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="25">25 km</option><option value="50">50 km</option></select></div>
-        <div id="roadFilters" hidden><select id="route" aria-label="路線"></select><select id="direction" aria-label="方向"></select></div>
-        <div id="categories" hidden></div>
-        <a class="officialRoad" href="https://1968.freeway.gov.tw/roadcctv" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>高速道路の映像<span>高速公路局 1968 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#external-link"/></svg></span></a>
-        <div id="summary"><span role="status"></span><button id="clearSearch" hidden>絞り込み解除</button></div>
-        <div id="freshness" hidden></div>
-      </div>
-      <div id="results" tabindex="0"><p class="empty">台湾の警察広播電台による交通事故、高速道路の事故、工事、通行止めのお知らせを中国語原文で掲載。近くの道路映像も確認できます。</p></div>
-      <div id="notice"></div>
-    </section>
-  </main>
-  <dialog id="viewer" aria-labelledby="currentName"></dialog>
-  <dialog id="sources"><button class="exit" aria-label="閉じる"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#x"/></svg></button>
-    <h2>地図の見方</h2>
-    <p>地図、緯度経度、現在地から選択。距離と方角は選択地点が起点です。座標はページのメモリ内でのみ使い、URL には含めません。街路図の表示範囲は OpenStreetMap に送信されます。</p>
-    <p>景勝地の位置は目安です。カメラの向きや遅延、遮蔽物に注意し、公共の場所から目印を確認してください。道路の方向は車の進行方向です。現場の標識や指示に従ってください。</p>
-    <p><a href="https://1968.freeway.gov.tw/roadcctv">高速公路 1968 · 國道即時影像</a><br><a href="https://thbapp.thb.gov.tw/opendata/">交通部公路局 · CCTV</a><br><a href="https://data.gov.tw/dataset/15221">內政部警政署 · 警察廣播電臺</a><br><a href="https://data.gov.tw/license">2026 · 政府資料開放授權條款 1.0</a></p>
-    <a href="/ja/#about">その他の出典 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"/></svg></a>
-  </dialog>
-</body></html>
+<body><a href="/ja/traffic/">道路映像を見る</a></body>
+</html>
