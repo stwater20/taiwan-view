@@ -19,7 +19,10 @@ PAGE = "https://www.pbs.gov.tw/pbs-road"
 TW = timezone(timedelta(hours=8))
 REGIONS = {"A": "全臺", "N": "北部", "M": "中部", "S": "南部", "E": "東部"}
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-ROADS = set()
+# National incident classification remains available even if the camera
+# index cannot be reached. A named road alone does not supply a location.
+ROADS = {f"國道{n}號" for n in (1,2,3,4,5,6,8,10)}
+ROADS.update(("國道2甲", "國道3甲", "國道1號五股楊梅高架道路", "國道1號汐止五股高架道路"))
 for filename in ("freeways.json", "highways.json"):
     path = ASSETS / filename
     if path.is_file():
@@ -98,6 +101,7 @@ def report(row, now):
     if not kind or not detail:
         return None
     area = clean(row.get("areaNm") or row.get("road")) or REGIONS.get(row.get("region"), "全臺")
+    area = area.replace("((", " (").replace("))", ")")
     direction = clean(row.get("direction"))
     km = distance(row.get("mile") or detail)
     road = road_name(area, detail, km)
@@ -139,7 +143,7 @@ class Bulletin(HTMLParser):
                 self.column = attrs.get("data-th")
             if tag == "span" and any(c.startswith("status-") for c in classes):
                 self.status = True
-                if "status-canceled" in classes:
+                if "status-canceled" in classes or "status-cleared" in classes:
                     self.row["canceled"] = True
                 if "status-continued" in classes:
                     self.row["ongoing"] = True
@@ -214,7 +218,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    result = collect(datetime.now(TW))
+    now = datetime.now(TW)
+    if args.output.is_file():
+        existing = json.loads(args.output.read_text(encoding="utf-8"))
+    else:
+        existing = {}
+    result = collect(now)
+    if existing.get("published", "") > result["published"] and existing["published"] <= now.isoformat():
+        raise ValueError("Refusing an older bulletin")
+    if (existing.get("published") == result["published"] and existing.get("items") == result["items"]
+            and timestamp(existing["fetched"]) > now - timedelta(minutes=20)):
+        print("No changes since last check")
+        sys.exit(0)
     args.output.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n",
                            encoding="utf-8")
     print(f"PBS {result['source']} · {len(result['items'])} reports · {result['fetched']}")

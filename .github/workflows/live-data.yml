@@ -31,16 +31,28 @@ jobs:
         shell: bash
         run: |
           errors=0
-          for feed in freeways highways; do
+          for feed in highways freeways; do
             file="$feed.json"
             if [[ -f _live/"$file" ]]; then cp _live/"$file" assets/; fi
+            # Retry national roads once per Taiwan day when the bureau is unreachable.
+            if [[ "$feed" == freeways && "$GITHUB_EVENT_NAME" != workflow_dispatch && -s _live/freeways-check && "$(cat _live/freeways-check)" == "$(date +%F)" ]]; then
+              continue
+            fi
             if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" || ! -s _live/"$file" ]] || ! grep -q "\"checked\":\"$(date +%F)\"" _live/"$file"; then
               if python3 scripts/"$feed".py && python3 scripts/publish-catalog.py assets/"$file" _live/"$file"; then
                 echo "$feed refreshed"
               else
-                errors=1
+                if [[ "$feed" == freeways ]]; then
+                  echo "::warning::National CCTV index unavailable. Show the official link on expiry."
+                  if [[ ! -f _live/freeways.json ]]; then
+                    echo '{"items":[]}' > _live/freeways.json
+                  fi
+                else
+                  errors=1
+                fi
               fi
             fi
+            if [[ "$feed" == freeways ]]; then date +%F > _live/freeways-check; fi
             if [[ -f _live/"$file" ]]; then cp _live/"$file" assets/; fi
           done
           exit "$errors"
@@ -53,7 +65,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for file in freeways.json highways.json reports.json; do
+          for file in freeways.json freeways-check highways.json reports.json; do
             if [ -f "$file" ]; then git add -- "$file"; fi
           done
           if ! git diff --cached --quiet; then
