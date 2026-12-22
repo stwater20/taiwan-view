@@ -23,10 +23,9 @@ ASSETS = Path(__file__).resolve().parents[1] / "assets"
 # index cannot be reached. A named road alone does not supply a location.
 ROADS = {f"國道{n}號" for n in (1,2,3,4,5,6,8,10)}
 ROADS.update(("國道2甲", "國道3甲", "國道1號五股楊梅高架道路", "國道1號汐止五股高架道路"))
-for filename in ("freeways.json", "highways.json"):
-    path = ASSETS / filename
-    if path.is_file():
-        ROADS.update(c["road"] for c in json.loads(path.read_text(encoding="utf-8"))["items"])
+path = ASSETS / "highways.json"
+if path.is_file():
+    ROADS.update(c["road"] for c in json.loads(path.read_text(encoding="utf-8"))["items"])
 
 # Fold width for digits and Latin characters without changing Chinese punctuation.
 WIDTH = str.maketrans({n: n - 0xfee0 for n in range(0xff01, 0xff5f)
@@ -202,7 +201,7 @@ def parse(data, source, now):
 
 
 def download(url):
-    with urlopen(url, timeout=15) as response:
+    with urlopen(url, timeout=8 if url == API else 20) as response:
         return response.read(5_000_000)
 
 

@@ -25,47 +25,27 @@ jobs:
           else
             git worktree add --orphan -b live-data _live
           fi
-      - name: Refresh the two road catalogs daily
+      - name: Check the Highway Bureau CCTV index daily
         id: cameras
         continue-on-error: true
         shell: bash
         run: |
-          errors=0
-          for feed in highways freeways; do
-            file="$feed.json"
-            if [[ -f _live/"$file" ]]; then cp _live/"$file" assets/; fi
-            # Retry national roads once per Taiwan day when the bureau is unreachable.
-            if [[ "$feed" == freeways && "$GITHUB_EVENT_NAME" != workflow_dispatch && -s _live/freeways-check && "$(cat _live/freeways-check)" == "$(date +%F)" ]]; then
-              continue
-            fi
-            if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" || ! -s _live/"$file" ]] || ! grep -q "\"checked\":\"$(date +%F)\"" _live/"$file"; then
-              if python3 scripts/"$feed".py && python3 scripts/publish-catalog.py assets/"$file" _live/"$file"; then
-                echo "$feed refreshed"
-              else
-                if [[ "$feed" == freeways ]]; then
-                  echo "::warning::National CCTV index unavailable. Show the official link on expiry."
-                  if [[ ! -f _live/freeways.json ]]; then
-                    echo '{"items":[]}' > _live/freeways.json
-                  fi
-                else
-                  errors=1
-                fi
-              fi
-            fi
-            if [[ "$feed" == freeways ]]; then date +%F > _live/freeways-check; fi
-            if [[ -f _live/"$file" ]]; then cp _live/"$file" assets/; fi
-          done
-          exit "$errors"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || ! -s _live/highways.json ]] || ! grep -q "\"checked\":\"$(date +%F)\"" _live/highways.json; then
+            python3 scripts/highways.py
+            python3 scripts/publish-catalog.py assets/highways.json _live/highways.json
+          fi
       - name: Get recent PBS notices
         id: pbs
         continue-on-error: true
-        run: python3 scripts/pbs.py _live/reports.json
+        run: |
+          if [ -s _live/highways.json ]; then cp _live/highways.json assets/; fi
+          python3 scripts/pbs.py _live/reports.json
       - name: Publish successful updates independently
         working-directory: _live
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for file in freeways.json freeways-check highways.json reports.json; do
+          for file in highways.json reports.json; do
             if [ -f "$file" ]; then git add -- "$file"; fi
           done
           if ! git diff --cached --quiet; then

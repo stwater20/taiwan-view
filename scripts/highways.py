@@ -107,7 +107,7 @@ def main():
     if args.xml:
         data = args.xml.read_bytes()
     else:
-        with urlopen(SOURCE, timeout=30) as response:
+        with urlopen(SOURCE, timeout=60) as response:
             data = response.read()
     index = build(data)
     DEST.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n",
