@@ -1,6 +1,6 @@
 import {makeFeed,bulletins,category,located} from './road-data.js?v=11'
 import {distance,heading,matches,parsePoint} from './locator.js?v=11'
-import {finderMap} from './finder-map.js?v=11'
+import {finderMap} from './finder-map.js?v=15'
 import {createViewer} from './road-viewer.js?v=12'
 
 const $=key=>document.querySelector(key), $$=key=>[...document.querySelectorAll(key)]

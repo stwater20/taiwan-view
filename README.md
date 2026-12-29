@@ -35,6 +35,7 @@ node scripts/test-station-panel.mjs
 python3 -B scripts/test_pbs.py
 python3 -B scripts/test_highways.py
 node scripts/test-solar.mjs
+node scripts/test-views.mjs
 node scripts/test-weather.mjs
 node scripts/test-radar-data.mjs
 node scripts/test-radar-motion.mjs
@@ -46,7 +47,7 @@ python3 -m http.server 8000
 
 主資料在 [cameras.json](cameras.json)，英文與日文的景點名稱、鄉鎮區、影片提供者、標題、故事與提示分別在 [en/cameras.json](en/cameras.json) 和 [ja/cameras.json](ja/cameras.json)。三種語言的 slug 一一對應。建置時自動同步影片編號、位置、維護狀態與來源。
 
-首頁模板是 `scripts/map.html`。每一組雙大括號裡依序放入繁體中文、英文、日文，以直線分隔。互動功能的文字在 `language.js` 與 `movie.js`。建置後一起提交三語的首頁、`camera/`、`places/`，以及全站 `sitemap.xml` 和 `robots.txt`。全站共 261 個獨立網址，三語以 hreflang 互連。
+首頁模板是 `scripts/map.html`。每一組雙大括號裡依序放入繁體中文、英文、日文，以直線分隔。互動功能的文字在 `language.js` 與 `movie.js`。建置後一起提交三語的首頁、`camera/`、`places/`，以及全站 `sitemap.xml` 和 `robots.txt`。全站共 267 個獨立網址，三語以 hreflang 互連。
 
 導覽、贊助與頁尾的 SecTools.tw 連結使用 `utm_source=taiwan-view`、`utm_medium=referral`。utm_campaign 區分地圖和景點頁及語系，utm_content 區分導覽、頁尾、關於和贊助。建置程式檢查必填欄位與相片，產出各頁的標題、描述、正式網址、分享資訊、麵包屑及結構化資料。每個鏡頭有固定 slug。更換頻道直播時請保留 slug、核對授權並更新 id、source、channelUrl 與 uploadDate，同時更新首頁預載與 app.js 取得資料的版本參數。
 

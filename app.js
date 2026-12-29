@@ -6,7 +6,8 @@ import {cinema} from './movie.js?v=10'
 import {createRadar} from './radar.js?v=10'
 import {initDaylight} from './daylight.js?v=7'
 import {lang,t} from './language.js?v=5'
-import {createMap} from './geo.js?v=10'
+import {coastline} from './coastline.js?v=15'
+import {createMap} from './geo.js?v=15'
 import {floatingPlayers} from './float.js?v=9'
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
@@ -23,6 +24,7 @@ function toast(msg){
 }
 $$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
 initDaylight()
+$('#horizon').innerHTML=coastline()
 const cams=await fetch('cameras.json?v=5').then(r=>r.json()).catch(()=>{
   $('#list').innerHTML='<div class="empty">'+t('鏡頭資料暫時無法載入')+'<a href="./">'+t('重新整理')+'</a></div>'
   return []
@@ -76,15 +78,23 @@ function featureSpot(c){
   spotlight=c
   const preview=c.story.split(/(?<=[。!?]|\. )/)[0]
   const placeName=lang==='en'?c.district+', '+c.city:c.city+' · '+c.district
-  $('#spotlight').innerHTML='<button class="heroImage" data-play="'+c.id+'" aria-label="'+t('收看') + c.name+'">'+cover(c,false)+'<span>'+icon('play')+'</span></button><div class="heroTitle"><h2><a href="'+link(c)+'">'+c.name+'</a></h2>'+heart(c)+'</div><div class="local">'+icon('map-pin')+placeName+'</div><p></p><div class="railLinks"><a href="'+link(c)+'">'+t('閱讀故事')+' '+icon('arrow-right')+'</a><button data-play="'+c.id+'">'+icon('play') + t('看直播')+'</button></div>'
+  $('#spotlight').innerHTML=`<div class="print">
+    <button class="heroImage" data-play="${c.id}" aria-label="${t('收看') + c.name}">
+      ${cover(c,false)}<span>${icon('play')}</span>
+    </button>
+    <div class="heroTitle"><h2><a href="${link(c)}">${c.name}</a></h2>${heart(c)}</div>
+    <div class="local">${icon('map-pin')}${placeName}</div>
+  </div>
+  <div class="weatherLine"></div><p></p>
+  <div class="railLinks">
+    <a href="${link(c)}">${t('閱讀故事')} ${icon('arrow-right')}</a>
+    <button data-play="${c.id}">${icon('play')}${t('看直播')}</button>
+  </div>`
   $('#spotlight p').textContent=preview
   stopSpot?.()
-  const line=document.createElement('div')
-  line.className='weatherLine'
-  $('#spotlight .local').after(line)
-  stopSpot=watchWeather(c,line)
+  stopSpot=watchWeather(c,$('#spotlight .weatherLine'))
   languageLinks(c)
-  $$('[data-preview]').forEach(el=>el.classList.toggle('current',el.dataset.preview===c.id))
+  $$('#viewLayer [data-preview],#viewLayer [data-point]').forEach(el=>el.classList.toggle('current',(el.dataset.preview||el.dataset.point)===c.id))
 }
 function viewsChanged(ids){
   sequence=[...ids].map(byId)

@@ -24,9 +24,14 @@
   <link rel="icon" href="/assets/crest.svg">
   <link rel="preload" as="font" type="font/woff2" href="/assets/work-sans.woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/island.webp">
+  <link rel="modulepreload" href="/geo.js?v=15">
+  <link rel="modulepreload" href="/views.js?v=15">
+  <link rel="modulepreload" href="/illustrations.js?v=15">
+  <link rel="modulepreload" href="/sea-art.js?v=15">
+  <link rel="modulepreload" href="/coastline.js?v=15">
   <link rel="preload" as="fetch" href="cameras.json?v=5" crossorigin>
   <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="/base.css?v=5">
+  <link rel="stylesheet" href="/base.css?v=6">
   <link rel="stylesheet" href="/style.css?v=11">
   <link rel="stylesheet" href="/daylight.css?v=7">
   <link rel="stylesheet" href="/weather.css?v=8">
@@ -34,10 +39,11 @@
   <link rel="stylesheet" href="/radar.css?v=10">
   <link rel="stylesheet" href="/movie.css?v=9">
   <link rel="stylesheet" href="/station-panel.css?v=11">
+  <link rel="stylesheet" href="/atlas.css?v=15">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=12"></script>
+  <script type="module" src="/app.js?v=15"></script>
 </head>
-<body class="closed">
+<body class="closed island">
   <header>
     <a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>Taiwan View</strong></a>
     <nav aria-label="Main navigation">
@@ -111,6 +117,7 @@
         <h1>Taiwan, right now</h1>
         <p>Look out from 63 places across Taiwan.</p>
       </div>
+      <div id="horizon" aria-hidden="true"></div>
       <div class="railActions">
         <button id="cinema" class="primary"><i data-icon="play"></i>Film tour</button>
         <button id="chooseWeather" data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">Weather</button>

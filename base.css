@@ -36,3 +36,33 @@ html:lang(zh) .brand strong{font-family:var(--serif);letter-spacing:.095em}
 .sponsor{display:inline-flex;align-items:center;gap:6px;color:#884e24;background:#fbebd1;border-radius:32px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap}
 .sponsor:hover{color:#693b19;background:#f8ddae}
 .sponsor svg.ic{width:15px;height:15px;fill:#d58b39;stroke:#d58b39}
+
+/* Colors shared by the live map, location search and travel guide. */
+:root {
+  --paper:#faf8ef; --panel:#fffdf6; --ink:#173e38; --blue:#146054;
+  --muted:#4d6962; --line:#2d534626; --soft:#efefe5; --tint:#dcece4;
+}
+body>header {
+  background:linear-gradient(112deg,#fffdf7,#f9f7ee 54%,#f4f5eb);
+  box-shadow:0 2px 10px #133b3206;
+}
+.brand img { transition:transform .3s ease }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .brand:hover img { transform:translateY(-2px) rotate(-4deg) }
+}
+body>header .sponsor {
+  background:#faebd4;
+  box-shadow:inset 0 0 0 1px #ad672212;
+}
+body>header .sponsor:hover { background:#f8dcb4 }
+body>header nav :is(button[aria-pressed=true],a[aria-current]):after {
+  height:2px;inset-inline:5%;background:var(--gold);transform:none;
+}
+html[data-period=night] body header {
+  --ink:#fff6db;--muted:#c7e3dd;--line:#d9f2ff40;--blue:#ffdb9a;
+  color:var(--ink);
+  background:linear-gradient(110deg,#102d38,#173643 60%,#102c39);
+}
+html[data-period=night] body .brand img { filter:brightness(1.65) saturate(.75) }
+html[data-period=night] body .sponsor { background:#ffcd7819;color:#ffdda3;box-shadow:inset 0 0 0 1px #eeb95838 }
+html[data-period=night] body .sponsor svg { fill:#ffcd83;stroke:#ffcd83 }

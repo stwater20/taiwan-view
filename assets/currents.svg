@@ -1,0 +1,32 @@
+<svg viewBox="0 0 1000 740" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ripples follow the edge of the chart, staying clear of the island. -->
+  <defs>
+    <linearGradient id="pearl" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#ffffed" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#ffffed"/>
+      <stop offset=".74" stop-color="#f2ffff" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#dfffff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="west" d="M423 21C384 216 251 189 194 269S151 449 20 504Q-93 553 -68 759"/>
+    <path id="east" d="M573 796C542 720 600 652 671 625S848 532 834 423Q813 265 940 180T967 0"/>
+    <path id="wake" d="M0 4Q7 4 12 1q3-2 9 0T34 2Q28 5 21 3T11 3Q4 6 0 4Zm32 5q9 1 22-2T71 7Q46 9 37 10ZM10 14q3-1 10-1l8 1-11 1Z"/>
+    <path id="star" d="M0-6Q.5-.3 4 0 0 1 0 6Q-1 0-4 0-.5-1 0-6Z"/>
+  </defs>
+  <g fill="none" stroke="url(#pearl)" stroke-width="1.2">
+    <use href="#west" opacity=".75"/><use href="#west" x="8" y="3" opacity=".6"/><use href="#west" x="19" y="9" opacity=".45"/>
+    <use href="#east"/><use href="#east" x="9" y="6" opacity=".62"/><use href="#east" x="23" y="10" opacity=".4"/>
+    <path d="M622 770Q608 711 730 665C859 617 911 524 882 409S982 241 1030 217"/>
+    <path d="M605 734Q598 672 711 645C855 609 871 492 854 414"/>
+  </g>
+  <g fill="#ffffef">
+    <use href="#wake" transform="translate(120 295) scale(.78)"/>
+    <use href="#wake" transform="translate(281 272) scale(.54)"/>
+    <use href="#wake" transform="translate(91 508) scale(.68)"/>
+    <use href="#wake" transform="translate(817 578) scale(.93)"/>
+    <use href="#wake" transform="translate(714 272) scale(.56)"/>
+    <use href="#wake" transform="translate(543 673) scale(.68)"/>
+    <use href="#star" x="109" y="499"/><use href="#star" x="295" y="264"/>
+    <use href="#star" x="831" y="574"/><use href="#star" x="860" y="561"/>
+    <use href="#star" x="755" y="268"/><use href="#star" x="547" y="658"/>
+  </g>
+</svg>

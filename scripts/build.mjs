@@ -143,8 +143,8 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/assets/crest.svg">
     <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/base.css?v=5">
-    <link rel="stylesheet" href="/guide.css?v=7">${video ? `
+    <link rel="stylesheet" href="/base.css?v=6">
+    <link rel="stylesheet" href="/guide.css?v=8">${video ? `
     <link rel="stylesheet" href="/station-panel.css?v=11">
     <script type="module" src="/weather-guide.js?v=11"></script>` : ''}
     <script type="application/ld+json">${json}</script>
@@ -205,7 +205,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
         <div class="spots counties">
           ${Object.keys(group).map(city => {
             const list = byCity[city]
-            return gridLink({ href: cityPath(city), cover: photo(list[0]), name: cityName(city), detail: count(list.length), eager: !i })
+            return gridLink({ href: cityPath(city), cover: photo(list.find(c => c.slug === 'dadaocheng') ?? list[0]), name: cityName(city), detail: count(list.length), eager: !i })
           }).join('\n')}
         </div>
       </section>`).join('')}`

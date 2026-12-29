@@ -72,13 +72,13 @@ export function buildFinders({prefix,id,lang,og}){
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <link rel="icon" href="/assets/crest.svg">
   <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="/base.css?v=5">
+  <link rel="stylesheet" href="/base.css?v=6">
   <link rel="stylesheet" href="/style.css?v=11">
   <link rel="stylesheet" href="/station-panel.css?v=11">
-  <link rel="stylesheet" href="/finder.css?v=11">
+  <link rel="stylesheet" href="/finder.css?v=15">
   <link rel="stylesheet" href="/road-viewer.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/finder.js?v=14"></script>
+  <script type="module" src="/finder.js?v=15"></script>
 </head>
 <body data-section="${mode}">
   ${nav}

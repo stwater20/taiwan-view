@@ -1,6 +1,6 @@
 import {weatherOnMap} from './weather.js?v=8'
 import {lang,t} from './language.js?v=5'
-import {composeViews} from './views.js?v=8'
+import {composeViews} from './views.js?v=15'
 // The relief is a Web Mercator raster. Positions stay in WGS84 across layers.
 const $ = s => document.querySelector(s)
 const coords = c => [c.lat, c.lng]
@@ -80,14 +80,18 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
   const size=()=>{
     const {x:w,y:h}=map.getSize()
     const left=mobile()?0:$('#storyRail').offsetWidth+parseFloat(getComputedStyle($('#storyRail')).left)+15
-    const bottom=radar?(mobile()?(h<410?109:188):137):mobile()? (h>540||w<=620?118:68): h<460?63:79
+    // Use the actual controls, including the safe-area inset, as the limit
+    // for the photos. The map may shrink when a banner appears.
+    const dock=$('.islands')
+    const bottom=radar?(mobile()?(h<410?109:188):137):
+      dock.offsetHeight ? h-dock.offsetTop+12 : mobile()?125:84
     return {w,h,left,bottom,space:w-left}
   }
   function fit(box,domestic=false,limit=13){
     const {h,left,bottom,space}=size()
-    const shift=0
-    const margin=domestic? (mobile()?28:Math.min(h*.047,50)):58
-    const padding=domestic?(mobile()?Math.min(space*.39,170):Math.min(125,space*.24)):Math.min(134,space*.31)
+    const shift=domestic&&!mobile()&&space<800?16:0
+    const margin=domestic?(mobile()?clamp(h*.085,31,56):Math.min(h*.052,52)):58
+    const padding=domestic?Math.min(space*(mobile()?.432:.38),mobile()?195:228):Math.min(134,space*.31)
     const z=map.getBoundsZoom(box,false,[left+padding,bottom+margin*2])
     const center=map.project(L.latLngBounds(box).getCenter(),Math.min(z,limit))
     const zoom=Math.min(z,limit)
@@ -280,7 +284,11 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
   }
   chooseArea('台灣')
   let timer
-  window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(resize,110)})
+  function queueResize(){clearTimeout(timer);timer=setTimeout(resize,90)}
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(queueResize)
+    observer.observe(map.getContainer())
+  }else window.addEventListener('resize',queueResize)
   function cycle(){
     page++
     reset()

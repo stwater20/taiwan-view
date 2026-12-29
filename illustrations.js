@@ -1,3 +1,6 @@
+import {oceanWhale} from './sea-art.js?v=15'
+import {t} from './language.js?v=5'
+
 // All positions use the same available map rectangle as the postcard layer.
 const round = n => Math.round(n * 100) / 100
 
@@ -109,16 +112,37 @@ const boat = `<g class="tv-sail">
   <path stroke="#fff9df" stroke-width="2.6" stroke-linecap="round" fill="none" d="M-44 3q6-3 12 0t14 0t15 0t14 0t15-1l6-3"/>
 </g>`
 
-export function illustrations({left,h,w,bottom,space}) {
+// A printed north arrow is only used in the unrotated overview.
+function compass(x,y,s){
+  return `<g class="north" fill="currentColor" transform="translate(${x} ${y}) scale(${s})">
+    <text y="-35" text-anchor="middle" font-family="Georgia,serif" font-size="13">N</text>
+    <g fill="none" stroke="currentColor">
+      <circle r="26" stroke-width=".85"/>
+      <circle r="22.5" stroke-dasharray="1 3" stroke-width="1.8"/>
+      <path stroke-width=".7" d="M-20-20 20 20M-20 20 20-20M-31 0H31"/>
+      <path fill="var(--sheet)" d="M0-31 4-4 31 0 4 4 0 31-4 4-31 0-4-4Z"/>
+    </g>
+    <path d="M0-31 4-4 0 0Zm0 62-4-27 4-4ZM-31 0l27-4 4 4Zm62 0L4 4 0 0Z"/>
+    <circle r="4" fill="#ebac60" stroke="currentColor"/>
+  </g>`
+}
+
+// Place the boat and the whale in the water between successive rows of
+// photographs. Keeping the same geometry as the cards protects small screens.
+export function illustrations({left,h,w,bottom,space,top,span,height,n}) {
   const H=Math.max(h-bottom,1), small=space<510
-  const scale=round(Math.min(small?.54:1.18,space/868,H/510))
-  const cardWidth=Math.min(190,Math.max(100,Math.min(space*.165,H*.28)))
-  const stagger=space<715?0:Math.min(70,space*.068)
-  const clearEdge=w-(left===0?space*.055:Math.max(100,space*.10))-cardWidth-stagger-65*scale-7
-  const cx=round(small?left+space*.71:Math.min(left+space*.61,clearEdge))
-  const cy=round(H*(small?.721:.93))
-  const bx=round(left+space*(small?.37:.36))
-  const by=round(H*(small?.148:.105))
+  const gap=(span-height-8)/(n-1)-height
+  const scale=round(Math.min(1.04,space/735,H/550,Math.max(.28,gap/78)))
+  const cx=round(left+space*(small?.169:.221))
+  const cy=round(top+span*.5-(n===3?(gap+height)*.5:0)+12*scale)
+  const bx=round(left+space*(small?.40:.399))
+  const by=round(small?Math.min(H*.188,86):Math.min(66,H*.107))
+  const wx=round(left+space*(small?.817:.738))
+  const wy=round(top+span*.5+(n===3?(gap+height)*.5:0))
+  const whaleSize=round(Math.min(space*.182,140,gap*1.53))
+  const markNames=gap>116 && space>810
+  const legend=(x,y,name)=>markNames?`<text class="chart-name" x="${x}" y="${y}" text-anchor="middle">${t(name)}</text>`:''
+  const whale=whaleSize>=44?`<div class="cetacean" style="left:${wx}px;top:${wy-(markNames?11:0)}px;width:${whaleSize}px">${oceanWhale()}</div>`:''
   const skyScale=round(Math.min(scale*1.32,space/650,H/410,1.4))
   return `<svg class="tv-coast-sketch" aria-hidden="true" focusable="false" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
     <style>
@@ -156,18 +180,21 @@ export function illustrations({left,h,w,bottom,space}) {
       @keyframes tv-other-wing{0%,36%,100%{transform:rotate(0)}17%{transform:rotate(31deg)}}
     </style>
     ${pigments}
-    <g transform="translate(${cx} ${cy}) scale(${scale})">${boat}</g>
-    <g transform="translate(${bx} ${by}) scale(${skyScale})">
+    ${left && space>740 && H>410 ? compass(bx,by,round(Math.min(1,space/1090))) : ''}
+    ${gap>=28?`<g transform="translate(${cx} ${cy-(markNames?11:0)}) scale(${scale})">${boat}</g>`:''}
+    ${legend(cx,cy+24*scale,'台灣海峽')}
+    ${legend(wx,wy+whaleSize*.27,'太平洋')}
+    <g class="map-sun" transform="translate(${bx} ${by}) scale(${skyScale})">
       ${lowSun(true)}
       ${lowSun(false)}
       ${nightSky}
     </g>
-    <g class="tv-day" transform="translate(${bx} ${by}) scale(${round(scale*1.07)})" fill="#255747">
+    <g class="tv-day map-sun" transform="translate(${bx} ${by}) scale(${round(scale*1.07)})" fill="#255747">
       <g class="tv-flock">
         ${gull(-16,6,1,-9,-.2)}
         ${gull(15,-13,.72,7,-1.3)}
         ${small?'':gull(28,12,.55,12,-2)}
       </g>
     </g>
-  </svg>`
+  </svg>${whale}`
 }

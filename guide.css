@@ -2,15 +2,23 @@
 :root {
   --guide-width: 1280px;
   --gutter: clamp(16px, 2vw, 30px);
-  --clay: #965128;
-  --photo-radius: 10px;
+  --clay: #92572b;
+  --photo-radius: 16px;
+  --photo-shadow: 0 2px 4px #153e3212, 0 12px 28px -12px #153e3233;
+  /* A small coast postmark shared by the cover and the viewing notes. */
+  --postmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 70' fill='none' stroke='black' stroke-linecap='round' stroke-width='1.4'%3E%3Ccircle cx='36' cy='35' r='32'/%3E%3Ccircle cx='36' cy='35' r='28' stroke-width='.7'/%3E%3Ccircle cx='30' cy='26' r='7' fill='black'/%3E%3Cpath d='M10 40l12-8 9 5 8-3 9-8 14 10M12 43l11-5 7 3 16-9M33 41l16-5 11 5M19 47q8-3 16-1t15 0M26 51q5-2 10-1t8 0M30 55h8M40 20l3 1 4-2M21 21l-4-3m8 1-3-4m7 2v-4m4 4 2-4M52 44q9-3 17 0t16 0 16 0M52 49q9-3 17 0t16 0 16 0M52 54q9-3 17 0t16 0 16 0'/%3E%3C/svg%3E");
 }
 html { scroll-padding-top: 20px }
 html:lang(ja) {
   --font: Work, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --serif: Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
 }
-body { background: var(--paper); text-rendering: optimizeLegibility }
+body {
+  background: radial-gradient(ellipse at 88% 0%, #dfefe988, transparent 63%) no-repeat 0 0 / 100% 680px,
+              linear-gradient(177deg, #fff3d844, transparent 70%) no-repeat 0 0 / 100% 520px,
+              var(--paper);
+  text-rendering: optimizeLegibility;
+}
 a { outline-offset: 5px }
 img { display: block; object-fit: cover }
 a:hover { text-decoration: underline }
@@ -40,6 +48,7 @@ header {
   min-height: 76px;
   padding-inline: max(var(--edge), (100vw - var(--guide-width)) / 2);
   border-bottom: 1px solid var(--line);
+  background: #fffcf4b8;
 }
 header nav, .trail, nav a, .map, .source a, footer a, article > div > a, .eyebrow, h2 {
   display: flex;
@@ -59,14 +68,14 @@ header nav a[aria-current] {
   text-decoration: underline;
   text-underline-offset: 8px;
   text-decoration-thickness: 2px;
+  text-decoration-color: #d79642;
 }
 header .partner { font-size: 14px; color: var(--muted); gap: 4px }
 .partner svg.ic, .source svg.ic, article svg.ic { width: 15px; height: 15px }
 header .language {
-  padding: 4px 12px;
+  padding: 4px 8px;
   min-height: 35px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -106,19 +115,36 @@ h1 span {
   font: 500 clamp(15px, 1.34vw, 19px)/1.55 var(--font);
   color: var(--muted);
   letter-spacing: .035em;
-  margin-left: 1em;
+  margin-left: .82em;
   vertical-align: .2em;
+}
+h1 span::before {
+  content: "";
+  display: inline-block;
+  vertical-align: .14em;
+  margin-right: .55em;
+  width: .46em;
+  height: .46em;
+  border-radius: 50%;
+  background: #d88a32;
+  box-shadow: 0 0 0 3px #e7a64c2b;
 }
 .eyebrow {
   font: 600 13px/1.55 var(--font);
   letter-spacing: .145em;
   color: var(--clay);
 }
-.heading { margin: 17px 0 28px }
-.heading .eyebrow { margin-bottom: 8px }
+.heading { margin: 17px 0 28px; flex-wrap: wrap }
+.heading .eyebrow { margin-bottom: 8px; gap: 12px }
+.heading .eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: #cb913e;
+}
 .heading > a { flex: none }
-.map { color: var(--blue); font-weight: 600; padding-block: 10px }
-.primary:focus-visible { clip-path: none }
+.map { color: var(--blue); font-weight: 600; padding: 10px 20px; background: #fffcf4b0; border: 1px solid var(--line); border-radius: 100px }
+.heading .primary { box-shadow: 0 6px 18px -6px #17443855, inset 0 0 0 1px #fff4 }
 
 /* Full-width skyline, keeping Taipei 101 clear of the type. */
 .banner {
@@ -128,8 +154,9 @@ h1 span {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  min-height: clamp(300px, 29vw, 420px);
-  border-radius: 14px;
+  min-height: clamp(310px, 29vw, 414px);
+  border-radius: calc(var(--photo-radius) + 8px);
+  box-shadow: var(--photo-shadow);
   color: #fffbed;
   background: #254338;
 }
@@ -139,23 +166,40 @@ h1 span {
   width: 100%;
   height: 100%;
   z-index: -2;
-  object-position: 16% 34%;
+  object-position: 16% 26%;
 }
 .banner::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(90deg, transparent 12%, #172b230d 29%, #10271fd9 100%),
-              linear-gradient(0deg, #0a1b184d, transparent 60%);
+  background: linear-gradient(95deg, transparent 24%, #0b2e2d18 40%, #0c2e2bcd 94%),
+              linear-gradient(0deg, #0b2623a6, transparent 62%);
+  box-shadow: inset 0 0 0 1px #163d3226;
 }
-.banner > div { width: 54%; padding: 40px clamp(28px, 4vw, 62px); text-align: right }
+.banner > div {
+  width: 55%;
+  padding: 32px clamp(28px, 4vw, 62px);
+  text-align: right;
+  text-shadow: 0 2px 14px #0f251db3;
+}
+.banner > div::before, .tip::before {
+  content: "";
+  display: block;
+  width: clamp(75px, 7vw, 105px);
+  aspect-ratio: 104/70;
+  background: #ffdf9f;
+  transform: rotate(-10deg);
+  mask: var(--postmark) no-repeat center/contain;
+  -webkit-mask: var(--postmark) no-repeat center/contain;
+}
+.banner > div::before { margin: 0 0 20px auto }
 .banner .eyebrow {
   justify-content: flex-end;
-  font-size: 12px;
-  color: #fff7db;
-  letter-spacing: .18em;
+  font-size: 13px;
+  color: #ffe3af;
+  letter-spacing: .22em;
 }
 .banner h1 {
-  margin: 13px 0 16px;
+  margin: 8px 0 14px;
   font-size: clamp(39px, 4.8vw, 70px);
   color: inherit;
 }
@@ -181,10 +225,10 @@ h1 span {
   flex: 1;
   height: 1px;
   margin-left: 6px;
-  background: var(--line);
+  background: linear-gradient(90deg, #cd9248 36px, var(--line) 36px);
 }
 .zone h2 span, .collection h2 span {
-  font: 600 .78em/1 var(--serif);
+  font: italic 500 .85em/1 var(--serif);
   letter-spacing: .01em;
   color: var(--clay);
 }
@@ -202,10 +246,19 @@ h1 span {
   aspect-ratio: 16/10;
   background: var(--soft);
   border-radius: var(--photo-radius);
+  box-shadow: var(--photo-shadow);
+}
+.crop { position: relative }
+.crop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #133c321f;
+  border-radius: inherit;
 }
 .crop img { width: 100%; height: 100% }
 .caption { margin-top: 15px }
-.caption span { font-size: 14px; color: var(--muted) }
+.caption span { font-size: 14px; color: var(--muted); letter-spacing: .02em }
 .caption h3 {
   margin-top: 6px;
   display: flex;
@@ -213,7 +266,7 @@ h1 span {
   justify-content: space-between;
   align-items: center;
 }
-.caption h3 svg.ic { color: var(--blue); width: 22px; height: 22px }
+.caption h3 svg.ic { color: var(--blue); width: 20px; height: 20px }
 .caption p {
   font-size: 16px;
   color: var(--muted);
@@ -230,16 +283,30 @@ h1 span {
 .count-1 h3 { font-size: clamp(25px, 2.6vw, 38px) }
 .count-1 .crop, .count-2 .crop { aspect-ratio: 16/9 }
 .counties { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 26px }
-.counties .spot { grid-column: span 4 }
+.counties .spot {
+  grid-column: span 4;
+  display: grid;
+  isolation: isolate;
+  border-radius: var(--photo-radius);
+  color: #fffdf3;
+}
+.counties .crop, .counties .caption { grid-area: 1/1; min-width: 0; width: 100% }
+.counties .crop::after {
+  background: linear-gradient(0deg, #0a2424ed, #081f2391 24%, transparent 62%);
+}
 .counties .caption {
+  align-self: end;
+  z-index: 1;
   display: flex;
   align-items: baseline;
   gap: 6px 12px;
   justify-content: space-between;
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: 0;
+  padding: clamp(14px, 1.6vw, 24px);
+  text-shadow: 0 1px 6px #081d1bd9;
 }
-.counties .caption span { order: 1; white-space: nowrap }
+.counties .caption span { order: 1; color: #fff1cf; white-space: nowrap }
 .counties h3 { margin: 0 }
 .counties svg.ic { display: none }
 @media (min-width: 961px) {
@@ -260,6 +327,8 @@ h1 span {
   .crop img, .caption h3 svg { transition: transform .45s ease }
   .spot:hover img { transform: scale(1.04) }
   .spot:hover h3 svg { transform: translateX(4px) }
+  .counties .spot { transition: transform .32s ease-out }
+  .counties .spot:hover { transform: translateY(-3px) }
 }
 
 /* Camera pages keep the live view above the fold, with a short field note. */
@@ -279,6 +348,7 @@ iframe {
   border: 0;
   border-radius: var(--photo-radius);
   background: #142922;
+  box-shadow: var(--photo-shadow);
 }
 .source {
   font-size: 14px;
@@ -288,7 +358,7 @@ iframe {
 }
 .source > div { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap }
 .source a { gap: 5px; white-space: nowrap }
-.watch aside { padding-top: 10px }
+.watch aside { padding-top: 4px }
 .watch .eyebrow {
   font-size: 16px;
   letter-spacing: .03em;
@@ -306,7 +376,16 @@ iframe {
   margin: clamp(18px, 2vw, 32px) 0 14px;
   padding: clamp(18px, 1.8vw, 28px);
   border-radius: var(--photo-radius);
-  background: var(--soft);
+  background: linear-gradient(145deg, #fff6df, #f6f3e4 54%, #e5f0e8);
+  border: 1px solid #86662727;
+  box-shadow: inset 0 1px #fffc;
+}
+.tip::before {
+  float: right;
+  width: 60px;
+  margin: -6px -5px 0 8px;
+  background: #99632f;
+  opacity: .6;
 }
 .tip h2 { font-size: 21px; gap: 10px }
 .tip h2 svg.ic { color: var(--clay); width: 23px; height: 23px }
@@ -332,6 +411,14 @@ article {
   border-top: 1px solid var(--line);
 }
 article h2 { display: block; margin-bottom: 20px }
+article h2::before {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 7px;
+  margin-bottom: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 7'%3E%3Cpath d='M1 4q5-5 11 0t11 0 11 0 11 0 11 0 11 0' fill='none' stroke='%23cb913e' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
 article p { margin-bottom: 1em }
 article > div > a { font-size: 14px; width: fit-content; padding-block: 4px }
 figure { margin: 0 }
@@ -357,13 +444,14 @@ figcaption a { color: inherit; text-decoration: underline }
   .watch aside nav { align-self: end }
   article { grid-template-columns: 1fr 1.45fr }
   .collection .spots:not(.count-1) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .counties .caption { flex-direction: column; gap: 4px }
+  .counties .caption { flex-direction: column; gap: 1px }
+  .counties .crop::after { background: linear-gradient(0deg, #0a2424f0, #081f23a1 34%, transparent 80%) }
   .counties .spot:nth-child(n+4), #east .spot { grid-column: span 6 }
   .counties .spot:nth-child(n+4) .crop, #east .crop { aspect-ratio: 16/9 }
   .banner > div { width: 63% }
 }
 @media (max-width: 740px) {
-  :root { --photo-radius: 8px }
+  :root { --photo-radius: 13px }
   header { min-height: 64px; gap: 8px }
   header nav { font-size: 14px; gap: 16px }
   header .partner { display: none }
@@ -381,7 +469,8 @@ figcaption a { color: inherit; text-decoration: underline }
   h1 span { font-size: 15px }
   .heading .primary { padding: 10px 15px; font-size: 14px; gap: 7px }
   .heading .map { font-size: 14px }
-  .banner { min-height: 264px; border-radius: 10px }
+  .banner { min-height: 264px; border-radius: 17px }
+  .banner > div::before { position: absolute; right: 14px; top: 16px; width: 75px }
   .banner > div { width: 72%; padding: 24px; align-self: flex-end }
   .banner .eyebrow { font-size: 11px }
   .banner h1 { margin: 9px 0; font-size: clamp(32px, 6.5vw, 42px) }
@@ -408,7 +497,13 @@ figcaption a { color: inherit; text-decoration: underline }
   .zone .counties .spot:first-child:nth-last-child(odd) { grid-column: 1 / -1 }
   .zone .counties .crop { aspect-ratio: 4/3 }
   .zone .counties .spot:first-child:nth-last-child(odd) .crop { aspect-ratio: 2/1 }
-  .counties .caption { flex-direction: row; margin-top: 9px; gap: 3px 10px }
+  .counties .caption { padding: 10px 12px; gap: 0 }
+  .counties .caption span { font-size: 12px }
+  .zone .counties .spot:first-child:nth-last-child(odd) .caption {
+    padding: 15px;
+    gap: 5px 12px;
+    flex-direction: row;
+  }
   .caption h3 { font-size: 19px; gap: 8px }
   .caption { margin-top: 12px }
   .caption span { font-size: 13px }

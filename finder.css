@@ -160,3 +160,43 @@
  #finder.noMarkers{grid-template-rows:94px minmax(0,1fr)}
  #finder.noMarkers .mapTip,#finder.noMarkers .leaflet-control-zoom{display:none}
 }
+
+/* The map shares its sky with the homepage. Keep the list on reading paper. */
+#finder {
+  --panel:#fffdf6;
+  --shadow:0 6px 24px #06232724,0 1px 4px #1a3b3414;
+}
+#panel {
+  background:linear-gradient(156deg,#e2f0e9,#f9f6e9 205px,var(--panel) 340px);
+  box-shadow:6px 0 25px #0e354024;
+}
+#panel .sections { background:#22473c0e;border:1px solid #2b5a4b12 }
+#panel .sections a[aria-current] { background:#fffef7;box-shadow:0 2px 7px #0f392c20 }
+#panel :is(.coordinate,.lookup label,select) { background:#fffef99c }
+#panel #gps { background:linear-gradient(138deg,#26715e,#155348);box-shadow:0 3px 7px #1247391a }
+#panel #gps:hover { background:#0f433a }
+#panel #results { background:var(--panel) }
+#panel .peek { box-shadow:0 3px 8px #0e3b2f15 }
+#panel .peek .ic { border:1px solid #fff9;background:#17333285;backdrop-filter:blur(4px) }
+#panel .badge:not(.freeway) { background:#e1eeeb;color:#18564b;border:1px solid #1967601a }
+#panel .entry:hover { background:#eaf3ec }
+#panel .entry:hover>.ic { color:#18564b }
+#panel .officialRoad { background:#dfede5;border:1px solid #21504410 }
+#panel .officialRoad:hover { background:#cde7d9 }
+#atlas .atlasMark.count>span { box-shadow:0 0 0 4px #ffffff2b,0 2px 8px #001e2769 }
+#atlas .leaflet-control-zoom a { font-family:var(--font) }
+@media(min-width:761px){
+  #panel .peek { width:clamp(80px,7.5vw,110px);height:clamp(56px,4.9vw,72px);border-radius:13px }
+  #panel .findTitle { margin-bottom:16px }
+  #panel .words strong { font-size:16px;letter-spacing:.02em }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #panel .peek img { transition:transform .4s ease }
+  #panel .entry:hover img { transform:scale(1.065) }
+}
+html[data-period=night] #finder :is(#overview,.mapTip,.leaflet-control-zoom a) {
+  background:#173845e8;color:#fff6db;border-color:#e0e5ce3d;
+}
+html[data-period=night] #finder #atlas .atlasMark.count:not(.focused,:hover)>span {
+  background:#19464b;border-color:#ffdea6;color:#fffbe8;
+}

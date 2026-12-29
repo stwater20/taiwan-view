@@ -11,7 +11,9 @@ export function finderMap({tr,icon,pick,open,group}){
   credits.addAttribution('<a href="../#about">© Taiwan View</a>')
   map.createPane('night').style.zIndex=410
   function light(){
-    document.documentElement.style.setProperty('--night',taiwanSky().night)
+    const sky=taiwanSky()
+    document.documentElement.dataset.period=sky.period
+    document.documentElement.style.setProperty('--night',sky.night)
   }
   light()
   setInterval(light,60_000)
@@ -20,7 +22,12 @@ export function finderMap({tr,icon,pick,open,group}){
     L.imageOverlay('/assets/'+name+'.webp',bounds,{interactive:false}).addTo(paper)
     L.imageOverlay('/assets/night-'+name+'.webp',bounds,{pane:'night',interactive:false}).addTo(paper)
   }
-  const home=()=>map.fitBounds([[21.8,119.78],[25.42,122.18]],{padding:[10,17],animate:false})
+  const home=()=>{
+    const {y:h}=map.getSize()
+    map.fitBounds([[21.8,119.78],[25.42,122.18]],{
+      paddingTopLeft:[10,17],paddingBottomRight:[10,h>480?76:17],animate:false
+    })
+  }
   home()
   let results=[],mode,point,limit,focused
   function draw(){
