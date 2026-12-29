@@ -20,7 +20,7 @@ const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&l
 const abs = url => new URL(url, site).href
 const icon = name => `<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#${name}"></use></svg>`
 const photo = c => c.photo ? '/' + c.photo.replace(/^\//, '') : `https://i.ytimg.com/vi/${c.id}/mqdefault.jpg`
-const external = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(label)} ${icon('external-link')}</a>`
+const external = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(label)}</a>`
 
 function itemList(items) {
   return {
@@ -78,7 +78,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
   const partnerLink = position => {
     const url = `https://sectools.tw/?utm_source=taiwan-view&utm_medium=referral&utm_campaign=guide_${id}&utm_content=${position}`
     const lead = position === 'nav' ? '' : tr('更多免費工具與小遊戲 · ', 'More free tools and games · ', '無料ツールとミニゲーム · ')
-    return `<a class="partner" href="${escape(url)}" target="_blank" rel="noopener">${lead}SecTools.tw ${icon('external-link')}</a>`
+    return `<a class="partner" href="${escape(url)}" target="_blank" rel="noopener">${lead}SecTools.tw</a>`
   }
   const byCity = Object.fromEntries(Object.keys(cities).map(city => [city, cameras.filter(c => countyKey(c) === city)]))
   const cityName = key => byCity[key][0].city
@@ -144,7 +144,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     <link rel="icon" href="/assets/crest.svg">
     <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/base.css?v=5">
-    <link rel="stylesheet" href="/guide.css?v=6">${video ? `
+    <link rel="stylesheet" href="/guide.css?v=7">${video ? `
     <link rel="stylesheet" href="/station-panel.css?v=11">
     <script type="module" src="/weather-guide.js?v=11"></script>` : ''}
     <script type="application/ld+json">${json}</script>
@@ -167,8 +167,10 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     <footer>
       <p>${tr('直播由各頻道提供，播出時段與畫面可能變動。封面為景點示意照片或頻道縮圖。', 'Streams and schedules may change. Preview images are scenic photos or channel thumbnails.', '配信時間や映像は各チャンネルの都合により変わる場合があります。掲載写真は観光地の参考画像または動画のサムネイルです。')}</p>
       <a href="${home[1]}#about">${tr('關於與資料來源', 'About and credits', 'このサイトについて・出典')} ${icon('arrow-right')}</a>
-      ${partnerLink('footer')}
-      ${support}
+      <div class="guide-links">
+        ${partnerLink('footer')}
+        ${support}
+      </div>
     </footer>
   </body>
   </html>

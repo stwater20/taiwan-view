@@ -7,7 +7,7 @@ import {createRadar} from './radar.js?v=10'
 import {initDaylight} from './daylight.js?v=7'
 import {lang,t} from './language.js?v=5'
 import {createMap} from './geo.js?v=10'
-import {floatingPlayers} from './float.js?v=8'
+import {floatingPlayers} from './float.js?v=9'
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const mobile=()=>matchMedia('(max-width: 800px)').matches
@@ -39,7 +39,7 @@ const place=c=>'<span class="location">'+icon('map-pin')+c.city+' · '+c.distric
 const label=c=>'<span class="name">'+c.name+'</span>'+place(c)
 const cover=(c,lazy=true)=>'<img class="cover" alt="" '+(lazy?'loading="lazy"':'')+' src="'+(c.photo?'/'+c.photo:'https://i.ytimg.com/vi/'+c.id+'/mqdefault.jpg')+'">'
 const heart=c=>'<button class="heart" data-save="'+c.id+'" aria-pressed="'+saved.has(c.id)+'" aria-label="'+t('收藏') + c.name+'">'+icon('heart')+'</button>'
-const ext=c=>'<a href="'+c.source+'" target="_blank" rel="noopener">YouTube '+icon('external-link')+'</a>'
+const ext=c=>'<a href="'+c.source+'" target="_blank" rel="noopener">YouTube</a>'
 const row=c=>'<div class="row'+(c===selection?' active':'')+'" data-id="'+c.id+'"><button class="thumb" data-play="'+c.id+'" aria-label="'+t('播放') + c.name+'">'+cover(c)+live(c)+'</button><button class="caption" data-select="'+c.id+'" title="'+t('在地圖上看') + c.name+'">'+label(c)+'</button>'+heart(c)+'</div>'
 function previewCard(c){
   const short={xiangshan:'Taipei', 'ita-thao-pier':'Sun Moon Lake', 'ogasawara-lookout':'Alishan', 'duoliang-station':'Duoliang', 'shihmen-reservoir':'Shihmen', 'anping-sunset-platform':'Anping'}

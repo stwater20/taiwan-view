@@ -1,7 +1,7 @@
 import {makeFeed,bulletins,category,located} from './road-data.js?v=11'
 import {distance,heading,matches,parsePoint} from './locator.js?v=11'
 import {finderMap} from './finder-map.js?v=11'
-import {createViewer} from './road-viewer.js?v=11'
+import {createViewer} from './road-viewer.js?v=12'
 
 const $=key=>document.querySelector(key), $$=key=>[...document.querySelectorAll(key)]
 const lang=document.documentElement.lang
@@ -23,7 +23,7 @@ const links={
   highways:['https://168.thb.gov.tw/',tr('交通部公路局','Highway Bureau','公路局')],
   reports:['https://www.pbs.gov.tw/pbs-road',tr('警廣原文','PBS Taiwan','警察広播電台')]
 }
-const external=key=>'<a href="'+links[key][0]+'" target="_blank" rel="noopener">'+links[key][1]+icon('external-link')+'</a>'
+const external=key=>'<a href="'+links[key][0]+'" target="_blank" rel="noopener">'+links[key][1]+'</a>'
 const tabs={nearby:['scenic'],traffic:['highways'],reports:['reports','highways']}
 let mode=document.body.dataset.section,point=null,groupIds=null,rows=[],roads=[],limit=40,kind='all',geoRequest=0
 let key='',visibleBulletin='',target=null,searchTimer,scrollOnLoad=false

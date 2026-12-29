@@ -81,7 +81,10 @@ footer {
   color: var(--muted);
 }
 footer p { flex: 1 1 360px; text-wrap: pretty }
-footer a { padding-block: 5px }
+footer a { padding-block: 5px; min-height: 44px }
+.guide-links { display: flex; align-items: center; gap: 12px 20px; max-width: 100% }
+.guide-links .partner { min-width: 0; text-wrap: pretty }
+.guide-links .sponsor { flex: none }
 .trail { flex-wrap: wrap; gap: 2px 6px; color: var(--muted); font-size: 13px }
 .trail svg.ic { width: 14px; height: 14px }
 .trail a { color: inherit; padding-block: 4px }
@@ -368,6 +371,9 @@ figcaption a { color: inherit; text-decoration: underline }
   header .language { padding: 4px 10px; font-size: 13px }
   footer { gap: 10px 24px }
   footer p { flex-basis: 100% }
+  .guide-links { width: 100%; justify-content: space-between; column-gap: 12px; border-top: 1px solid var(--line); padding-top: 12px }
+  .guide-links .partner { font-size: 13px }
+  .guide-links .sponsor { padding-inline: 10px }
   .trail { font-size: 12px; gap: 2px }
   .trail svg.ic { width: 13px }
   .heading { margin: 14px 0 21px; gap: 12px; flex-wrap: wrap }

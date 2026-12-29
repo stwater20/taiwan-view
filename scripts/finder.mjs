@@ -78,7 +78,7 @@ export function buildFinders({prefix,id,lang,og}){
   <link rel="stylesheet" href="/finder.css?v=11">
   <link rel="stylesheet" href="/road-viewer.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/finder.js?v=13"></script>
+  <script type="module" src="/finder.js?v=14"></script>
 </head>
 <body data-section="${mode}">
   ${nav}
@@ -100,7 +100,7 @@ export function buildFinders({prefix,id,lang,og}){
         <div class="lookup"><label>${icon('search')}<input type="search" id="keywords" aria-label="${tr('搜尋','Search','検索')}" autocomplete="off"></label><select id="radius" aria-label="${tr('距離範圍','Radius','検索範囲')}" hidden><option value="0">${tr('不限距離','Any distance','全距離')}</option>${[1,5,10,25,50].map(d=>`<option value="${d}">${d} km</option>`).join('')}</select></div>
         <div id="roadFilters" hidden><select id="route" aria-label="${tr('路線','Road','路線')}"></select><select id="direction" aria-label="${tr('方向','Direction','方向')}"></select></div>
         <div id="categories" hidden></div>
-        <a class="officialRoad" href="https://1968.freeway.gov.tw/roadcctv" rel="noopener" target="_blank">${icon('route')}${tr('國道即時影像','Freeway cameras','高速道路の映像')}<span>${tr('高公局 1968','Freeway 1968','高速公路局 1968')} ${icon('external-link')}</span></a>
+        <a class="officialRoad" href="https://1968.freeway.gov.tw/roadcctv" rel="noopener" target="_blank">${icon('route')}${tr('國道即時影像','Freeway cameras','高速道路の映像')}<span>${tr('高公局 1968','Freeway 1968','高速公路局 1968')}</span></a>
         <div id="summary"><span role="status"></span><button id="clearSearch" hidden>${tr('清除篩選','Clear filters','絞り込み解除')}</button></div>
         <div id="freshness" hidden></div>
       </div>

@@ -22,7 +22,7 @@ export function floatingPlayers({frame,icon,openPlayer,toast}){
     const box=document.createElement('section')
     box.className='floatingPlayer surface'
     box.id='float-'+c.id
-    box.innerHTML='<div class="grab"><span>'+c.name+'</span><a title="'+t('在 YouTube 收看')+'" href="'+c.source+'" target="_blank" rel="noopener">'+icon('external-link')+'</a><button title="'+t('放大直播')+'" aria-label="'+t('放大直播')+'">'+icon('maximize')+'</button><button title="'+t('關閉直播')+'" aria-label="'+t('關閉') + c.name+'">'+icon('x')+'</button></div><div class="stream"></div><div class="provider"><a href="./camera/'+c.slug+'/">'+t('閱讀故事')+' ↗</a>'+c.channel+'</div>'
+    box.innerHTML='<div class="grab"><span>'+c.name+'</span><a title="'+t('在 YouTube 收看')+'" aria-label="'+t('在 YouTube 收看')+'" href="'+c.source+'" target="_blank" rel="noopener">'+icon('play')+'</a><button title="'+t('放大直播')+'" aria-label="'+t('放大直播')+'">'+icon('maximize')+'</button><button title="'+t('關閉直播')+'" aria-label="'+t('關閉') + c.name+'">'+icon('x')+'</button></div><div class="stream"></div><div class="provider"><a href="./camera/'+c.slug+'/">'+t('閱讀故事')+'</a>'+c.channel+'</div>'
     root.append(box)
     const weather=document.createElement('div')
     weather.className='weatherMini'

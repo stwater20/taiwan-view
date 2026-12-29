@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="/movie.css?v=9">
   <link rel="stylesheet" href="/station-panel.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=11"></script>
+  <script type="module" src="/app.js?v=12"></script>
 </head>
 <body class="closed">
   <header>
@@ -49,7 +49,7 @@
       <button data-mode="favorites" aria-pressed="false">收藏</button>
     </nav>
     <div class="tools">
-      <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw <i data-icon="external-link"></i></a>
+      <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw</a>
       <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=support" target="_blank" rel="noopener" aria-label="小額贊助"><i data-icon="heart"></i><span>贊助</span></a>
       <div class="languages"><a class="language" href="/en/" lang="en" hreflang="en">EN</a><a class="language" href="/ja/" lang="ja" hreflang="ja">日本語</a></div>
       <button class="iconBtn" id="about" title="關於島嶼此刻" aria-label="關於島嶼此刻"><i data-icon="info"></i></button>
@@ -78,7 +78,7 @@
           <button data-sky-mode="night">夜晚</button>
         </div>
         <div id="weatherClock">
-          <div class="wxHeader"><span>附近測站觀測</span><a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">中央氣象署 ↗</a></div>
+          <div class="wxHeader"><span>附近測站觀測</span><a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">中央氣象署</a></div>
           <div id="weatherNearby" hidden></div>
           <div id="weatherRows"></div>
           <small id="weatherHint">放大地圖或選擇景點，查看附近的觀測。</small>
@@ -101,7 +101,7 @@
         <button id="chase" class="primary" disabled><i data-icon="play"></i>追雨電影<span id="chaseCount"></span></button>
       </div>
       <div class="radarMeta">
-        <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener">中央氣象署 ↗</a>
+        <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html" target="_blank" rel="noopener">中央氣象署</a>
         <span id="radarStatus" role="status"></span><button id="radarRetry" hidden>重試</button>
       </div>
     </section>
@@ -195,11 +195,11 @@
       <p><a href="https://data.gov.tw/dataset/76629" target="_blank" rel="noopener">中央氣象署雷達整合回波格點資料</a> · 台灣時間，每 10 分鐘一筆。首次開啟雷達約 20 MB。</p>
       <p>照片旁的插畫來自景點附近的測站。點時鐘查看觀測時間。山區、海邊和市區的天氣可能相差很大，實景請看直播。測站停報或資料逾 75 分鐘時，當地插畫會暫時隱藏。 <a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">交通部中央氣象署測站觀測資料</a></p>
       <p>照片為景點示意照或頻道封面，地圖標記是概略位置。畫面、播出時段和嵌入權限由原頻道決定。收藏存放在這台裝置。</p>
-      <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=about" target="_blank" rel="noopener">更多免費工具與小遊戲 · SecTools.tw <i data-icon="external-link"></i></a></p>
+      <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=about" target="_blank" rel="noopener">更多免費工具與小遊戲 · SecTools.tw</a></p>
       <h3>資料與隱私</h3>
       <p>播放與部分縮圖會連線至 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. 街道地圖使用 OpenStreetMap 圖磚。影像著作權屬各頻道。武嶺亭直播由台灣即時影像監視器提供。 <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>
       <p><a href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble 2016</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">內政部數值地形模型</a> · <a href="https://data.gov.tw/dataset/7442">縣市界</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">交通部觀光署</a> · <a href="/assets/photo-credits.json">照片清單</a> · <a href="https://data.gov.tw/license">政府資料開放授權條款</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
-      <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub · 問題回報 <i data-icon="external-link"></i></a>
+      <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub · 問題回報</a>
     </article>
   </dialog>
   <dialog id="picker" class="paper" aria-label="選擇電視牆鏡頭"></dialog>

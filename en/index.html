@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="/movie.css?v=9">
   <link rel="stylesheet" href="/station-panel.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=11"></script>
+  <script type="module" src="/app.js?v=12"></script>
 </head>
 <body class="closed">
   <header>
@@ -49,7 +49,7 @@
       <button data-mode="favorites" aria-pressed="false">Saved</button>
     </nav>
     <div class="tools">
-      <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw <i data-icon="external-link"></i></a>
+      <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw</a>
       <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=support" target="_blank" rel="noopener" aria-label="Support SecTools.tw"><i data-icon="heart"></i><span>Support</span></a>
       <div class="languages"><a class="language" href="/" lang="zh-Hant" hreflang="zh-Hant">中文</a><a class="language" href="/ja/" lang="ja" hreflang="ja">日本語</a></div>
       <button class="iconBtn" id="about" title="About Taiwan View" aria-label="About Taiwan View"><i data-icon="info"></i></button>
@@ -78,7 +78,7 @@
           <button data-sky-mode="night">Night</button>
         </div>
         <div id="weatherClock">
-          <div class="wxHeader"><span>Nearby observations</span><a href="https://www.cwa.gov.tw/V8/E/W/OBS_County.html" target="_blank" rel="noopener">Taiwan CWA ↗</a></div>
+          <div class="wxHeader"><span>Nearby observations</span><a href="https://www.cwa.gov.tw/V8/E/W/OBS_County.html" target="_blank" rel="noopener">Taiwan CWA</a></div>
           <div id="weatherNearby" hidden></div>
           <div id="weatherRows"></div>
           <small id="weatherHint">Zoom in or select a place to see local observations.</small>
@@ -101,7 +101,7 @@
         <button id="chase" class="primary" disabled><i data-icon="play"></i>Follow rain<span id="chaseCount"></span></button>
       </div>
       <div class="radarMeta">
-        <a href="https://www.cwa.gov.tw/V8/E/W/OBS_Radar.html" target="_blank" rel="noopener">CWA ↗</a>
+        <a href="https://www.cwa.gov.tw/V8/E/W/OBS_Radar.html" target="_blank" rel="noopener">CWA</a>
         <span id="radarStatus" role="status"></span><button id="radarRetry" hidden>Retry</button>
       </div>
     </section>
@@ -195,11 +195,11 @@
       <p><a href="https://data.gov.tw/dataset/76629" target="_blank" rel="noopener">CWA radar reflectivity data</a> · Taiwan time, 10-minute intervals. The first radar loop downloads about 20 MB.</p>
       <p>Weather illustrations use nearby stations. Open the clock for observation times. Conditions at the camera can differ, especially in the mountains and near the coast. Reports over 75 minutes old are hidden. <a href="https://www.cwa.gov.tw/V8/E/W/OBS_County.html" target="_blank" rel="noopener">Taiwan Central Weather Administration</a></p>
       <p>Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.</p>
-      <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=about" target="_blank" rel="noopener">More free tools and games · SecTools.tw <i data-icon="external-link"></i></a></p>
+      <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=about" target="_blank" rel="noopener">More free tools and games · SecTools.tw</a></p>
       <h3>Sources and privacy</h3>
       <p>Live streams and some thumbnails connect to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. Street maps load OpenStreetMap tiles. Videos belong to their channels. The Wuling Pass feed is provided by 台灣即時影像監視器. <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>
       <p><a href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble 2016</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> (NOAA ETOPO1, USGS) · <a href="https://data.gov.tw/dataset/35430">Taiwan elevation data</a> · <a href="https://data.gov.tw/dataset/7442">County boundaries</a> · <a href="https://github.com/OsmHackTW/terrain-rgb">OsmHackTW</a> · <a href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a> · <a href="https://data.gov.tw/dataset/7777">Taiwan Tourism Administration</a> · <a href="/assets/photo-credits.json">Photo credits</a> · <a href="https://data.gov.tw/license">Open Government Data License</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Skyline_sunset_2017.jpg">george17168 (CC0)</a></p>
-      <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub · Report an issue <i data-icon="external-link"></i></a>
+      <a class="repo" href="https://github.com/stwater20/taiwan-view" target="_blank" rel="noopener">GitHub · Report an issue</a>
     </article>
   </dialog>
   <dialog id="picker" class="paper" aria-label="Select a webcam"></dialog>

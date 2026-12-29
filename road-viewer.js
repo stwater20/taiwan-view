@@ -58,7 +58,7 @@ export function createViewer({tr, icon, focus}) {
       a.target = '_blank'
       a.rel = 'noopener noreferrer'
     }
-    a.append(symbol(story ? 'arrow-right' : 'external-link'))
+    if (story) a.append(symbol('arrow-right'))
     return a
   }
 
