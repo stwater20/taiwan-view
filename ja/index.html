@@ -45,13 +45,17 @@
   <link rel="stylesheet" href="/map-art.css?v=2">
   <link rel="stylesheet" href="/explore.css?v=1">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=20"></script>
+  <link rel="stylesheet" href="/passport.css?v=1">
+  <link rel="stylesheet" href="/postcard.css?v=1">
+  <link rel="stylesheet" href="/journal.css?v=1">
+  <script type="module" src="/app.js?v=21"></script>
 </head>
 <body class="closed island" id="top">
   <header>
     <h1 class="masthead"><a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><span><strong>Taiwan View</strong><small>台湾のライブカメラ</small></span></a></h1>
     <nav aria-label="メインメニュー">
-      <button data-mode="map" aria-pressed="true">風景地図</button>
+      <button data-mode="map" aria-pressed="true">地図</button>
+      <button id="openNow" aria-haspopup="dialog">いま</button>
       <a class="journeyLink" href="#journeys">テーマ<i data-icon="chevron-down"></i></a>
       <a href="./nearby/" data-find="nearby">周辺</a>
       <a href="./traffic/" data-find="traffic">道路情報</a>
@@ -60,6 +64,7 @@
       <button data-mode="favorites" aria-pressed="false">保存</button>
     </nav>
     <div class="tools">
+      <button class="bookBtn" data-book aria-haspopup="dialog" title="旅のパスポート"><span data-stamps>0 / 22</span></button>
       <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw</a>
       <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=support" target="_blank" rel="noopener" aria-label="運営を応援"><i data-icon="heart"></i><span>応援</span></a>
       <div class="languages"><a class="language" href="/" lang="zh-Hant" hreflang="zh-Hant">中文</a><a class="language" href="/en/" lang="en" hreflang="en">EN</a></div>
@@ -299,6 +304,7 @@
   </section>
       <div class="journeyFoot">
         <span>写真はイメージです。現在の様子はライブ映像でご確認ください。</span>
+        <a href="/ja/trailer/">20秒ムービー</a>
         <a href="/ja/#about">出典</a>
         <a href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=journeys_ja" rel="noopener" target="_blank">SecTools.tw</a>
         <a href="#top">地図へ <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-up"></use></svg></a>
@@ -329,7 +335,8 @@
       <p>「レーダー」で直近30分を再生できます。矢印は観測間の動きの推定で、予報ではありません。「雨を追う」は最新のエコーから約10 km以内のカメラを、動きが分かる場合はその方向へ巡ります。「雨」で付近の観測所が降雨を報告した場所に絞れます。</p>
       <p><a href="https://data.gov.tw/dataset/76629" target="_blank" rel="noopener">台湾中央気象署の合成レーダー格子データ</a> · 台湾時間、10分間隔。初回の通信量は約20 MBです。</p>
       <p>写真のそばの天気は付近の観測所の情報です。時計から観測時刻を確認できます。山間部や海沿いではカメラの場所と天候が異なることがあります。75 分を過ぎた観測値は表示しません。 <a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">台湾中央気象署の観測データ</a></p>
-      <p>写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りはこの端末に保存されます。</p>
+      <p>写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りとスタンプはこのブラウザにのみ保存されます。</p>
+      <p><a href="./trailer/">三仙台から阿里山へ、20秒の映像を見る</a></p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_ja&amp;utm_content=about" target="_blank" rel="noopener">無料ツールとゲーム · SecTools.tw</a></p>
       <h3>出典とプライバシー</h3>
       <p>再生と一部の画像は次のサービスを利用します。 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. 道路地図は OpenStreetMap のタイルを読み込みます。映像の著作権は各チャンネルに帰属します。武嶺の映像提供は台灣即時影像監視器です。 <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>

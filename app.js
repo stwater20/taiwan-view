@@ -1,3 +1,7 @@
+import {visit,book,bindStamps,postcard,journalIcon as glyph,cardLabel,duoLabel,say} from './keepsakes.js?v=1'
+import {createWall} from './view-wall.js?v=1'
+import {readPair,matchPair} from './pair.js?v=1'
+import {installNow} from './now.js?v=1'
 import {stationPanel} from './station-panel.js?v=11'
 import {weatherOverview,watchWeather} from './weather.js?v=16'
 import {observe} from './weather-source.js?v=8'
@@ -282,22 +286,24 @@ function collapse(closed){
   $('#collapse').setAttribute('aria-label',$('#collapse').title)
   map.resize()
 }
-function switchMode(next){
+const screenWall=createWall({wall,cams,slots,store,showPicker,icon,cover,live,play,frame,heart,ext})
+function switchMode(next,pair,received=false){
   floats.closeAll()
   if(next==='wall'&&location.hash==='#journeys')history.replaceState(null,'',location.pathname+location.search)
   if(next==='wall'&&radar.enabled)toggleRadar(false)
-  if(mode==='wall')wall.replaceChildren()
+  if(mode==='wall')screenWall.close()
   mode=next
   $$('nav button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
   wall.hidden=mode!=='wall'
   document.body.classList.toggle('watch',!wall.hidden)
   for(const el of $('main').children)if(el!==wall)el.inert=!wall.hidden
-  if(!wall.hidden){renderWall();return}
+  if(!wall.hidden){screenWall.open(pair,received);window.scrollTo({top:0,behavior:'instant'});return}
   city='';topic='全部';query.value='';selection=null
   collapse(mode==='map');expand(mode==='favorites')
   refresh(weather.kind||(mode==='favorites'&&saved.size)?'bounds':'reset')
 }
 function frame(c,mute=false){
+  visit(c)
   const q=new URLSearchParams({autoplay:'1',playsinline:'1',rel:'0',origin:location.origin,hl:lang==='zh-Hant'?'zh-TW':lang,mute:mute?'1':'0'})
   return '<iframe title="'+c.name+' YouTube Live" src="https://www.youtube-nocookie.com/embed/'+c.id+'?'+q+'" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
 }
@@ -322,6 +328,15 @@ function openPlayer(c,fromURL=false){
   near.href='./nearby/?center='+c.slug
   near.textContent=lang==='en'?'Nearby':lang==='ja'?'周辺のカメラ':'附近鏡頭'
   player.querySelector('.foot a').after(near)
+  if(!c.maintenance){
+    const tools=document.createElement('div')
+    tools.className='travelTools'
+    tools.innerHTML='<button data-duo>'+glyph('pair')+duoLabel+'</button><button data-make>'+glyph('card')+cardLabel+'</button><button class="bookBtn" data-book>'+glyph('book')+'<span data-stamps></span></button>'
+    player.querySelector('.foot').before(tools)
+    tools.querySelector('[data-make]').onclick=()=>postcard([c])
+    tools.querySelector('[data-duo]').onclick=()=>{player.close();compare(matchPair(cams,c))}
+    updateBook()
+  }
   if(!player.open)player.showModal()
 }
 player.addEventListener('close',()=>{
@@ -353,15 +368,7 @@ async function share(button){
     setTimeout(()=>{button.innerHTML=icon('share-2');button.title=t('複製分享連結')},1700)
   }catch{window.prompt(t('複製此直播網址'),url)}
 }
-function tile(i){
-  const c=slots[i]
-  return '<div class="frame"><button class="tileCover" data-start="'+i+'" aria-label="'+t('在電視牆播放') + c.name+'">'+cover(c,false)+live(c)+play+'</button></div><div class="details"><div class="caption"><span class="name">'+c.name+'</span><span class="source">'+c.channel+'</span></div>'+heart(c)+'<button data-swap="'+i+'" title="'+t('更換鏡頭')+'" aria-label="'+t('更換鏡頭')+' '+(i+1)+'" class="change">'+icon('refresh-cw')+'<span>'+t('更換')+'</span></button>'+ext(c)+'</div>'
-}
-function renderWall(){
-  wall.innerHTML='<div class="walltop"><div><h2>'+t('電視牆')+'</h2><p>'+t('點選畫面開始直播，各路預設靜音。')+'</p></div><button id="wallStop" class="change" disabled>'+t('全部停止')+'</button></div><div class="tiles">'+slots.map((_,i)=>'<section class="tile surface">'+tile(i)+'</section>').join('')+'</div>'
-  $('#wallStop').onclick=renderWall
-}
-function showPicker(items,index){
+function showPicker(items,index,replace){
   const isWall=Number.isInteger(index)
   picker.innerHTML='<div class="titleBar"><h2>'+(isWall?t('更換鏡頭')+' '+(index+1):t('附近的鏡頭'))+'</h2>'+close+'</div><div class="searchBox">'+icon('search')+'<input type="search" aria-label="' +t('搜尋鏡頭')+'" placeholder="' +t('搜尋地點或頻道')+'"></div><div class="pickerList"></div>'
   const field=$('#picker input'),choices=$('.pickerList')
@@ -376,12 +383,7 @@ function showPicker(items,index){
     const c=byId(b.dataset.pick)
     picker.close()
     if(!isWall){select(c);return}
-    const prev=slots.indexOf(c)
-    if(prev===index)return
-    if(prev>=0){slots[prev]=slots[index];$$('.tile')[prev].innerHTML=tile(prev)}
-    slots[index]=c;store('slots',slots.map(c=>c.slug))
-    $$('.tile')[index].innerHTML=tile(index)
-    $('#wallStop').disabled=!$('#wall iframe')
+    replace(index,c)
   }
   picker.showModal()
 }
@@ -414,6 +416,10 @@ document.addEventListener('click',e=>{
   const d=b.dataset
   const preview=byId(b.closest('.floatingView[data-preview]')?.dataset.preview)
   if(preview){featureSpot(preview);floats.launch(preview,b)}
+  else if('book' in d)book(catalog)
+  else if(d.mode==='wall'){
+    if(mode!=='wall')switchMode('wall',load('slots',[]).length?null:matchPair(cams))
+  }
   else if(d.mode){switchMode(d.mode);if(d.mode==='map')$('#home').click()}
   else if(d.save)save(byId(d.save))
   else if(d.play)openPlayer(byId(d.play))
@@ -429,10 +435,6 @@ document.addEventListener('click',e=>{
   else if('about' in d||b.id==='about')$('#info').showModal()
   else if('share' in d)share(b)
   else if(d.step)step(+d.step)
-  else if('start' in d){
-    b.parentElement.innerHTML=frame(slots[+d.start],true)
-    $('#wallStop').disabled=false
-  }else if('swap' in d)showPicker(cams,+d.swap)
 })
 $('#showList').onclick=()=>{if(mode==='favorites')switchMode('map');collapse(false);if(mobile())expand(true);else query.focus()}
 $('#closeList').onclick=()=>{collapse(true);expand(false)}
@@ -458,7 +460,7 @@ query.onkeydown=e=>{if(e.key==='Enter'&&results.length){query.blur();select(resu
 list.addEventListener('mouseover',e=>map.hover(e.target.closest('.row')?.dataset.id))
 list.addEventListener('mouseleave',()=>map.hover())
 document.addEventListener('keydown',e=>{
-  if(player.open&&['ArrowLeft','ArrowRight'].includes(e.key)){step(e.key==='ArrowLeft'?-1:1);return}
+  if(player.open&&!$('dialog[open]:not(#player)')&&['ArrowLeft','ArrowRight'].includes(e.key)){step(e.key==='ArrowLeft'?-1:1);return}
   if($('dialog[open]')||mode==='wall')return
   if(e.key==='Escape'){menu('filter',false);menu('layers',false);collapse(true);expand(false);select(null)}
   if(e.key==='/'&&document.activeElement!==query){e.preventDefault();window.scrollTo(0,0);collapse(false);if(mobile())expand(true);query.focus()}
@@ -603,6 +605,23 @@ function followLink(){
     return
   }
   pendingLink=null
+  if(params.has('pair')){
+    const pair=readPair(cams,params.get('pair'))
+    if(pair){compare(pair,params.get('via')==='share');return}
+    const url=new URL(location.href)
+    url.searchParams.delete('pair')
+    history.replaceState(null,'',url)
+    toast(say('這組雙景目前無法播放，請重新選擇。','This pair is unavailable. Choose two other views.','この組み合わせは視聴できません。ほかの映像をお選びください。'))
+    return
+  }
+  if(['now','passport'].includes(params.get('mode'))){
+    const url=new URL(location.href)
+    url.searchParams.delete('mode')
+    history.replaceState(null,'',url)
+    if(params.get('mode')==='now')$('#openNow').click()
+    else book(catalog)
+    return
+  }
   const slug=params.get('film')
   if(slug){launchFilm(cams.find(c=>c.slug===slug),params.get('theme'));return}
   if(['favorites','wall'].includes(params.get('mode'))){switchMode(params.get('mode'));return}
@@ -616,6 +635,18 @@ function playResults(){
   launchFilm(spotlight)
 }
 $('#cinema').onclick=$('#listFilm').onclick=playResults
+function compare(pair,received=false){
+  if(pair?.length!==2)return
+  pendingLink=null
+  switchMode('wall',pair,received)
+}
+const updateBook=bindStamps()
+$('.tools .bookBtn').insertAdjacentHTML('afterbegin',glyph('book'))
+installNow({cams,icon,cover,compare,play(c){
+  if(mode==='wall')switchMode('map')
+  if(weather.kind&&!results.includes(c)){setWeather('');filter()}
+  openPlayer(c)
+}})
 installJourneys({cams,icon,heart,frame})
 let pendingLink=new URLSearchParams(location.search)
 const requestedWeather=pendingLink.get('theme')==='rain'?'rain':pendingLink.get('weather')

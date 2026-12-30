@@ -45,21 +45,26 @@
   <link rel="stylesheet" href="/map-art.css?v=2">
   <link rel="stylesheet" href="/explore.css?v=1">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=20"></script>
+  <link rel="stylesheet" href="/passport.css?v=1">
+  <link rel="stylesheet" href="/postcard.css?v=1">
+  <link rel="stylesheet" href="/journal.css?v=1">
+  <script type="module" src="/app.js?v=21"></script>
 </head>
 <body class="closed island" id="top">
   <header>
     <h1 class="masthead"><a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><span><strong>{{島嶼此刻|Taiwan View|Taiwan View}}</strong><small>{{台灣即時影像地圖|Taiwan live webcams|台湾のライブカメラ}}</small></span></a></h1>
     <nav aria-label="{{主要功能|Main navigation|メインメニュー}}">
-      <button data-mode="map" aria-pressed="true">{{風景地圖|Live map|風景地図}}</button>
+      <button data-mode="map" aria-pressed="true">{{地圖|Map|地図}}</button>
+      <button id="openNow" aria-haspopup="dialog">{{此刻推薦|Now|いま}}</button>
       <a class="journeyLink" href="#journeys">{{主題旅行|Themes|テーマ}}<i data-icon="chevron-down"></i></a>
-      <a href="./nearby/" data-find="nearby">{{附近鏡頭|Nearby|周辺}}</a>
-      <a href="./traffic/" data-find="traffic">{{即時路況|Traffic|道路情報}}</a>
+      <a href="./nearby/" data-find="nearby">{{附近<span class="navLong">鏡頭</span>|Nearby|周辺}}</a>
+      <a href="./traffic/" data-find="traffic">{{<span class="navLong">即時</span>路況|Traffic|道路情報}}</a>
       <a class="storiesLink" href="./places/">{{景點故事|Stories|旅の物語}}</a>
-      <button data-mode="wall" aria-pressed="false">{{電視牆|Wall|同時視聴}}</button>
+      <button data-mode="wall" aria-pressed="false">{{雙景<span class="navLong">・電視牆</span>|Wall|同時視聴}}</button>
       <button data-mode="favorites" aria-pressed="false">{{收藏|Saved|保存}}</button>
     </nav>
     <div class="tools">
+      <button class="bookBtn" data-book aria-haspopup="dialog" title="{{探索護照|Passport|旅のパスポート}}"><span data-stamps>0 / 22</span></button>
       <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_{{zh|en|ja}}&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw</a>
       <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_{{zh|en|ja}}&amp;utm_content=support" target="_blank" rel="noopener" aria-label="{{小額贊助|Support SecTools.tw|運営を応援}}"><i data-icon="heart"></i><span>{{贊助|Support|応援}}</span></a>
       <div class="languages">%%LANG%%</div>
@@ -211,7 +216,8 @@
       <p>{{點「雷達」看最近半小時的回波，拖曳時間軸逐張比較。箭頭是相鄰兩次觀測推估的移動方向，不代表預報。追雨電影依最新回波挑選約 10 公里內的鏡頭，能判斷方向的地區會順著回波移動巡遊。回波不一定落成雨，選「下雨」還可限定測站已回報有雨的景點。|Choose Radar to replay the last half hour. Arrows estimate motion between scans and do not forecast rain. Follow rain visits webcams within about 10 km of recent echoes, in their direction of motion where detectable. Choose Rain to also require rain at a nearby station.|「レーダー」で直近30分を再生できます。矢印は観測間の動きの推定で、予報ではありません。「雨を追う」は最新のエコーから約10 km以内のカメラを、動きが分かる場合はその方向へ巡ります。「雨」で付近の観測所が降雨を報告した場所に絞れます。}}</p>
       <p><a href="https://data.gov.tw/dataset/76629" target="_blank" rel="noopener">{{中央氣象署雷達整合回波格點資料|CWA radar reflectivity data|台湾中央気象署の合成レーダー格子データ}}</a> · {{台灣時間，每 10 分鐘一筆。首次開啟雷達約 20 MB。|Taiwan time, 10-minute intervals. The first radar loop downloads about 20 MB.|台湾時間、10分間隔。初回の通信量は約20 MBです。}}</p>
       <p>{{照片旁的插畫來自景點附近的測站。點時鐘查看觀測時間。山區、海邊和市區的天氣可能相差很大，實景請看直播。測站停報或資料逾 75 分鐘時，當地插畫會暫時隱藏。|Weather illustrations use nearby stations. Open the clock for observation times. Conditions at the camera can differ, especially in the mountains and near the coast. Reports over 75 minutes old are hidden.|写真のそばの天気は付近の観測所の情報です。時計から観測時刻を確認できます。山間部や海沿いではカメラの場所と天候が異なることがあります。75 分を過ぎた観測値は表示しません。}} <a href="https://www.cwa.gov.tw/V8/{{C|E|C}}/W/OBS_County.html" target="_blank" rel="noopener">{{交通部中央氣象署測站觀測資料|Taiwan Central Weather Administration|台湾中央気象署の観測データ}}</a></p>
-      <p>{{照片為景點示意照或頻道封面，地圖標記是概略位置。畫面、播出時段和嵌入權限由原頻道決定。收藏存放在這台裝置。|Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.|写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りはこの端末に保存されます。}}</p>
+      <p>{{照片為景點示意照或頻道封面，地圖標記是概略位置。畫面、播出時段和嵌入權限由原頻道決定。收藏與探索護照郵戳只存在此瀏覽器。|Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites and passport stamps stay in this browser.|写真はイメージまたはチャンネルのサムネイルです。地図上の位置は目安です。配信時間や埋め込みの可否は各チャンネルが決めています。お気に入りとスタンプはこのブラウザにのみ保存されます。}}</p>
+      <p><a href="./trailer/">{{看 20 秒短片，從三仙台到阿里山|Watch the 20-second film from Sanxiantai to Alishan|三仙台から阿里山へ、20秒の映像を見る}}</a></p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_{{zh|en|ja}}&amp;utm_content=about" target="_blank" rel="noopener">{{更多免費工具與小遊戲|More free tools and games|無料ツールとゲーム}} · SecTools.tw</a></p>
       <h3>{{資料與隱私|Sources and privacy|出典とプライバシー}}</h3>
       <p>{{播放與部分縮圖會連線至|Live streams and some thumbnails connect to|再生と一部の画像は次のサービスを利用します。}} <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. {{街道地圖使用 OpenStreetMap 圖磚。影像著作權屬各頻道。武嶺亭直播由台灣即時影像監視器提供。|Street maps load OpenStreetMap tiles. Videos belong to their channels. The Wuling Pass feed is provided by 台灣即時影像監視器.|道路地図は OpenStreetMap のタイルを読み込みます。映像の著作権は各チャンネルに帰属します。武嶺の映像提供は台灣即時影像監視器です。}} <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>

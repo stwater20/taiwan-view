@@ -96,3 +96,18 @@ python3 -m http.server 8000
   - Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.
   - United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
 - 使用 Leaflet、Three.js、Lucide、Work Sans 與 Noto Serif TC 字型子集。授權文件收錄於 [vendor](vendor)。
+
+## 此刻推薦、雙景與旅行紀念
+
+- [此刻推薦](https://taiwan-view.sectools.tw/?mode=now)開啟後，依台灣時間、各地日出日落估時、中央氣象署附近測站與可用鏡頭挑選最多三景。關閉後停止額外的觀測訂閱。過期或缺少觀測時改用時段和地景。
+- [雙景同看](https://taiwan-view.sectools.tw/?pair=sanxiantai,ogasawara-lookout)以兩個永久景點代號組成。打開連結後按「一起播放」，或單獨開播。若有停播或維修，不會換成其他地方冒充。原有四格電視牆存放在本機，雙景分享不會覆寫。分享網址不含個人定位、搜尋和收藏。
+- 在播放器、雙景、推薦或景點頁開啟「做明信片」。插畫在裝置上繪成 1080 × 1920 PNG，依製作時的台灣時間與可用測站觀測調整，不擷取直播影像。可直接存圖，裝置支援時亦可分享檔案。連結開啟後是當時可用的直播，不是回放。
+- [探索護照](https://taiwan-view.sectools.tw/?mode=passport)按縣市收集郵戳。地圖上啟動播放器或在景點頁按「護照蓋章」即可收集，並非實地到訪或成功播放的證明。只在瀏覽器儲存縣市和首次蓋章的台灣日期，可單獨清除。沒有可用鏡頭的縣市會標示暫停。
+- 新功能沿用主機現有分析介面，沒有新增追蹤代碼。僅由分享按鈕產生的雙景連結帶有 via=share，與站內切換分開。未載入分析介面時不傳送事件。
+- 建置後執行 `node scripts/test_picks.mjs`、`node scripts/test-pair.mjs` 和 `node scripts/test-pages.mjs`，分別驗證挑選規則、分享網址及全站靜態連結。
+
+## 20 秒短片
+
+[繁體中文](https://taiwan-view.sectools.tw/trailer/) · [English](https://taiwan-view.sectools.tw/en/trailer/) · [日本語](https://taiwan-view.sectools.tw/ja/trailer/)
+
+原創三仙台與台北插畫搭配站內操作示範。示範畫面以 2027 年元旦清晨為情境，使用站內景點示意照，非當日實況。攝影、地圖與地形資料來源同上。影片檔和字幕僅由短片頁引用，不隨地圖下載。

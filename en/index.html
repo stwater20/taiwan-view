@@ -45,13 +45,17 @@
   <link rel="stylesheet" href="/map-art.css?v=2">
   <link rel="stylesheet" href="/explore.css?v=1">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=20"></script>
+  <link rel="stylesheet" href="/passport.css?v=1">
+  <link rel="stylesheet" href="/postcard.css?v=1">
+  <link rel="stylesheet" href="/journal.css?v=1">
+  <script type="module" src="/app.js?v=21"></script>
 </head>
 <body class="closed island" id="top">
   <header>
     <h1 class="masthead"><a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><span><strong>Taiwan View</strong><small>Taiwan live webcams</small></span></a></h1>
     <nav aria-label="Main navigation">
-      <button data-mode="map" aria-pressed="true">Live map</button>
+      <button data-mode="map" aria-pressed="true">Map</button>
+      <button id="openNow" aria-haspopup="dialog">Now</button>
       <a class="journeyLink" href="#journeys">Themes<i data-icon="chevron-down"></i></a>
       <a href="./nearby/" data-find="nearby">Nearby</a>
       <a href="./traffic/" data-find="traffic">Traffic</a>
@@ -60,6 +64,7 @@
       <button data-mode="favorites" aria-pressed="false">Saved</button>
     </nav>
     <div class="tools">
+      <button class="bookBtn" data-book aria-haspopup="dialog" title="Passport"><span data-stamps>0 / 22</span></button>
       <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw</a>
       <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=support" target="_blank" rel="noopener" aria-label="Support SecTools.tw"><i data-icon="heart"></i><span>Support</span></a>
       <div class="languages"><a class="language" href="/" lang="zh-Hant" hreflang="zh-Hant">中文</a><a class="language" href="/ja/" lang="ja" hreflang="ja">日本語</a></div>
@@ -299,6 +304,7 @@
   </section>
       <div class="journeyFoot">
         <span>Scenic photos are illustrative. Open a stream for current views.</span>
+        <a href="/en/trailer/">20-second film</a>
         <a href="/en/#about">Credits</a>
         <a href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=journeys_en" rel="noopener" target="_blank">SecTools.tw</a>
         <a href="#top">Map <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-up"></use></svg></a>
@@ -329,7 +335,8 @@
       <p>Choose Radar to replay the last half hour. Arrows estimate motion between scans and do not forecast rain. Follow rain visits webcams within about 10 km of recent echoes, in their direction of motion where detectable. Choose Rain to also require rain at a nearby station.</p>
       <p><a href="https://data.gov.tw/dataset/76629" target="_blank" rel="noopener">CWA radar reflectivity data</a> · Taiwan time, 10-minute intervals. The first radar loop downloads about 20 MB.</p>
       <p>Weather illustrations use nearby stations. Open the clock for observation times. Conditions at the camera can differ, especially in the mountains and near the coast. Reports over 75 minutes old are hidden. <a href="https://www.cwa.gov.tw/V8/E/W/OBS_County.html" target="_blank" rel="noopener">Taiwan Central Weather Administration</a></p>
-      <p>Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites stay on this device.</p>
+      <p>Previews show scenic photos or channel thumbnails. Locations are approximate. Each channel controls its live feed, availability and embedding settings. Favorites and passport stamps stay in this browser.</p>
+      <p><a href="./trailer/">Watch the 20-second film from Sanxiantai to Alishan</a></p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_en&amp;utm_content=about" target="_blank" rel="noopener">More free tools and games · SecTools.tw</a></p>
       <h3>Sources and privacy</h3>
       <p>Live streams and some thumbnails connect to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. Street maps load OpenStreetMap tiles. Videos belong to their channels. The Wuling Pass feed is provided by 台灣即時影像監視器. <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>

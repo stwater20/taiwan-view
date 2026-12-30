@@ -1,0 +1,123 @@
+/* Shared field notes on the live atlas and permanent place pages. */
+.travelTools,.bookBtn,.nowTools,.nowMast,.nowFoot,.nowTools a,.travelTools a,.wallLayouts,.wallControls,.pairFoot,.pairTools,.duoSky,.pairChoices{display:flex;align-items:center;gap:8px}
+.travelTools{justify-content:space-evenly;border-block:1px solid var(--line);flex-wrap:wrap;padding:3px 8px;gap:0}
+.travelTools :is(a,button){color:var(--blue);font-size:14px;white-space:nowrap;min-height:41px;line-height:1.25;font-weight:600;gap:6px}
+.travelTools :is(a,button):hover,.nowTools :is(a,button):hover,.pairTools button:not(.primary):hover{text-decoration:underline;text-underline-offset:4px}
+#player .travelTools+.foot{border-top:0}
+.bookBtn{gap:5px;font-size:13px;font-weight:600;min-height:38px;color:var(--blue)}
+.bookBtn svg.ic{width:21px;height:21px;transform:rotate(-9deg)}
+[data-stamps]{font-variant-numeric:tabular-nums}
+header .bookBtn:hover svg{transform:rotate(1deg)}
+@media(min-width:801px) and (max-width:1520px){.island header nav{gap:clamp(10px,1.55vw,24px)}.island header .tools{gap:10px}}
+@media(min-width:801px) and (max-width:1100px){.island header .storiesLink,.island header .tools .iconBtn{display:none}.island header nav{gap:1.25vw}.island header .bookBtn [data-stamps]{display:none}}
+@media(max-width:480px){.island header .tools .iconBtn,.island header .sponsor span{display:none}.island header .tools{gap:9px}.island header .bookBtn{gap:2px;font-size:12px}}
+@media(max-width:390px){.island header .tools{gap:6px}.island header .language{font-size:12px}.island header nav>*{font-size:12px}}
+@media(max-width:358px){.island header .bookBtn [data-stamps]{display:none}.island header{padding-inline:10px;gap:6px}.island header .languages{gap:6px}}
+@media(max-width:620px){
+ .travelTools{padding:2px 0;justify-content:space-around}
+ .travelTools :is(a,button){font-size:13px;gap:4px}
+ .travelTools svg.ic{width:16px;height:16px}
+}
+@media(max-width:410px){
+ :is(html:lang(en),html:lang(ja)) .travelTools :is(a,button){flex-direction:column;padding:7px 0;font-size:12px}
+}
+
+/* The current edition uses three scenes and stays in the atlas. */
+#nowPanel{width:min(1000px,94vw);padding:clamp(18px,2.6vw,34px);background:var(--paper);color:var(--ink)}
+.nowMast,.nowTools,.nowFoot,.pairFoot,.duoSky{justify-content:space-between}
+.nowMast{margin-bottom:20px;align-items:flex-start}
+.nowMast small{color:#915526;font-size:12px;font-weight:650;letter-spacing:.18em}
+.nowMast h2{font:700 clamp(27px,3vw,38px)/1.35 var(--serif);letter-spacing:.04em;margin-top:4px}
+.nowMast button{border:1px solid var(--line)}
+.nowList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.8vw,26px)}
+.nowScene{min-width:0;display:flex;flex-direction:column}
+.nowPlay{width:100%;flex:1;align-items:stretch;text-align:left;white-space:normal;flex-direction:column;justify-content:flex-start;gap:16px}
+.nowPhoto{isolation:isolate;display:block;position:relative;aspect-ratio:1.54;border-radius:14px;overflow:hidden;background:#1d443c}
+.nowPhoto i{position:absolute;bottom:10px;right:10px;width:36px;height:36px;display:grid;place-items:center;background:#092f38a1;border:1px solid #ffffffb5;border-radius:50%;color:#fff}
+.nowPhoto .ic{width:15px;height:15px;fill:currentColor}
+.nowPhoto .cover{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
+.nowPlay:hover i{background:var(--blue)}
+.nowText{display:grid;min-width:0;gap:4px}
+.nowText small,.nowFoot p{font-size:13px;font-weight:500;color:var(--muted)}
+.nowText strong{font:700 clamp(19px,2vw,25px)/1.35 var(--serif);text-wrap:balance}
+.nowText>span{display:flex;align-items:center;gap:6px;font-size:14px;color:#905329}
+.nowText .ic,.nowTools .ic{width:16px;height:16px}
+.nowTools{border-top:1px solid var(--line);margin-top:15px;flex-wrap:wrap;gap:0 6px}
+.nowTools :is(a,button){min-height:44px;color:var(--blue);font-size:13px;font-weight:550;gap:4px}
+.nowFoot{margin-top:12px;padding-top:18px;border-top:1px solid var(--line)}
+.nowFoot p{max-width:65%}
+.nowFoot button,.pairTools button,.wallControls button{min-height:42px;border-radius:28px;padding-inline:18px}
+@media(max-width:740px){
+ #nowPanel{max-width:480px}
+ .nowList{grid-template-columns:1fr;gap:11px}
+ .nowMast{margin-bottom:15px}
+ .nowMast small{font-size:11px}
+ .nowPlay{flex-direction:row;align-items:center;gap:13px}
+ .nowScene{border-bottom:1px solid var(--line)}
+ .nowTools{border-top:none;margin:0}
+ .nowPhoto{width:37%;flex:none;aspect-ratio:1.42;border-radius:11px}
+ .nowPhoto i{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:31px;height:31px}
+ .nowText{flex:1;gap:3px}
+ .nowText small{font-size:12px}
+ .nowText strong{font-size:18px}
+ .nowText>span{font-size:13px}
+ .nowFoot{padding-top:0;border:none}
+ .nowFoot button{padding-inline:13px;font-size:13px}
+ .nowFoot p{font-size:12px}
+}
+
+/* Dual views can be shared without replacing the personal four-camera wall. */
+#wall.isDuo{background:var(--paper);padding-top:clamp(20px,6vh,78px)}
+#wall.isDuo :is(.walltop,.tiles,.pairFoot,.wallStatus){max-width:1350px;margin-inline:auto}
+#wall .walltop{gap:8px;flex-wrap:wrap}
+.wallLayouts{background:#e6ece2;padding:4px;border-radius:30px;gap:0}
+.wallLayouts button{min-height:38px;padding:6px 16px;border-radius:24px;font-size:14px}
+.wallLayouts button[aria-pressed=true]{background:#fffef9;box-shadow:0 1px 4px #18373323;color:#195545}
+#wall .tile{background:var(--panel);align-self:start}
+#wall .tile a.name{color:var(--ink);display:block;font:700 clamp(17px,1.5vw,23px)/1.45 var(--serif);overflow:hidden;text-overflow:ellipsis}
+#wall .tile a.name:hover{text-decoration:underline}
+.duoSky{margin:0 16px;border-top:1px solid var(--line);min-height:46px;gap:4px}
+.duoSky .weatherLine{margin:0;display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+.duoSky svg{width:24px;height:24px}
+.pairFoot{margin-top:26px;flex-wrap:wrap;gap:14px 6px}
+.pairChoices{gap:5px;flex-wrap:wrap}
+.pairChoices button{border:1px solid var(--line);border-radius:30px;font-size:14px;min-height:40px;padding:6px 14px}
+.pairChoices button[aria-pressed=true]{background:#e4eee5;color:#165948;border-color:#458877}
+.pairTools{margin-left:auto}
+.wallStatus{font-size:13px;color:var(--muted);text-align:right;margin-top:10px}
+@media(max-width:800px){
+ #wall.isDuo,#wall{padding:10px var(--edge) 30px}
+ #wall .walltop{margin-bottom:10px}
+ .wallControls button,.wallLayouts button{padding:4px 10px;font-size:13px;min-height:36px;gap:4px}
+ .wallLayouts .ic{display:none}
+ .wallLayouts{padding:2px}
+ .wallControls{gap:6px}
+ .wallControls svg.ic{width:13px}
+ .duoSky{margin-inline:12px;min-height:36px}
+ #wall .tile .details{padding:6px 12px}
+ .pairFoot{margin-top:12px;gap:8px}
+ .pairChoices{flex-wrap:nowrap;overflow:auto;order:1;width:100%;scrollbar-width:thin}
+ .pairChoices button{min-height:36px;font-size:13px;padding:4px 12px}
+ .pairTools{width:100%;justify-content:space-around}
+ .pairTools button{font-size:14px;flex:1}
+ .wallStatus{text-align:left}
+}
+@media(max-width:380px){.wallControls button,.wallLayouts button{font-size:12px;padding-inline:7px}}
+#wall .duoSky .weatherLine{color:var(--muted);flex:1;margin:0 8px 0 0;justify-content:flex-start}
+#wall .duoSky .weatherLine a{margin:0 0 0 6px;font-size:12px}
+#wall .duoSky .weatherLine small{font-size:12px}
+#wall .duoSky .weatherLine span{color:var(--ink)}
+@media(max-width:1190px){.island header .navLong{display:none}}
+.island header [data-mode=wall]{gap:0}
+@media(max-width:480px){.island header nav>*{font-size:clamp(12px,3.6vw,14px)}}
+@media(min-width:481px) and (max-width:800px){.island header nav{gap:0}}
+@media(min-width:560px) and (max-width:800px) and (max-height:540px){
+ .island header .tools .iconBtn,.island header .bookBtn [data-stamps],.island header .storiesLink{display:none}
+ .island header nav{gap:8px}
+}
+@media(min-width:560px) and (max-width:635px) and (max-height:540px){
+ .island header .masthead img{display:none}
+ .island header .masthead strong{font-size:17px}
+ .island header .tools,.island header nav{gap:5px}
+ .island header .language{font-size:12px}
+}

@@ -267,3 +267,25 @@ share.addEventListener('click', async () => {
     window.prompt(tr('複製景點連結', 'Copy this link', 'リンクをコピー'), url)
   }
 })
+
+// Reading a story alone never fills the passport. The embedded player on
+// this page is controlled by the channel, so offer an explicit check-in.
+import {home,visit,book,postcard,journalIcon as glyph,duoLabel,cardLabel} from './keepsakes.js?v=1'
+import {sceneLink,matchPair} from './pair.js?v=1'
+async function souvenirs(){
+  const response=await fetch(new URL('cameras.json',home))
+  if(!response.ok)return
+  const catalog=await response.json()
+  const stop=catalog.find(c=>c.slug===camera.slug&&!c.maintenance&&!c.offline)
+  if(!stop)return
+  const pair=matchPair(catalog,stop)
+  const row=document.createElement('div')
+  row.className='travelTools'
+  row.innerHTML=(pair?'<a href="'+sceneLink(pair,home)+'">'+glyph('pair')+duoLabel+'</a>':'')+
+    '<button data-make>'+glyph('card')+cardLabel+'</button>'+
+    '<button data-checkin>'+glyph('book')+tr('護照蓋章','Stamp passport','スタンプを押す')+'</button>'
+  row.querySelector('[data-make]').onclick=()=>postcard([stop])
+  row.querySelector('[data-checkin]').onclick=()=>{visit(stop);book(catalog)}
+  document.querySelector('.watch-actions').after(row)
+}
+if(document.querySelector('.screen iframe'))souvenirs().catch(()=>{})

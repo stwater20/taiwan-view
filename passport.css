@@ -1,0 +1,169 @@
+html:has(#islandPassport[open]) { overflow:hidden }
+#islandPassport {
+  --pp-paper:#fffaf0;
+  --pp-pine:#17493e;
+  --pp-dim:#536962;
+  --pp-pad:clamp(16px,4vw,32px);
+  width:min(780px,94vw);
+  max-width:none;
+  max-height:92vh;
+  max-height:92dvh;
+  border:0;
+  border-radius:22px;
+  padding:0;
+  overflow:hidden;
+  color:var(--pp-pine);
+  background:var(--pp-paper);
+  box-shadow:0 16px 70px #062d2e4a;
+  color-scheme:light;
+}
+#islandPassport[open] { display:flex;flex-direction:column }
+#islandPassport::backdrop { background:#102f39a6;backdrop-filter:blur(6px) }
+#islandPassport :is(a,button):focus-visible { outline:2px solid var(--pp-pine);outline-offset:0 }
+#islandPassport .ppCover {
+  position:relative;
+  flex:none;
+  isolation:isolate;
+  overflow:hidden;
+  padding:23px var(--pp-pad) 18px;
+  background:linear-gradient(130deg,#fbf2db 5%,#edf1d9 38%,#d4e9dd);
+  border-bottom:1px solid #18524733;
+}
+#islandPassport .ppPanorama { position:absolute;right:0;bottom:0;width:54%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 23%) }
+#islandPassport .ppClose {
+  position:absolute;
+  right:12px;
+  top:12px;
+  height:42px;
+  width:42px;
+  background:#fffdf4b8;
+  color:var(--pp-pine);
+  border-radius:50%;
+}
+#islandPassport .ppClose:hover { background:white }
+#islandPassport h2 {
+  font:700 clamp(23px,4vw,33px)/1.25 var(--serif);
+  letter-spacing:.055em;
+  margin:0 48px 4px 0;
+  display:block;
+}
+#islandPassport h2:lang(en),#islandPassport h2:lang(ja) { letter-spacing:-.01em }
+#islandPassport .ppCover p { font-size:14px;max-width:59%;line-height:1.5;text-wrap:balance }
+#islandPassport .ppTally {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:12px;
+  font-size:14px;
+  line-height:22px;
+  font-variant-numeric:tabular-nums;
+}
+#islandPassport progress {
+  width:min(40%,200px);
+  height:6px;
+  appearance:none;
+  border:0;
+  border-radius:10px;
+  overflow:hidden;
+  background:#cedbc8;
+  color:var(--pp-pine);
+}
+#islandPassport progress::-webkit-progress-bar { background:#cedbc8 }
+#islandPassport progress::-webkit-progress-value { background:var(--pp-pine);border-radius:10px }
+#islandPassport progress::-moz-progress-bar { background:var(--pp-pine) }
+#islandPassport .ppScroll {
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#24584442 transparent;
+  background:radial-gradient(#b7a98330 .6px,transparent .9px) 0 0/9px 9px;
+  padding:0 var(--pp-pad);
+}
+#islandPassport .ppGrid {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:11px 2px;
+  padding:14px 0 20px;
+  margin:0 -9px;
+}
+#islandPassport .ppStamp {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  min-width:0;
+  text-align:center;
+  line-height:1.3;
+  padding:6px 3px;
+  color:var(--pp-pine);
+  border-radius:13px;
+  text-decoration:none;
+}
+#islandPassport .ppStamp strong { font-size:14px;font-weight:650;overflow-wrap:anywhere }
+#islandPassport .ppStamp:lang(en) strong { font-size:13px }
+#islandPassport .ppStamp small {
+  display:block;
+  font-size:12px;
+  color:var(--pp-dim);
+  max-width:100%;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+#islandPassport .ppStamp svg {
+  color:var(--pp-ink);
+  max-width:100%;
+  width:84px;
+  height:auto;
+  opacity:.48;
+  filter:saturate(.52);
+}
+#islandPassport .ppStamp text { font:700 10px var(--font);font-variant-numeric:tabular-nums;letter-spacing:.4px }
+#islandPassport .ppEarned svg { opacity:1;filter:none;transform:rotate(var(--pp-tilt)) }
+#islandPassport .ppEarned small { color:var(--pp-ink);font-weight:650 }
+#islandPassport a.ppStamp:hover { background:#455d4910 }
+#islandPassport a.ppStamp:is(:hover,:focus-visible) svg { opacity:1;filter:none;transform:scale(1.075) rotate(-4deg) }
+#islandPassport .ppPrivacy {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  padding:12px 0 16px;
+  border-top:1px dashed #a5ae99;
+  font-size:13px;
+  color:var(--pp-dim);
+}
+#islandPassport .ppClear { min-height:44px;color:#914628;text-decoration:underline;text-underline-offset:4px }
+@media (max-width:760px) {
+  #islandPassport .ppGrid { grid-template-columns:repeat(5,minmax(0,1fr)) }
+}
+@media (max-width:610px) {
+  #islandPassport .ppGrid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #islandPassport .ppPanorama { width:65%;right:-7% }
+  #islandPassport .ppAir { transform:translateY(-1px);mask-image:linear-gradient(90deg,transparent 25%,#000 48%) }
+}
+@media (max-width:485px) {
+  #islandPassport .ppGrid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  #islandPassport .ppCover { padding-block:18px 12px }
+  #islandPassport .ppCover p { font-size:13px;max-width:62%;text-wrap:pretty }
+  #islandPassport .ppPanorama { width:78%;right:-11%;mask-image:linear-gradient(90deg,transparent 15%,#000 52%) }
+  #islandPassport .ppAir { mask-image:linear-gradient(90deg,transparent 40%,#000 54%) }
+  #islandPassport .ppTally { margin-top:9px;gap:10px }
+  #islandPassport .ppClose { right:9px;top:9px }
+  #islandPassport .ppPrivacy { font-size:12px }
+}
+@media (max-height:500px) and (min-width:480px) {
+  #islandPassport .ppCover { padding-block:8px }
+  #islandPassport .ppCover h2 { font-size:20px }
+  #islandPassport .ppCover p { max-width:65%;font-size:12px }
+  #islandPassport .ppPanorama { width:41%;opacity:.45;right:0 }
+  #islandPassport .ppTally { position:absolute;right:70px;top:8px;margin:0 }
+  #islandPassport .ppTally progress { display:none }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #islandPassport .ppStamp svg { transition:opacity .18s,transform .2s,filter .18s }
+  #islandPassport .ppEarned svg { animation:ppInk .4s cubic-bezier(.18,.74,.21,1.25) }
+  @keyframes ppInk { from { opacity:0;transform:rotate(var(--pp-tilt)) scale(1.28) } }
+}
+@media (prefers-reduced-motion:reduce) {
+  #islandPassport[open] { animation:none }
+}

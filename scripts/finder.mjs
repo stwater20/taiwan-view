@@ -10,6 +10,9 @@ export function buildFinders({prefix,id,lang,og}){
   const root=new URL('..'+prefix+'/',import.meta.url)
   const header=readFileSync(new URL('index.html',root),'utf8').match(/<header>[\s\S]+?<\/header>/)[0]
     .replace('<h1 class="masthead">','<div class="masthead">').replace('</h1>','</div>')
+    .replace(/^[ \t]*<button (?:class="bookBtn"|id="openNow").*?<\/button>\n/gm,'')
+    .replace(/<span class="navLong">(.*?)<\/span>/g,'$1')
+    .replace('雙景・電視牆','電視牆')
     .replace('href="#journeys"','href="./#journeys"')
     .replaceAll('href="./','href="'+prefix+'/')
     .replace(/<button data-mode="(.*?)".*?>(.*?)<\/button>/g,(_,key,label)=>`<a href="${prefix}/${key==='map'?'':'?mode='+key}">${label}</a>`)

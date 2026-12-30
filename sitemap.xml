@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://taiwan-view.sectools.tw/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/trailer/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/places/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/weather/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/rain/</loc></url>
@@ -97,6 +98,7 @@
   <url><loc>https://taiwan-view.sectools.tw/nearby/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/traffic/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/trailer/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/places/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/weather/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/rain/</loc></url>
@@ -193,6 +195,7 @@
   <url><loc>https://taiwan-view.sectools.tw/en/nearby/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/traffic/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/trailer/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/places/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/weather/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/rain/</loc></url>

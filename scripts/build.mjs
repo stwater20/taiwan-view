@@ -1,6 +1,7 @@
 // Run with node scripts/build.mjs. Edit the catalogs in cameras.json en/cameras.json and ja/cameras.json.
 import './translate-data.mjs'
 import './home.mjs'
+import {trailer} from './trailer.mjs'
 import { spotlight } from './spotlights.mjs'
 import {buildThemes,themeNav} from './themes.mjs'
 import {buildFinders} from './finder.mjs'
@@ -109,7 +110,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     if (!byCity[city]?.length) throw new Error(`No cameras in ${city}`)
   }
 
-  function page({ title, description, crumbs, image, body, schema, video, watchPage, theme }) {
+  function page({ title, description, crumbs, image, body, schema, video, watchPage, theme, trailer }) {
     const path = crumbs.at(-1)[1]
     const zhPath = path.slice(prefix.length)
     const language = tr('zh-Hant-TW', lang, lang)
@@ -135,14 +136,20 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     ${alt}
     <link rel="alternate" hreflang="x-default" href="${abs(zhPath)}">
     <meta property="og:url" content="${abs(path)}">
-    <meta property="og:type" content="${video ? 'video.other' : 'website'}">
+    <meta property="og:type" content="${video || trailer ? 'video.other' : 'website'}">
     <meta property="og:site_name" content="${brand}">
     <meta property="og:locale" content="${og}">
     ${alternatives}
     <meta property="og:title" content="${escape(title)}">
     <meta property="og:description" content="${escape(description)}">
     <meta property="og:image" content="${escape(abs(image))}">
-    <meta name="twitter:card" content="summary_large_image">
+${trailer ? `    <meta property="og:video" content="${abs('/assets/island-now.mp4')}">
+    <meta property="og:video:type" content="video/mp4">
+    <meta property="og:video:width" content="720">
+    <meta property="og:video:height" content="1280">
+    <link rel="stylesheet" href="/trailer.css?v=1">
+    <script type="module" src="/trailer.js?v=1"></script>
+` : ''}    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/assets/crest.svg">
     <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/base.css?v=16">
@@ -152,7 +159,10 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     <script type="module" src="/directory.js?v=1"></script>` : ''}${theme ? `
     <script type="module" src="/themes.js?v=2"></script>` : ''}${watchPage ? `
     <link rel="stylesheet" href="/watch.css?v=3">
-    <script type="module" src="/watch.js?v=3"></script>` : ''}${watchPage || video ? `
+    <link rel="stylesheet" href="/passport.css?v=1">
+    <link rel="stylesheet" href="/postcard.css?v=1">
+    <link rel="stylesheet" href="/journal.css?v=1">
+    <script type="module" src="/watch.js?v=4"></script>` : ''}${watchPage || video ? `
     <link rel="stylesheet" href="/station-panel.css?v=11">
     <script type="module" src="/weather-guide.js?v=11"></script>` : ''}
     <script type="application/ld+json">${json}</script>
@@ -420,6 +430,7 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
   }
 
   urls.push(home[1])
+  trailer({cameras,page,tr,id,home,abs,icon})
   placesIndex()
   buildThemes({cameras,id,prefix,tr,home,page,photo,gridLink,cameraPath,icon,itemList,escape})
   for (const city of Object.keys(cities)) cityGuide(city)

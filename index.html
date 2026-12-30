@@ -45,21 +45,26 @@
   <link rel="stylesheet" href="/map-art.css?v=2">
   <link rel="stylesheet" href="/explore.css?v=1">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=20"></script>
+  <link rel="stylesheet" href="/passport.css?v=1">
+  <link rel="stylesheet" href="/postcard.css?v=1">
+  <link rel="stylesheet" href="/journal.css?v=1">
+  <script type="module" src="/app.js?v=21"></script>
 </head>
 <body class="closed island" id="top">
   <header>
     <h1 class="masthead"><a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><span><strong>島嶼此刻</strong><small>台灣即時影像地圖</small></span></a></h1>
     <nav aria-label="主要功能">
-      <button data-mode="map" aria-pressed="true">風景地圖</button>
+      <button data-mode="map" aria-pressed="true">地圖</button>
+      <button id="openNow" aria-haspopup="dialog">此刻推薦</button>
       <a class="journeyLink" href="#journeys">主題旅行<i data-icon="chevron-down"></i></a>
-      <a href="./nearby/" data-find="nearby">附近鏡頭</a>
-      <a href="./traffic/" data-find="traffic">即時路況</a>
+      <a href="./nearby/" data-find="nearby">附近<span class="navLong">鏡頭</span></a>
+      <a href="./traffic/" data-find="traffic"><span class="navLong">即時</span>路況</a>
       <a class="storiesLink" href="./places/">景點故事</a>
-      <button data-mode="wall" aria-pressed="false">電視牆</button>
+      <button data-mode="wall" aria-pressed="false">雙景<span class="navLong">・電視牆</span></button>
       <button data-mode="favorites" aria-pressed="false">收藏</button>
     </nav>
     <div class="tools">
+      <button class="bookBtn" data-book aria-haspopup="dialog" title="探索護照"><span data-stamps>0 / 22</span></button>
       <a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=nav" target="_blank" rel="noopener">SecTools.tw</a>
       <a class="sponsor" href="https://sectools.tw/support?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=support" target="_blank" rel="noopener" aria-label="小額贊助"><i data-icon="heart"></i><span>贊助</span></a>
       <div class="languages"><a class="language" href="/en/" lang="en" hreflang="en">EN</a><a class="language" href="/ja/" lang="ja" hreflang="ja">日本語</a></div>
@@ -299,6 +304,7 @@
   </section>
       <div class="journeyFoot">
         <span>照片為景點示意，實景請看直播。</span>
+        <a href="/trailer/">20 秒短片</a>
         <a href="/#about">資料來源</a>
         <a href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=journeys_zh" rel="noopener" target="_blank">SecTools.tw</a>
         <a href="#top">回到地圖 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-up"></use></svg></a>
@@ -329,7 +335,8 @@
       <p>點「雷達」看最近半小時的回波，拖曳時間軸逐張比較。箭頭是相鄰兩次觀測推估的移動方向，不代表預報。追雨電影依最新回波挑選約 10 公里內的鏡頭，能判斷方向的地區會順著回波移動巡遊。回波不一定落成雨，選「下雨」還可限定測站已回報有雨的景點。</p>
       <p><a href="https://data.gov.tw/dataset/76629" target="_blank" rel="noopener">中央氣象署雷達整合回波格點資料</a> · 台灣時間，每 10 分鐘一筆。首次開啟雷達約 20 MB。</p>
       <p>照片旁的插畫來自景點附近的測站。點時鐘查看觀測時間。山區、海邊和市區的天氣可能相差很大，實景請看直播。測站停報或資料逾 75 分鐘時，當地插畫會暫時隱藏。 <a href="https://www.cwa.gov.tw/V8/C/W/OBS_County.html" target="_blank" rel="noopener">交通部中央氣象署測站觀測資料</a></p>
-      <p>照片為景點示意照或頻道封面，地圖標記是概略位置。畫面、播出時段和嵌入權限由原頻道決定。收藏存放在這台裝置。</p>
+      <p>照片為景點示意照或頻道封面，地圖標記是概略位置。畫面、播出時段和嵌入權限由原頻道決定。收藏與探索護照郵戳只存在此瀏覽器。</p>
+      <p><a href="./trailer/">看 20 秒短片，從三仙台到阿里山</a></p>
       <p><a class="partner" href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=map_zh&amp;utm_content=about" target="_blank" rel="noopener">更多免費工具與小遊戲 · SecTools.tw</a></p>
       <h3>資料與隱私</h3>
       <p>播放與部分縮圖會連線至 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a>. 街道地圖使用 OpenStreetMap 圖磚。影像著作權屬各頻道。武嶺亭直播由台灣即時影像監視器提供。 <a href="https://creativecommons.org/licenses/by/3.0/tw/">CC BY 3.0 TW</a></p>

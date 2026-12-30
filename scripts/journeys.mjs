@@ -48,6 +48,7 @@ export function journeys(cameras,id,prefix){
       ${destinations(cameras,id,prefix)}
       <div class="journeyFoot">
         <span>${t('照片為景點示意，實景請看直播。','Scenic photos are illustrative. Open a stream for current views.','写真はイメージです。現在の様子はライブ映像でご確認ください。')}</span>
+        <a href="${prefix}/trailer/">${t('20 秒短片','20-second film','20秒ムービー')}</a>
         <a href="${prefix}/#about">${t('資料來源','Credits','出典')}</a>
         <a href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=journeys_${id}" rel="noopener" target="_blank">SecTools.tw</a>
         <a href="#top">${t('回到地圖','Map','地図へ')} ${icon('chevron-up')}</a>
