@@ -363,7 +363,7 @@
     "channelUrl": "https://www.youtube.com/channel/UC6LcWhmbz6dbPtrIZXJn79A"
   },
   {
-    "id": "0JpPVzxCxJM",
+    "id": "IahOCGI3jBI",
     "name": "馬祖南竿鐵堡",
     "city": "連江縣",
     "district": "南竿鄉",
@@ -371,16 +371,15 @@
     "lng": 119.92092,
     "category": "人文",
     "channel": "馬祖國家風景區管理處",
-    "source": "https://www.youtube.com/watch?v=0JpPVzxCxJM",
+    "source": "https://www.youtube.com/watch?v=IahOCGI3jBI",
     "photo": "assets/photos/0JpPVzxCxJM.webp",
     "slug": "nangan-iron-fort",
     "story": "馬祖南竿西南岸，一塊巨岩突出海面，四周都是海水。早年的守軍在岩石上修築鐵堡，把鋼筋混凝土工事和花崗岩接在一起。從海邊望去，得仔細分辨哪一道稜角是岩壁，哪一段是人築的牆。\n\n堡內的通道串起掩體和砲座，過去用來觀察海面的孔洞，將大海裁成一小幅一小幅的風景。登上高處的觀景平台，視野一下子放寬，這才看清浪頭從外海靠近，又沿著巨岩兩側分開的模樣。",
     "tip": "日光斜照時，花崗岩表面的裂隙會留下細長陰影。找找筆直的牆線從哪裡接上不規則的岩岸。",
     "landmark": "花崗岩裡藏著一座海堡",
     "reference": "https://data.gov.tw/dataset/7777",
-    "uploadDate": "2025-11-21T23:31:39-08:00",
     "channelUrl": "https://www.youtube.com/channel/UC-872EuZ5fJZvl0PJdJg3Mw",
-    "offline": true
+    "previousId": "0JpPVzxCxJM"
   },
   {
     "id": "91PfFoqvuUk",

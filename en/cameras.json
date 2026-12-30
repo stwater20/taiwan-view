@@ -420,7 +420,7 @@
     "nameZh": "建功嶼"
   },
   {
-    "id": "0JpPVzxCxJM",
+    "id": "IahOCGI3jBI",
     "name": "Iron Fort, Nangan",
     "city": "Lienchiang County",
     "district": "Nangan Township",
@@ -428,16 +428,15 @@
     "lng": 119.92092,
     "category": "Culture",
     "channel": "Matsu National Scenic Area Administration",
-    "source": "https://www.youtube.com/watch?v=0JpPVzxCxJM",
+    "source": "https://www.youtube.com/watch?v=IahOCGI3jBI",
     "photo": "assets/photos/0JpPVzxCxJM.webp",
     "slug": "nangan-iron-fort",
     "story": "Off the southwest coast of Nangan in the Matsu Islands, a great rock rises from the water. Soldiers built the Iron Fort here, joining reinforced concrete to the natural granite. From shore, it takes a keen eye to tell where the rock ends and a wall begins.\n\nInside, passages connect shelters and gun positions. Openings once used to keep watch over the sea frame the water in small, separate scenes. Climb to the viewing platform and the full sweep of the coast comes into focus as waves roll in from open water and split around the rock.",
     "tip": "When the sun is low, cracks in the granite cast fine shadows. Look for the point where a straight stretch of wall meets the uneven rocky shore.",
     "landmark": "A sea fort hidden in granite",
     "reference": "https://data.gov.tw/dataset/7777",
-    "uploadDate": "2025-11-21T23:31:39-08:00",
     "channelUrl": "https://www.youtube.com/channel/UC-872EuZ5fJZvl0PJdJg3Mw",
-    "offline": true,
+    "previousId": "0JpPVzxCxJM",
     "cityZh": "連江縣",
     "categoryZh": "人文",
     "nameZh": "馬祖南竿鐵堡"
