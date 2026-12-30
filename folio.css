@@ -6,7 +6,11 @@ body.island main{height:calc(100svh - var(--head));height:calc(100dvh - var(--he
 html:has(.island dialog[open]),html:has(body.island:fullscreen){overflow:hidden}
 body.island.watch #journeys,.island.watch .journeyLink{display:none}
 html:fullscreen .island #journeys{display:none}
-.island{--skyPaper:color-mix(in srgb,#fcfaf1,#fee9d5 calc(58% * var(--dusk)));--sheet:color-mix(in srgb,var(--skyPaper),#102e39 calc(100% * var(--night)))}
+.island{--skyPaper:color-mix(in srgb,#fcfaf1,#fee9d5 calc(58% * var(--dusk)));--sheet:color-mix(in srgb,var(--skyPaper),#102e39 calc(22% * var(--night)))}
+/* The type switches at twilight. Keep its paper readable even at a 50/50 sky. */
+.island main{--coastInk:#22483f}
+html[data-period=night] .island{--sheet:color-mix(in srgb,#36515b,#102e39 calc(100% * var(--night)))}
+html[data-period=night] .island main{--coastInk:#fff4d8}
 .island>header{background:linear-gradient(102deg,var(--sheet),color-mix(in srgb,var(--sheet),white 50%) 46%,color-mix(in srgb,var(--sheet),#d8efe9 48%));border-color:#265c491e;box-shadow:0 2px 16px #1a4c3c08}
 .island #map[data-basemap=island] .leaflet-overlay-pane .leaflet-image-layer{filter:saturate(1.18) contrast(1.06)}
 .island #map[data-basemap=island]:after{opacity:calc(.72 * var(--dusk))}
@@ -118,7 +122,7 @@ html:fullscreen .island #journeys{display:none}
 #horizon[data-weather=fog]::after{background:linear-gradient(transparent 25%,#fff8deba 69%,transparent)}
 #horizon[data-weather=snow]::after{background:radial-gradient(circle,#fff 1.4px,transparent 2px) 0 0/24px 19px}
 @media(prefers-reduced-motion:no-preference){
- #horizon>svg{animation:develop .55s ease-out}
+ #horizon .skyScene>svg{animation:develop .55s ease-out}
  .river .rFerry{animation:river-cross 32s linear infinite alternate}
  .river .rMist{animation:river-mist 26s ease-in-out infinite alternate}
  .river .rRipple{animation:river-glow 2.6s ease-in-out infinite alternate}

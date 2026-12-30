@@ -56,21 +56,129 @@ const panel = document.querySelector('.almanac')
 const camera = document.getElementById('guideWeather').dataset
 const [clock, rise, set] = panel.querySelectorAll('time')
 panel.querySelector('.sky-art').innerHTML = landscape(panel.dataset.scene)
+const sky = panel.querySelector('.local-sky')
+const clockLabel = clock.previousSibling
+const liveLabel = clockLabel.textContent
+const previewLabel = tr('天色預覽', 'Sky preview', '空色プレビュー')
+const actionHint = tr('拖曳插畫或點選日出、日落', 'Drag the sky or tap sunrise or sunset', '空をスライド、または日の出・日の入りをタップ')
+const previewHint = tr('僅預覽天色，直播與觀測照常', 'Video and weather stay live.', '映像と観測値は現在のままです')
+const periods = {
+  dawn: tr('黎明', 'Dawn', '夜明け'), day: tr('白天', 'Day', '昼'),
+  dusk: tr('黃昏', 'Dusk', '夕暮れ'), night: tr('夜晚', 'Night', '夜'),
+}
+const controls = document.createElement('div')
+controls.className = 'sky-controls'
+controls.innerHTML = `<input type="range" min="0" max="1439" step="1" aria-label="${tr('預覽台灣時間的天色', 'Preview the sky in Taiwan time', '台湾時間の空色をプレビュー')}" aria-describedby="sky-hint">
+  <div><span id="sky-hint" role="status"></span>
+    <button type="button"><svg aria-hidden="true" class="ic"><use href="/assets/icons.svg#refresh-cw"></use></svg>${tr('回到即時', 'Now', '現在に戻る')}</button>
+  </div>`
+sky.after(controls)
+const slider = controls.querySelector('input')
+const hint = controls.querySelector('span')
+const reset = controls.querySelector('button')
+const shortcuts = [rise, set].map(time => {
+  const wrapper = time.parentElement
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.append(...wrapper.childNodes)
+  wrapper.replaceWith(button)
+  button.addEventListener('click', () => preview(minutes(time.textContent)))
+  return button
+})
+
+// Never change the system clock, viewer, or observation feed. All preview
+// state lives in this almanac, and a change of Taiwan date ends the preview.
+const minutes = stamp => Number(stamp.slice(0, 2)) * 60 + Number(stamp.slice(3))
+const offset = 8 * 3600_000
+const midnight = date => Math.floor((date.getTime() + offset) / 86400_000) * 86400_000 - offset
+let selected = null, selectedDay, condition = ''
+function preview(value) {
+  selected = value
+  selectedDay = midnight(new Date())
+  renderTime()
+}
 function renderTime() {
-  const { period, sunrise, sunset, clock: now } = taiwanSky(new Date(), +camera.lat, +camera.lng)
+  const today = new Date()
+  if (selectedDay !== midnight(today)) selected = null
+  const live = selected === null
+  const date = live ? today : new Date(selectedDay + selected * 60_000)
+  const { period, sunrise, sunset, clock: now } = taiwanSky(date, +camera.lat, +camera.lng)
+  const at = minutes(now), start = minutes(sunrise), end = minutes(sunset)
+  const daylight = at >= start && at <= end
+  const progress = daylight ? (at - start) / (end - start) :
+    1 - ((at - end + 1440) % 1440) / (1440 - end + start)
+  const center = 163 + progress * 141
+  const elevation = 68 - 42 * Math.sin(progress * Math.PI)
+  panel.style.setProperty('--orb-x', center.toFixed(1) + 'px')
+  panel.style.setProperty('--orb-y', elevation.toFixed(1) + 'px')
+  panel.style.setProperty('--rise-at', (start / 14.4).toFixed(2) + '%')
+  panel.style.setProperty('--set-at', (end / 14.4).toFixed(2) + '%')
   panel.dataset.period = period
+  panel.dataset.condition = live ? condition : ''
+  panel.toggleAttribute('data-preview', !live)
+  clockLabel.textContent = live ? liveLabel : previewLabel
   clock.textContent = now
   rise.textContent = sunrise
   set.textContent = sunset
+  slider.value = String(at)
+  slider.setAttribute('aria-valuetext', `${now} · ${periods[period]}`)
+  shortcuts[0].setAttribute('aria-pressed', String(selected === start))
+  shortcuts[1].setAttribute('aria-pressed', String(selected === end))
+  const message = live ? actionHint : previewHint
+  if (hint.textContent !== message) hint.textContent = message
+  reset.hidden = live
   panel.hidden = false
 }
+slider.addEventListener('input', () => preview(slider.valueAsNumber))
+reset.addEventListener('click', () => {
+  preview(null)
+  slider.focus({ preventScroll: true })
+})
+panel.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && selected !== null) {
+    event.preventDefault()
+    preview(null)
+    slider.focus({ preventScroll: true })
+  }
+})
+
+// Native range input handles keyboard and touch. The illustration is a
+// larger, equivalent pointer target. A vertical swipe still scrolls the page.
+let press
+function scrub(event) {
+  const x = (event.clientX - press.left) / press.width
+  preview(Math.round(Math.max(0, Math.min(1, x)) * 1439))
+}
+sky.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return
+  const { left, width } = sky.getBoundingClientRect()
+  press = { left, width, x: event.clientX, y: event.clientY, id: event.pointerId }
+  sky.setPointerCapture(event.pointerId)
+})
+sky.addEventListener('pointermove', event => {
+  if (press?.id !== event.pointerId) return
+  const dx = Math.abs(event.clientX - press.x)
+  const dy = Math.abs(event.clientY - press.y)
+  if (!press.dragging && dy > 6 && dy > dx) { press = null; return }
+  if (!press.dragging && dx < 4) return
+  press.dragging = true
+  scrub(event)
+})
+sky.addEventListener('pointerup', event => {
+  if (press?.id === event.pointerId) scrub(event)
+  press = null
+})
+sky.addEventListener('lostpointercapture', () => { press = null })
 
 let timer, unsubscribe
 function start() {
   renderTime()
   timer = setInterval(renderTime, 30_000)
   // Reuse the weather panel's observation feed and expiry policy.
-  unsubscribe = observeStations(camera, air => { panel.dataset.condition = air?.kind || '' })
+  unsubscribe = observeStations(camera, air => {
+    condition = air?.kind || ''
+    if (selected === null) panel.dataset.condition = condition
+  })
 }
 start()
 window.addEventListener('pagehide', () => { clearInterval(timer); unsubscribe() })

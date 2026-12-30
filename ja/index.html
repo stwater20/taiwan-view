@@ -24,10 +24,10 @@
   <link rel="icon" href="/assets/crest.svg">
   <link rel="preload" as="font" type="font/woff2" href="/assets/work-sans.woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/island.webp">
-  <link rel="modulepreload" href="/geo.js?v=16">
-  <link rel="modulepreload" href="/views.js?v=16">
-  <link rel="modulepreload" href="/illustrations.js?v=15">
-  <link rel="modulepreload" href="/sea-art.js?v=15">
+  <link rel="modulepreload" href="/geo.js?v=19">
+  <link rel="modulepreload" href="/views.js?v=19">
+  <link rel="modulepreload" href="/illustrations.js?v=19">
+  <link rel="modulepreload" href="/sea-art.js?v=19">
   <link rel="modulepreload" href="/coastline.js?v=15">
   <link rel="preload" as="fetch" href="cameras.json?v=1266b0abd1" crossorigin>
   <link rel="stylesheet" href="/vendor/leaflet.css">
@@ -40,10 +40,12 @@
   <link rel="stylesheet" href="/movie.css?v=9">
   <link rel="stylesheet" href="/station-panel.css?v=11">
   <link rel="stylesheet" href="/atlas.css?v=16">
-  <link rel="stylesheet" href="/journeys.css?v=16">
-  <link rel="stylesheet" href="/folio.css?v=18">
+  <link rel="stylesheet" href="/journeys.css?v=19">
+  <link rel="stylesheet" href="/folio.css?v=19">
+  <link rel="stylesheet" href="/map-art.css?v=1">
+  <link rel="stylesheet" href="/explore.css?v=1">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=18"></script>
+  <script type="module" src="/app.js?v=19"></script>
 </head>
 <body class="closed island" id="top">
   <header>
@@ -120,7 +122,10 @@
         <h2>いまの台湾</h2>
         <p>山から海まで、台湾60か所の風景を旅する。</p>
       </div>
-      <div id="horizon" aria-hidden="true"></div>
+      <div id="horizon">
+        <button class="skyScene" aria-label="イラストと地図の空の色を切り替える"></button>
+        <button class="skyReturn" hidden><i data-icon="clock-3"></i>いまに戻す</button>
+      </div>
       <div class="railActions">
         <button id="cinema" class="primary"><i data-icon="play"></i>シネマツアー</button>
         <button id="chooseWeather" data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">天気</button>
@@ -187,77 +192,110 @@
         <h2 id="journeyHeading">空の色をたどる旅</h2></div>
         <a class="returnMap" href="#top"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map"></use></svg>地図へ<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-up"></use></svg></a>
       </div>
-      <div class="mobileHorizon" aria-hidden="true"></div>
+      <div class="mobileHorizon"></div>
       <div class="journeyGrid">
-        <a class="journey" href="/ja/sunrise/">
+        <div class="journeyTile"><a class="journey" href="/ja/sunrise/">
             <img src="/assets/photos/6Y97q9KrhwA.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>日の出</strong><small>稜線に差す朝の光</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/ja/sunset/">
+          <button type="button" hidden data-journey="sunrise" aria-haspopup="dialog" aria-label="プレビュー · 日の出">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>プレビュー
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/ja/sunset/">
             <img src="/assets/photos/V89we9N3ZuU.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>夕日</strong><small>西海岸の日暮れ</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/ja/night-view/">
+          <button type="button" hidden data-journey="sunset" aria-haspopup="dialog" aria-label="プレビュー · 夕日">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>プレビュー
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/ja/night-view/">
             <img src="/assets/photos/z_fY1pj1VBw.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>夜景</strong><small>街の明かりと星空</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/ja/sea-of-clouds/">
+          <button type="button" hidden data-journey="night-view" aria-haspopup="dialog" aria-label="プレビュー · 夜景">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>プレビュー
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/ja/sea-of-clouds/">
             <img src="/assets/photos/j2L_559nCjc.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>雲海</strong><small>山々を渡る雲</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/ja/rain/">
+          <button type="button" hidden data-journey="sea-of-clouds" aria-haspopup="dialog" aria-label="プレビュー · 雲海">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>プレビュー
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/ja/rain/">
             <img src="/assets/photos/HirBQsQEUeA.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>雨の風景</strong><small>いま雨が降っている場所</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/ja/snow/">
+          <button type="button" hidden data-journey="rain" aria-haspopup="dialog" aria-label="プレビュー · 雨の風景">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>プレビュー
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/ja/snow/">
             <img src="/assets/photos/2lVMTs_Fj0M.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>雪景色</strong><small>合歓山の雪を確かめる</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/ja/weather/">
+          <button type="button" hidden data-journey="snow" aria-haspopup="dialog" aria-label="プレビュー · 雪景色">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>プレビュー
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/ja/weather/">
             <img src="/assets/photos/6kUEK3LVrro.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>各地の天気</strong><small>山と海の空模様</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
+          <button type="button" hidden data-journey="weather" aria-haspopup="dialog" aria-label="プレビュー · 各地の天気">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>プレビュー
+          </button></div>
       </div>
       <section class="destinations" aria-labelledby="stopsHeading">
     <div class="journeyHead"><h2 id="stopsHeading">おすすめの旅先</h2>
       <a href="/ja/places/">全エリア <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
     </div>
-    <div class="stops"><a class="stop" href="/ja/camera/taipingshan/">
+    <div class="stops"><div class="stopTile"><a class="stop" href="/ja/camera/taipingshan/">
       <img src="/assets/photos/YcazXhwRf4g.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>宜蘭県 · 大同郷</small><strong>太平山展望台</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/xiangshan/">
+      <button type="button" hidden data-stop="taipingshan" aria-haspopup="dialog" aria-label="ライブ再生 · 太平山展望台"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/xiangshan/">
       <img src="/assets/photos/z_fY1pj1VBw.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>台北市 · 信義区</small><strong>象山から望む台北</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/jiufen/">
+      <button type="button" hidden data-stop="xiangshan" aria-haspopup="dialog" aria-label="ライブ再生 · 象山から望む台北"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/jiufen/">
       <img src="/assets/photos/XSD5ptYisw8.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>新北市 · 瑞芳区</small><strong>九份の街並み</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/ita-thao-pier/">
+      <button type="button" hidden data-stop="jiufen" aria-haspopup="dialog" aria-label="ライブ再生 · 九份の街並み"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/ita-thao-pier/">
       <img src="/assets/photos/wb09WnVbSJs.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>南投県 · 魚池郷</small><strong>日月潭・伊達邵埠頭</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/duoliang-station/">
+      <button type="button" hidden data-stop="ita-thao-pier" aria-haspopup="dialog" aria-label="ライブ再生 · 日月潭・伊達邵埠頭"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/duoliang-station/">
       <img src="/assets/photos/UCG1aXVO8H8.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>台東県 · 太麻里郷</small><strong>多良駅</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/sanxiantai/">
+      <button type="button" hidden data-stop="duoliang-station" aria-haspopup="dialog" aria-label="ライブ再生 · 多良駅"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/sanxiantai/">
       <img src="/assets/photos/X_fchztvqI0.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>台東県 · 成功鎮</small><strong>三仙台</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/ogasawara-lookout/">
+      <button type="button" hidden data-stop="sanxiantai" aria-haspopup="dialog" aria-label="ライブ再生 · 三仙台"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/ogasawara-lookout/">
       <img src="/assets/photos/6Y97q9KrhwA.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>嘉義県 · 阿里山郷</small><strong>阿里山・小笠原山展望台</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/anping-sunset-platform/">
+      <button type="button" hidden data-stop="ogasawara-lookout" aria-haspopup="dialog" aria-label="ライブ再生 · 阿里山・小笠原山展望台"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/anping-sunset-platform/">
       <img src="/assets/photos/V89we9N3ZuU.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>台南市 · 安平区</small><strong>安平観夕平台</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/keelung-plaza/">
+      <button type="button" hidden data-stop="anping-sunset-platform" aria-haspopup="dialog" aria-label="ライブ再生 · 安平観夕平台"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/keelung-plaza/">
       <img src="/assets/photos/TUYZ7-9-rWw.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>基隆市 · 仁愛区</small><strong>基隆海洋広場</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/nanliao-coast/">
+      <button type="button" hidden data-stop="keelung-plaza" aria-haspopup="dialog" aria-label="ライブ再生 · 基隆海洋広場"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/nanliao-coast/">
       <img src="/assets/photos/87vhu6N_AMg.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>新竹市 · 北区</small><strong>南寮海岸</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/shihmen-reservoir/">
+      <button type="button" hidden data-stop="nanliao-coast" aria-haspopup="dialog" aria-label="ライブ再生 · 南寮海岸"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/shihmen-reservoir/">
       <img src="/assets/photos/GUCaVR88ZFU.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>桃園市 · 大渓区</small><strong>石門ダム</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/ja/camera/lala-mountain/">
+      <button type="button" hidden data-stop="shihmen-reservoir" aria-haspopup="dialog" aria-label="ライブ再生 · 石門ダム"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/ja/camera/lala-mountain/">
       <img src="/assets/photos/YkIUZjVlhv4.webp" loading="lazy" alt="" width="76" height="56">
-      <span><small>桃園市 · 復興区</small><strong>拉拉山ビジターセンター</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a></div>
+      <span><small>桃園市 · 復興区</small><strong>拉拉山ビジターセンター</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+      <button type="button" hidden data-stop="lala-mountain" aria-haspopup="dialog" aria-label="ライブ再生 · 拉拉山ビジターセンター"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div></div>
   </section>
       <div class="journeyFoot">
         <span>写真はイメージです。現在の様子はライブ映像でご確認ください。</span>

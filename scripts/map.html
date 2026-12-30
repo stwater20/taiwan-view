@@ -24,10 +24,10 @@
   <link rel="icon" href="/assets/crest.svg">
   <link rel="preload" as="font" type="font/woff2" href="/assets/work-sans.woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/island.webp">
-  <link rel="modulepreload" href="/geo.js?v=16">
-  <link rel="modulepreload" href="/views.js?v=16">
-  <link rel="modulepreload" href="/illustrations.js?v=15">
-  <link rel="modulepreload" href="/sea-art.js?v=15">
+  <link rel="modulepreload" href="/geo.js?v=19">
+  <link rel="modulepreload" href="/views.js?v=19">
+  <link rel="modulepreload" href="/illustrations.js?v=19">
+  <link rel="modulepreload" href="/sea-art.js?v=19">
   <link rel="modulepreload" href="/coastline.js?v=15">
   <link rel="preload" as="fetch" href="cameras.json?v=%%REV%%" crossorigin>
   <link rel="stylesheet" href="/vendor/leaflet.css">
@@ -40,10 +40,12 @@
   <link rel="stylesheet" href="/movie.css?v=9">
   <link rel="stylesheet" href="/station-panel.css?v=11">
   <link rel="stylesheet" href="/atlas.css?v=16">
-  <link rel="stylesheet" href="/journeys.css?v=16">
-  <link rel="stylesheet" href="/folio.css?v=18">
+  <link rel="stylesheet" href="/journeys.css?v=19">
+  <link rel="stylesheet" href="/folio.css?v=19">
+  <link rel="stylesheet" href="/map-art.css?v=1">
+  <link rel="stylesheet" href="/explore.css?v=1">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=18"></script>
+  <script type="module" src="/app.js?v=19"></script>
 </head>
 <body class="closed island" id="top">
   <header>
@@ -120,7 +122,10 @@
         <h2>{{此刻的台灣|Taiwan, right now|いまの台湾}}</h2>
         <p>{{從山到海，看全台 %%COUNT%% 處風景直播。|Look out from %%COUNT%% places across Taiwan.|山から海まで、台湾%%COUNT%%か所の風景を旅する。}}</p>
       </div>
-      <div id="horizon" aria-hidden="true"></div>
+      <div id="horizon">
+        <button class="skyScene" aria-label="{{切換插畫和地圖的天色|Change the sky in the illustration and map|イラストと地図の空の色を切り替える}}"></button>
+        <button class="skyReturn" hidden><i data-icon="clock-3"></i>{{回到即時|Now|いまに戻す}}</button>
+      </div>
       <div class="railActions">
         <button id="cinema" class="primary"><i data-icon="play"></i>{{電影模式|Film tour|シネマツアー}}</button>
         <button id="chooseWeather" data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">{{天氣|Weather|天気}}</button>

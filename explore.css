@@ -1,0 +1,114 @@
+/* Illustrated time controls and linked postcard pins. */
+#horizon{z-index:0}
+#horizon .skyScene{display:block;width:100%;height:100%;outline-offset:-4px;position:relative}
+#horizon .skyScene span,#horizon .skyReturn{
+  position:absolute;top:8%;right:12%;border-radius:22px;padding:5px 11px;gap:5px;
+  background:#fffff4ec;color:#194439;box-shadow:0 2px 10px #07231e22;
+  font:600 12px/1.6 var(--font);display:flex;align-items:center;pointer-events:none
+}
+#horizon .skyReturn{right:auto;left:12%;pointer-events:auto;min-height:34px}
+#horizon .skyReturn:before{content:"";position:absolute;inset:-5px}
+#horizon .ic{width:15px;height:15px}
+#horizon .skyScene .ic:last-child{width:12px;margin-left:-3px}
+#horizon .skyScene:is(:hover,:focus-visible) span,#horizon .skyReturn:hover{background:#174a40;color:white}
+#viewLayer .thread.highlight{stroke:#c2621b;stroke-width:2.8;stroke-dasharray:5 5;stroke-opacity:1}
+[data-period=night] #viewLayer .thread.highlight{stroke:#ffdd88}
+#viewLayer .lightPoint:is(:focus-visible,:hover){z-index:7}
+#viewLayer .lightPoint:is(:focus-visible,:hover):before{
+  content:attr(data-caption);inset:auto auto calc(100% + 5px) 50%;transform:translateX(-50%) scale(.72);
+  transform-origin:center bottom;padding:5px 12px;color:#fffff5;background:#13382df5;border-radius:25px;
+  font:550 13px/1.6 var(--font);pointer-events:none;box-shadow:0 3px 12px #14332c35
+}
+@media(prefers-reduced-motion:no-preference){
+  #viewLayer .thread.highlight{animation:tideTrack 5s linear infinite}
+  #horizon .skyScene span{transition:color .2s,background .2s}
+}
+
+/* Secondary controls never cover the guide titles or replace their links. */
+.journeyTile button,.stopTile button{
+  position:absolute;color:#fffef6;border:1px solid #fff8;
+  background:#0e302e84;backdrop-filter:blur(13px);box-shadow:0 3px 14px #09272425;
+  font:550 13px/1 var(--font);border-radius:25px
+}
+.journeyTile button{right:13px;top:13px;padding:0 13px;height:36px;gap:6px}
+.journeyTile button:before{content:"";inset:-5px;position:absolute}
+.journeyTile button .ic{width:17px;height:17px}
+.stopTile{position:relative;--thumb:clamp(64px,6.5vw,98px)}
+.stopTile button{
+  left:calc(var(--thumb)/2);top:50%;translate:-50% -50%;width:36px;height:36px
+}
+.stopTile button .ic,.postcardPlay .ic,.postcardFilm .ic{fill:currentColor;width:15px;height:15px}
+:is(.journeyTile,.stopTile) button:is(:hover,:focus-visible){background:#fffdf0;color:#144139}
+:is(.journeyTile,.stopTile) button:focus-visible{outline:2px solid white}
+
+/* Postcard viewer. Only a user gesture creates a video player. */
+#postcards{
+  width:min(670px,94vw,max(450px,calc((100dvh - 340px) * 1.76)));
+  margin:auto;overflow:auto;color:var(--ink);background:var(--paper);--pad:clamp(15px,3vw,24px)
+}
+#postcards::backdrop{background:#081f1cd1;backdrop-filter:blur(8px)}
+#postcards :is(.postcardBar,.postcardFoot,.postcardNav,.postcardTools){display:flex;align-items:center;gap:10px}
+#postcards .postcardBar{padding:8px 10px 8px var(--pad);position:sticky;top:0;z-index:1;background:var(--paper)}
+.postcardBar h2{font-size:20px;line-height:1.3}
+.postcardBar>span{color:#b47836}
+.postcardBar small{color:var(--muted);margin-left:auto;letter-spacing:.08em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.postcardBar button,.postcardNav>button,.postcardTools :is(a,button){display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;color:var(--ink)}
+.postcardBar button:hover,.postcardNav>button:hover,.postcardTools :is(a,button):hover{background:var(--tint)}
+.postcardEmpty{padding:clamp(30px,8vw,80px) var(--pad);text-align:center}
+.postcardPicture{background:#143635;aspect-ratio:16/9;width:100%}
+.postcardPlay{position:relative;width:100%;height:100%;display:grid;place-items:center;touch-action:pan-y pinch-zoom;outline-offset:-5px;border-radius:0}
+.postcardPlay img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
+.postcardPlay span,.postcardPlay small{border-radius:100px;color:white;background:#07242191;backdrop-filter:blur(10px)}
+.postcardPlay span{display:flex;position:relative;align-items:center;gap:8px;border:1px solid #fffc;padding:10px 18px;box-shadow:0 5px 20px #132e224a}
+.postcardPlay small{position:absolute;right:14px;bottom:14px;font-size:11px;padding:3px 9px}
+.postcardPlay:is(:hover,:focus-visible) span{background:#fffdf1;color:#164438}
+.postcardPlay:focus-visible{outline-color:#ffde84}
+.postcardMeta{display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px var(--pad) 10px}
+.postcardLocation{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.postcardMeta h3{font-size:clamp(21px,3.5vw,27px);line-height:1.35;text-wrap:balance}
+#postcards .postcardTools{gap:3px}
+.postcardTools :is(button,a){background:var(--soft)}
+.postcardMeta .weatherLine{grid-column:1/-1;margin-top:4px}
+#postcards .weatherLine a{margin-left:3px}
+#postcards .postcardNav{gap:4px;padding:0 9px 12px}
+.postcardStrip{display:flex;gap:5px;flex:1;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;padding:3px}
+.postcardStrip button{flex:none;width:clamp(62px,12vw,88px);aspect-ratio:1.55;padding:2px;border-radius:11px;border:2px solid transparent;outline-offset:-1px;opacity:.72}
+.postcardStrip button:first-child{margin-left:auto}
+.postcardStrip button:last-child{margin-right:auto}
+.postcardStrip img{width:100%;height:100%;border-radius:7px;object-fit:cover}
+.postcardStrip button:is(:hover,[aria-current]){opacity:1}
+.postcardStrip button[aria-current]{border-color:var(--gold)}
+.postcardFoot{border-top:1px solid var(--line);padding:13px var(--pad);justify-content:space-between}
+.postcardFoot a{display:flex;align-items:center;gap:7px;min-height:42px;font-weight:600}
+.postcardFoot .postcardStory:hover{text-decoration:underline}
+.postcardFilm{border-radius:26px;padding:7px 19px;background:#18564a;color:white}
+.postcardFilm:hover{background:#206e5e;color:white}
+@media(prefers-reduced-motion:no-preference){
+  :is(.journeyTile,.stopTile) button,.postcardPlay span,.postcardNav button{transition:scale .18s ease,color .18s,background .18s}
+  :is(.journeyTile,.stopTile,.postcardNav) button:active,.postcardPlay:active span{scale:.94}
+  .postcardPlay img{animation:develop .32s ease-out}
+}
+@media(max-width:760px){
+  .journeyTile button{right:9px;top:9px;padding:0 10px;height:34px;gap:5px;font-size:12px}
+  .stopTile button{width:42px;height:42px}
+  .postcardBar h2{font-size:18px}
+  .postcardFoot a{font-size:14px;gap:5px}
+}
+@media(max-width:610px){.stopTile{--thumb:80px}}
+@media(max-width:440px){
+  #postcards .postcardBar{gap:7px}
+  .postcardFoot a{font-size:13px}
+  .postcardFilm{padding-inline:13px}
+  .postcardStrip button{width:65px}
+  .postcardBar small{font-size:11px}
+  .postcardTools :is(a,button){width:36px;height:36px}
+}
+@media(max-width:360px){.postcardFoot a .ic{display:none}.postcardBar>span{display:none}}
+@media(max-height:480px) and (min-width:600px){
+  #postcards{width:94vw}
+  #postcards .postcardContents{display:grid;grid-template-columns:57% 43%;align-items:center}
+  .postcardPicture{grid-row:1/3}
+  .postcardMeta{padding:8px 15px}
+  #postcards .postcardBar{padding-block:3px}
+  .postcardFoot{padding-block:6px}
+}

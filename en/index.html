@@ -24,10 +24,10 @@
   <link rel="icon" href="/assets/crest.svg">
   <link rel="preload" as="font" type="font/woff2" href="/assets/work-sans.woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/island.webp">
-  <link rel="modulepreload" href="/geo.js?v=16">
-  <link rel="modulepreload" href="/views.js?v=16">
-  <link rel="modulepreload" href="/illustrations.js?v=15">
-  <link rel="modulepreload" href="/sea-art.js?v=15">
+  <link rel="modulepreload" href="/geo.js?v=19">
+  <link rel="modulepreload" href="/views.js?v=19">
+  <link rel="modulepreload" href="/illustrations.js?v=19">
+  <link rel="modulepreload" href="/sea-art.js?v=19">
   <link rel="modulepreload" href="/coastline.js?v=15">
   <link rel="preload" as="fetch" href="cameras.json?v=a3b2b4d246" crossorigin>
   <link rel="stylesheet" href="/vendor/leaflet.css">
@@ -40,10 +40,12 @@
   <link rel="stylesheet" href="/movie.css?v=9">
   <link rel="stylesheet" href="/station-panel.css?v=11">
   <link rel="stylesheet" href="/atlas.css?v=16">
-  <link rel="stylesheet" href="/journeys.css?v=16">
-  <link rel="stylesheet" href="/folio.css?v=18">
+  <link rel="stylesheet" href="/journeys.css?v=19">
+  <link rel="stylesheet" href="/folio.css?v=19">
+  <link rel="stylesheet" href="/map-art.css?v=1">
+  <link rel="stylesheet" href="/explore.css?v=1">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=18"></script>
+  <script type="module" src="/app.js?v=19"></script>
 </head>
 <body class="closed island" id="top">
   <header>
@@ -120,7 +122,10 @@
         <h2>Taiwan, right now</h2>
         <p>Look out from 60 places across Taiwan.</p>
       </div>
-      <div id="horizon" aria-hidden="true"></div>
+      <div id="horizon">
+        <button class="skyScene" aria-label="Change the sky in the illustration and map"></button>
+        <button class="skyReturn" hidden><i data-icon="clock-3"></i>Now</button>
+      </div>
       <div class="railActions">
         <button id="cinema" class="primary"><i data-icon="play"></i>Film tour</button>
         <button id="chooseWeather" data-weather-picker aria-haspopup="dialog" aria-controls="weatherPicker">Weather</button>
@@ -187,77 +192,110 @@
         <h2 id="journeyHeading">Follow the light</h2></div>
         <a class="returnMap" href="#top"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map"></use></svg>Back to map<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-up"></use></svg></a>
       </div>
-      <div class="mobileHorizon" aria-hidden="true"></div>
+      <div class="mobileHorizon"></div>
       <div class="journeyGrid">
-        <a class="journey" href="/en/sunrise/">
+        <div class="journeyTile"><a class="journey" href="/en/sunrise/">
             <img src="/assets/photos/6Y97q9KrhwA.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>Sunrise</strong><small>First light on the ridges</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/en/sunset/">
+          <button type="button" hidden data-journey="sunrise" aria-haspopup="dialog" aria-label="Preview · Sunrise">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>Preview
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/en/sunset/">
             <img src="/assets/photos/V89we9N3ZuU.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>Sunset</strong><small>Dusk on the west coast</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/en/night-view/">
+          <button type="button" hidden data-journey="sunset" aria-haspopup="dialog" aria-label="Preview · Sunset">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>Preview
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/en/night-view/">
             <img src="/assets/photos/z_fY1pj1VBw.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>After dark</strong><small>City lights and starry skies</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/en/sea-of-clouds/">
+          <button type="button" hidden data-journey="night-view" aria-haspopup="dialog" aria-label="Preview · After dark">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>Preview
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/en/sea-of-clouds/">
             <img src="/assets/photos/j2L_559nCjc.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>Cloud seas</strong><small>Mists along the ridges</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/en/rain/">
+          <button type="button" hidden data-journey="sea-of-clouds" aria-haspopup="dialog" aria-label="Preview · Cloud seas">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>Preview
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/en/rain/">
             <img src="/assets/photos/HirBQsQEUeA.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>Rain</strong><small>Where is it raining now?</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/en/snow/">
+          <button type="button" hidden data-journey="rain" aria-haspopup="dialog" aria-label="Preview · Rain">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>Preview
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/en/snow/">
             <img src="/assets/photos/2lVMTs_Fj0M.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>Snow</strong><small>Check the high peaks for snow</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
-<a class="journey" href="/en/weather/">
+          <button type="button" hidden data-journey="snow" aria-haspopup="dialog" aria-label="Preview · Snow">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>Preview
+          </button></div>
+<div class="journeyTile"><a class="journey" href="/en/weather/">
             <img src="/assets/photos/6kUEK3LVrro.webp" loading="lazy" alt="" width="640" height="360">
             <span><strong>Local weather</strong><small>From the peaks to the shore</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
           </a>
+          <button type="button" hidden data-journey="weather" aria-haspopup="dialog" aria-label="Preview · Local weather">
+            <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#list-video"></use></svg>Preview
+          </button></div>
       </div>
       <section class="destinations" aria-labelledby="stopsHeading">
     <div class="journeyHead"><h2 id="stopsHeading">Places to explore</h2>
       <a href="/en/places/">All places <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
     </div>
-    <div class="stops"><a class="stop" href="/en/camera/taipingshan/">
+    <div class="stops"><div class="stopTile"><a class="stop" href="/en/camera/taipingshan/">
       <img src="/assets/photos/YcazXhwRf4g.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Yilan County · Datong Township</small><strong>Taipingshan Lookout</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/xiangshan/">
+      <button type="button" hidden data-stop="taipingshan" aria-haspopup="dialog" aria-label="Watch · Taipingshan Lookout"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/xiangshan/">
       <img src="/assets/photos/z_fY1pj1VBw.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Taipei City · Xinyi District</small><strong>Taipei from Elephant Mountain</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/jiufen/">
+      <button type="button" hidden data-stop="xiangshan" aria-haspopup="dialog" aria-label="Watch · Taipei from Elephant Mountain"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/jiufen/">
       <img src="/assets/photos/XSD5ptYisw8.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>New Taipei City · Ruifang District</small><strong>Jiufen</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/ita-thao-pier/">
+      <button type="button" hidden data-stop="jiufen" aria-haspopup="dialog" aria-label="Watch · Jiufen"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/ita-thao-pier/">
       <img src="/assets/photos/wb09WnVbSJs.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Nantou County · Yuchi Township</small><strong>Ita Thao Pier, Sun Moon Lake</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/duoliang-station/">
+      <button type="button" hidden data-stop="ita-thao-pier" aria-haspopup="dialog" aria-label="Watch · Ita Thao Pier, Sun Moon Lake"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/duoliang-station/">
       <img src="/assets/photos/UCG1aXVO8H8.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Taitung County · Taimali Township</small><strong>Duoliang Station</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/sanxiantai/">
+      <button type="button" hidden data-stop="duoliang-station" aria-haspopup="dialog" aria-label="Watch · Duoliang Station"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/sanxiantai/">
       <img src="/assets/photos/X_fchztvqI0.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Taitung County · Chenggong Township</small><strong>Sanxiantai</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/ogasawara-lookout/">
+      <button type="button" hidden data-stop="sanxiantai" aria-haspopup="dialog" aria-label="Watch · Sanxiantai"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/ogasawara-lookout/">
       <img src="/assets/photos/6Y97q9KrhwA.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Chiayi County · Alishan Township</small><strong>Ogasawara Lookout, Alishan</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/anping-sunset-platform/">
+      <button type="button" hidden data-stop="ogasawara-lookout" aria-haspopup="dialog" aria-label="Watch · Ogasawara Lookout, Alishan"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/anping-sunset-platform/">
       <img src="/assets/photos/V89we9N3ZuU.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Tainan City · Anping District</small><strong>Anping Sunset Platform</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/keelung-plaza/">
+      <button type="button" hidden data-stop="anping-sunset-platform" aria-haspopup="dialog" aria-label="Watch · Anping Sunset Platform"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/keelung-plaza/">
       <img src="/assets/photos/TUYZ7-9-rWw.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Keelung City · Ren’ai District</small><strong>Keelung Maritime Plaza</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/nanliao-coast/">
+      <button type="button" hidden data-stop="keelung-plaza" aria-haspopup="dialog" aria-label="Watch · Keelung Maritime Plaza"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/nanliao-coast/">
       <img src="/assets/photos/87vhu6N_AMg.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Hsinchu City · North District</small><strong>Nanliao Coast</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/shihmen-reservoir/">
+      <button type="button" hidden data-stop="nanliao-coast" aria-haspopup="dialog" aria-label="Watch · Nanliao Coast"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/shihmen-reservoir/">
       <img src="/assets/photos/GUCaVR88ZFU.webp" loading="lazy" alt="" width="76" height="56">
       <span><small>Taoyuan City · Daxi District</small><strong>Shihmen Reservoir</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
-<a class="stop" href="/en/camera/lala-mountain/">
+      <button type="button" hidden data-stop="shihmen-reservoir" aria-haspopup="dialog" aria-label="Watch · Shihmen Reservoir"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div>
+<div class="stopTile"><a class="stop" href="/en/camera/lala-mountain/">
       <img src="/assets/photos/YkIUZjVlhv4.webp" loading="lazy" alt="" width="76" height="56">
-      <span><small>Taoyuan City · Fuxing District</small><strong>Lala Mountain Visitor Center</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a></div>
+      <span><small>Taoyuan City · Fuxing District</small><strong>Lala Mountain Visitor Center</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+      <button type="button" hidden data-stop="lala-mountain" aria-haspopup="dialog" aria-label="Watch · Lala Mountain Visitor Center"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#play"></use></svg></button></div></div>
   </section>
       <div class="journeyFoot">
         <span>Scenic photos are illustrative. Open a stream for current views.</span>

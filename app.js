@@ -10,7 +10,9 @@ import {lang,t} from './language.js?v=5'
 import {river} from './river.js?v=1'
 import {highlands} from './highlands.js?v=1'
 import {coastline} from './coastline.js?v=15'
-import {createMap} from './geo.js?v=16'
+import {createMap} from './geo.js?v=19'
+import {artChoices,installMapArt} from './map-art.js?v=1'
+import {installJourneys} from './explore.js?v=1'
 import {floatingPlayers} from './float.js?v=16'
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
@@ -28,6 +30,28 @@ function toast(msg){
 $$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
 initDaylight()
 const horizon=$('#horizon')
+const skyScene=$('.skyScene'),skyReturn=$('.skyReturn')
+const periods=['dawn','day','dusk','night']
+const changeSky=key=>{
+  const choice=$('[data-sky-mode="'+key+'"]')
+  choice.click()
+  skyScene.focus({preventScroll:true})
+  toast(choice.textContent.trim())
+}
+function skyCue(){
+  skyReturn.hidden=$('[data-sky-mode="auto"]').getAttribute('aria-pressed')==='true'
+  const cue=skyScene.querySelector('span')
+  if(!cue)return
+  const next=periods[(periods.indexOf(light.period)+1)%periods.length]
+  const name=$('[data-sky-mode="'+next+'"]').textContent.trim()
+  skyScene.dataset.next=next
+  skyScene.title=skyScene.getAttribute('aria-label')+' · '+name
+  cue.innerHTML=icon(next==='night'?'moon':next==='day'?'sun':'sun-medium')+name+icon('chevron-right')
+}
+skyScene.onclick=()=>changeSky(skyScene.dataset.next)
+skyReturn.onclick=()=>changeSky('auto')
+$$('[data-sky-mode]').forEach(btn=>btn.addEventListener('click',skyCue))
+new MutationObserver(skyCue).observe($('.skyName'),{childList:true})
 const landscapes={river,highlands,coastline}
 // Only one SVG is mounted. Shift it into the field guide on small screens.
 function dockPrint(){
@@ -41,7 +65,8 @@ function illustrate(c){
   const scene=group==='山林'||group==='湖泊'?'highlands':group==='城市'?'river':'coastline'
   if(scene===horizon.dataset.scene)return
   horizon.dataset.scene=scene
-  horizon.innerHTML=landscapes[scene]()
+  skyScene.innerHTML=landscapes[scene]()+'<span></span>'
+  skyCue()
 }
 const catalog=await fetch($('link[rel="preload"][as="fetch"]').href).then(r=>r.json()).catch(()=>{
   $('#list').innerHTML='<div class="empty">'+t('鏡頭資料暫時無法載入')+'<a href="./">'+t('重新整理')+'</a></div>'
@@ -78,6 +103,7 @@ const film=cinema({room,icon,frame,selectSpot:featureSpot})
 const floats=floatingPlayers({frame,icon,openPlayer,toast})
 function clearMap(reset){
   if(reset){
+    artOrigin=null
     if(mode==='favorites')switchMode('map')
     city='';topic='全部';query.value='';selection=null
     expand(false);refresh()
@@ -137,6 +163,14 @@ function cueStep(delta){
 $('#prev').onclick=()=>cueStep(-1)
 $('#next').onclick=()=>cueStep(1)
 const map=createMap({mobile,previewCard,viewsChanged,onSelect:(c,open)=>open?openPlayer(c):select(c),onClose:clearMap,onGroup:group=>showPicker(group),toast})
+let artOrigin=null
+installMapArt({pick(kind){
+  const choices=artChoices(kind,results,spotlight)
+  if(!choices.length){toast(t('找不到符合的鏡頭'));return false}
+  select(choices[Math.floor(Math.random()*choices.length)])
+  artOrigin=kind
+  return true
+}})
 let chasing=false,activeRoute=null
 const radar=createRadar({map,icon,pool:()=>results,change:radarChanged,play:playRain,toggle:toggleRadar})
 function renderPreview(){
@@ -151,6 +185,9 @@ function renderPreview(){
 }
 function select(c){
   if(c&&weather.kind&&!results.includes(c))return
+  const origin=artOrigin
+  artOrigin=null
+  const restoreFocus=origin&&view.contains(document.activeElement)
   selection=c
   if(c)featureSpot(c)
   $$('#list .row').forEach(row=>row.classList.toggle('active',row.dataset.id===c?.id))
@@ -161,7 +198,8 @@ function select(c){
       if(y<list.scrollTop||y+item.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=y-9}
   }
   renderPreview()
-  map.set(results,c,c?'focus':'')
+  map.set(results,c,c?'focus':origin?'reset':'')
+  if(!c&&restoreFocus)$('#viewLayer [data-map-art="'+origin+'"]')?.focus({preventScroll:true})
 }
 const cityOrder='臺北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗栗縣 臺中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 臺南市 高雄市 屏東縣 宜蘭縣 花蓮縣 臺東縣 澎湖縣 金門縣 連江縣'.split(' ')
 const cities=cityOrder.map(city=>cams.find(c=>(c.cityZh||c.city)===city)?.city).filter(Boolean)
@@ -368,8 +406,8 @@ document.addEventListener('click',e=>{
   }
   if(!b)return
   const d=b.dataset
-  const preview=b.closest('[data-preview]')?.dataset.preview
-  if(preview){featureSpot(byId(preview));floats.launch(byId(preview),b)}
+  const preview=byId(b.closest('.floatingView[data-preview]')?.dataset.preview)
+  if(preview){featureSpot(preview);floats.launch(preview,b)}
   else if(d.mode){switchMode(d.mode);if(d.mode==='map')$('#home').click()}
   else if(d.save)save(byId(d.save))
   else if(d.play)openPlayer(byId(d.play))
@@ -459,7 +497,7 @@ function weatherChanged(){
   if(room.open){
     if(chasing)film.updatePool(radar.route,radar.label)
     else{
-      const remaining=activeRoute?.length?results.filter(c=>activeRoute.includes(c.slug)):results
+      const remaining=activeRoute?.length?activeRoute.map(slug=>results.find(c=>c.slug===slug)).filter(Boolean):results
       film.updatePool(remaining)
       if(!remaining.length)openResults()
     }
@@ -547,7 +585,8 @@ function launchFilm(first,theme){
   if(first?.maintenance)toast(t('此景點近期維護中，將從其他景點開始巡遊'))
   activeRoute=route
   const title=route?document.querySelector('.journey[href$="/'+theme+'/"] strong')?.textContent:''
-  film(pool.includes(first)?first:pool[0],pool,weather.label||title||'')
+  // Keep chapter numbers and next/previous stops consistent with the guide.
+  film(pool.includes(first)?first:pool[0],pool,weather.label||title||'',route!==null)
 }
 function followLink(){
   // The station index can finish before its debounced results reach the map.
@@ -571,6 +610,7 @@ function playResults(){
   launchFilm(spotlight)
 }
 $('#cinema').onclick=$('#listFilm').onclick=playResults
+installJourneys({cams,icon,heart,frame})
 let pendingLink=new URLSearchParams(location.search)
 const requestedWeather=pendingLink.get('theme')==='rain'?'rain':pendingLink.get('weather')
 if(requestedWeather)weather.set(requestedWeather)

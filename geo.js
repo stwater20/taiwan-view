@@ -1,6 +1,6 @@
 import {weatherOnMap} from './weather.js?v=16'
 import {lang,t} from './language.js?v=5'
-import {composeViews} from './views.js?v=16'
+import {composeViews} from './views.js?v=19'
 // The relief is a Web Mercator raster. Positions stay in WGS84 across layers.
 const $ = s => document.querySelector(s)
 const coords = c => [c.lat, c.lng]
@@ -136,6 +136,30 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
     const dot=e.target.closest('[data-point]')
     if(dot)onSelect(cams.find(c=>c.id===dot.dataset.point))
   })
+  // Match each photograph to its line and pin without starting a stream.
+  const targetId=node=>{
+    const b=node?.closest?.('[data-preview],[data-point]')
+    return b?.dataset.preview||b?.dataset.point
+  }
+  for(const type of ['pointerover','pointerout','focusin','focusout']){
+    viewLayer.addEventListener(type,e=>{
+      if(e.pointerType==='touch')return
+      const enter=type==='pointerover'||type==='focusin'
+      const from=targetId(enter?e.relatedTarget:e.target)
+      const to=targetId(enter?e.target:e.relatedTarget)
+      if(from!==to)hover(to)
+    })
+  }
+  viewLayer.addEventListener('keydown',e=>{
+    if(!e.target.matches('[data-point]')||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return
+    e.preventDefault()
+    const dots=[...viewLayer.querySelectorAll('[data-point]')]
+    const step=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1
+    const next=dots[(dots.indexOf(e.target)+step+dots.length)%dots.length]
+    e.target.tabIndex=-1
+    next.tabIndex=0
+    next.focus({preventScroll:true})
+  })
   function cluster(){
     const sorted=selected?[selected,...cams.filter(c=>c!==selected)]:cams
     const result=[]
@@ -248,7 +272,9 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
     const i=groups.findIndex(g=>g.items.some(c=>c.id===id))
     overlay.querySelector('.hover')?.classList.remove('hover')
     if(!viewLayer.hidden){
-      for(const b of viewLayer.querySelectorAll('[data-preview],[data-point]'))b.classList.toggle('highlight',!!id&&(b.dataset.preview===id||b.dataset.point===id))
+      for(const b of viewLayer.querySelectorAll('[data-preview],[data-point],[data-route-id]')){
+        b.classList.toggle('highlight',!!id&&[b.dataset.preview,b.dataset.point,b.dataset.routeId].includes(id))
+      }
     }
     if(i>=0)overlay.querySelector('[data-group="'+i+'"]')?.classList.add('hover')
   }

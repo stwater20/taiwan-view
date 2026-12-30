@@ -1,0 +1,76 @@
+/* The paper chart and its washes stay transparent to Leaflet. Only the
+   three small printed figures have hit areas, including a 44px touch target. */
+.tv-coast-sketch, .tv-coast-sketch svg, .map-art-echo { pointer-events:none }
+.tv-coast-sketch [data-map-art] {
+  position:absolute; transform:translate(-50%,-50%); pointer-events:auto;
+  width:var(--art-width); min-width:44px; min-height:44px; border-radius:50%;
+  color:var(--coastInk); user-select:none; -webkit-tap-highlight-color:transparent;
+}
+[data-map-art] svg, .map-art-echo svg {
+  display:block; width:var(--art-width,100%); height:auto; flex:none; overflow:visible;
+}
+.tv-coast-sketch .tv-whale, .map-art-echo .tv-whale { width:100% }
+#viewLayer [data-map-art] .north{opacity:1;filter:drop-shadow(0 1px 1px #fcfff0a0)}
+[data-period=night] #viewLayer [data-map-art] .north{filter:drop-shadow(0 1px 1px #032733)}
+[data-map-art] span {
+  position:absolute;top:calc(50% + 24px);left:50%;translate:-50%;
+  padding:1px 7px;border-radius:16px;background:#fffcf0c9;color:#164035;
+  font:550 11px/1.6 var(--font);box-shadow:0 2px 8px #102b2a17
+}
+[data-map-art="all"] span{top:calc(50% + 27px)}
+[data-period=night] [data-map-art] span{background:#12323dc9;color:#fff3cf}
+[data-map-art]::after {
+  content:attr(aria-label); position:absolute; left:50%; bottom:calc(100% + 5px);
+  transform:translateX(-50%); opacity:0; pointer-events:none; white-space:nowrap;
+  color:var(--coastInk); background:var(--sheet); font:550 13px/1.4 var(--font);
+  letter-spacing:.025em; border-radius:20px; padding:6px 12px; box-shadow:0 3px 14px #153b3829;
+}
+[data-map-art="all"]::after { top:calc(100% + 5px); bottom:auto }
+@media(max-width:510px) {
+  [data-map-art="east"]::after { left:auto; right:0; transform:none }
+  [data-map-art="islands"]::after, [data-map-art="all"]::after { left:0; transform:none }
+}
+[data-map-art]:focus-visible { z-index:4; outline:2px solid var(--coastInk); outline-offset:3px }
+[data-map-art]:focus-visible::after { opacity:1 }
+[data-map-art]:focus-visible span { visibility:hidden }
+@media(hover:hover) {
+  [data-map-art]:hover span { visibility:hidden }
+  [data-map-art]:hover { z-index:4 }
+  [data-map-art]:hover::after { opacity:1 }
+  [data-map-art]:hover svg { filter:drop-shadow(0 3px 4px #0d434448) }
+}
+[data-map-art]:active svg { filter:brightness(1.23) }
+.map-art-echo {
+  position:absolute; color:var(--coastInk); z-index:3;
+  animation:chart-fade .85s ease-out forwards;
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-map-art]::after { transition:opacity .14s }
+  [data-map-art] svg { transition:scale .24s ease-out, filter .2s }
+  [data-map-art="islands"] { animation:chart-sail 21s ease-in-out infinite alternate }
+  [data-map-art]:focus-visible { animation-play-state:paused }
+  @media(hover:hover) {
+    [data-map-art]:hover { animation-play-state:paused }
+    [data-map-art]:hover svg { scale:1.09 }
+  }
+  [data-map-art]:active svg { scale:.91 }
+  .map-art-echo .tv-whale .tw-breath { animation:chart-spout .76s ease-out forwards }
+  .map-art-echo .tv-hull { animation:chart-cast-off .81s ease-in forwards }
+  .map-art-echo .north-needle { transform-box:fill-box; transform-origin:center; animation:chart-turn .71s cubic-bezier(.25,.5,.25,1.1) }
+}
+@keyframes chart-sail {
+  from { translate:calc(var(--art-width) * -.2) 0 }
+  to { translate:calc(var(--art-width) * .2) 0 }
+}
+@keyframes chart-fade { 0%,48% { opacity:1 } 100% { opacity:0 } }
+@keyframes chart-spout {
+  0% { transform:scale(.22); opacity:0 }
+  32% { transform:scale(1.5); opacity:1 }
+  100% { transform:translate(-19px,-12px) scale(1.7); opacity:0 }
+}
+@keyframes chart-cast-off {
+  0% { transform:rotate(-2deg) }
+  35% { transform:translate(6px,-4px) rotate(-8deg) }
+  100% { transform:translateX(58px) rotate(3deg) }
+}
+@keyframes chart-turn { to { transform:rotate(360deg) } }

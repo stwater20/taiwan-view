@@ -1,5 +1,5 @@
-import {oceanWhale} from './sea-art.js?v=15'
-import {t} from './language.js?v=5'
+import {oceanWhale} from './sea-art.js?v=19'
+import {lang,t} from './language.js?v=5'
 
 // All positions use the same available map rectangle as the postcard layer.
 const round = n => Math.round(n * 100) / 100
@@ -113,18 +113,31 @@ const boat = `<g class="tv-sail">
 </g>`
 
 // A printed north arrow is only used in the unrotated overview.
-function compass(x,y,s){
-  return `<g class="north" fill="currentColor" transform="translate(${x} ${y}) scale(${s})">
+const compass = `<g class="north" fill="currentColor">
     <text y="-35" text-anchor="middle" font-family="Georgia,serif" font-size="13">N</text>
     <g fill="none" stroke="currentColor">
       <circle r="26" stroke-width=".85"/>
       <circle r="22.5" stroke-dasharray="1 3" stroke-width="1.8"/>
       <path stroke-width=".7" d="M-20-20 20 20M-20 20 20-20M-31 0H31"/>
-      <path fill="var(--sheet)" d="M0-31 4-4 31 0 4 4 0 31-4 4-31 0-4-4Z"/>
     </g>
-    <path d="M0-31 4-4 0 0Zm0 62-4-27 4-4ZM-31 0l27-4 4 4Zm62 0L4 4 0 0Z"/>
+    <g class="north-needle">
+      <path fill="var(--sheet)" stroke="currentColor" d="M0-31 4-4 31 0 4 4 0 31-4 4-31 0-4-4Z"/>
+      <path d="M0-31 4-4 0 0Zm0 62-4-27 4-4ZM-31 0l27-4 4 4Zm62 0L4 4 0 0Z"/>
+    </g>
     <circle r="4" fill="#ebac60" stroke="currentColor"/>
   </g>`
+
+const destinations = {
+  islands:['搭船去離島','Sail to an island','離島へ出航'],
+  east:['跟著鯨魚去東海岸','Explore the east coast','クジラと東海岸へ'],
+  all:['隨機看一處風景','Surprise me','おまかせの旅']
+}
+function artButton(kind,x,y,width,art,hint=false){
+  const i={en:1,ja:2}[lang]??0
+  const label=destinations[kind][i]
+  const action={islands:['離島','Islands','離島'],east:['東海岸','East coast','東海岸'],all:['隨機','Shuffle','おまかせ']}[kind][i]
+  return `<button type="button" data-map-art="${kind}" aria-label="${label}" aria-controls="feature"${kind==='east'?' class="cetacean"':''}
+    style="left:${round(x)}px;top:${round(y)}px;--art-width:${round(width)}px">${art}${hint?'<span aria-hidden="true">'+action+' ↗</span>':''}</button>`
 }
 
 // Place the boat and the whale in the water between successive rows of
@@ -142,18 +155,25 @@ export function illustrations({left,h,w,bottom,space,top,span,height,n}) {
   const whaleSize=round(Math.min(space*.182,140,gap*1.53))
   const markNames=gap>116 && space>810
   const legend=(x,y,name)=>markNames?`<text class="chart-name" x="${x}" y="${y}" text-anchor="middle">${t(name)}</text>`:''
-  const whale=whaleSize>=44?`<div class="cetacean" style="left:${wx}px;top:${wy-(markNames?11:0)}px;width:${whaleSize}px">${oceanWhale()}</div>`:''
+  const lift=markNames?11:0
+  const hint=small&&gap>=112
+  const whale=whaleSize>=44?artButton('east',wx,wy-lift,whaleSize,oceanWhale(),hint):''
+  const vessel=gap>=28?artButton('islands',cx,cy-lift-12*scale,88*scale,
+    `<svg aria-hidden="true" focusable="false" viewBox="-44 -46 88 68">${boat}</svg>`,hint):''
+  const above=left && space>740 && H>410
+  const size=above?Math.min(1,space/1090):.6
+  const north=above || (n===3 && gap>=62)?artButton('all',above?bx:cx,above?by-6*size:wy,68*size,
+    `<svg aria-hidden="true" focusable="false" viewBox="-34 -46 68 80">${compass}</svg>`,hint):''
   const skyScale=round(Math.min(scale*1.32,space/650,H/410,1.4))
-  return `<svg class="tv-coast-sketch" aria-hidden="true" focusable="false" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+  return `<div class="tv-coast-sketch">
+  <svg aria-hidden="true" focusable="false" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
     <style>
-      .tv-coast-sketch *{pointer-events:none}
       .tv-night{opacity:var(--night,0)}
       .tv-sunrise{opacity:var(--dawn,0)}
       .tv-sunset{opacity:var(--dusk,0)}
       .tv-day{opacity:calc((1 - var(--night,0) - var(--dawn,0) - var(--dusk,0)) * .87)}
       .tv-lanterns{opacity:calc(var(--night,0) + var(--dawn,0) * .32 + var(--dusk,0) * .68)}
       @media(prefers-reduced-motion:no-preference){
-        .tv-sail{animation:tv-voyage 21s ease-in-out infinite alternate}
         .tv-hull{animation:tv-bob var(--bob,3.7s) ease-in-out infinite}
         .tv-flag{transform-origin:6px -40px;animation:tv-pennant var(--flutter,1.8s) ease-in-out infinite alternate}
         .tv-tide{animation:tv-current var(--bob,3.7s) linear infinite}
@@ -170,7 +190,6 @@ export function illustrations({left,h,w,bottom,space,top,span,height,n}) {
       @keyframes tv-twinkle{0%,100%{opacity:.56;transform:scale(.81)}45%{opacity:1;transform:scale(1.06)}}
       @keyframes tv-drift{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
       @keyframes tv-ripple{from{opacity:.55;transform:translate(-3px,1px) scaleX(.85)}to{opacity:1;transform:translate(2px,-1px) scaleX(1.06)}}
-      @keyframes tv-voyage{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
       @keyframes tv-bob{0%,100%{transform:translateY(-1px) rotate(-2deg)}50%{transform:translateY(1.3px) rotate(2deg)}}
       @keyframes tv-pennant{to{transform:skewY(13deg) scaleX(.84)}}
       @keyframes tv-current{0%{opacity:0;transform:translateX(5px)}38%,60%{opacity:.92}100%{opacity:0;transform:translateX(-12px)}}
@@ -180,8 +199,6 @@ export function illustrations({left,h,w,bottom,space,top,span,height,n}) {
       @keyframes tv-other-wing{0%,36%,100%{transform:rotate(0)}17%{transform:rotate(31deg)}}
     </style>
     ${pigments}
-    ${left && space>740 && H>410 ? compass(bx,by,round(Math.min(1,space/1090))) : ''}
-    ${gap>=28?`<g transform="translate(${cx} ${cy-(markNames?11:0)}) scale(${scale})">${boat}</g>`:''}
     ${legend(cx,cy+24*scale,'台灣海峽')}
     ${legend(wx,wy+whaleSize*.27,'太平洋')}
     <g class="map-sun" transform="translate(${bx} ${by}) scale(${skyScale})">
@@ -196,5 +213,5 @@ export function illustrations({left,h,w,bottom,space,top,span,height,n}) {
         ${small?'':gull(28,12,.55,12,-2)}
       </g>
     </g>
-  </svg>${whale}`
+  </svg>${north}${vessel}${whale}</div>`
 }

@@ -147,12 +147,12 @@ function buildGuide({ cameras, id, prefix, lang, og }) {
     <link rel="preload" href="/assets/work-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/base.css?v=16">
     <link rel="stylesheet" href="/guide.css?v=17">
-    <link rel="stylesheet" href="/journeys.css?v=16">
+    <link rel="stylesheet" href="/journeys.css?v=19">
     <link rel="stylesheet" href="/themes.css?v=2">${path === directory[1] ? `
     <script type="module" src="/directory.js?v=1"></script>` : ''}${theme ? `
     <script type="module" src="/themes.js?v=2"></script>` : ''}${watchPage ? `
-    <link rel="stylesheet" href="/watch.css?v=1">
-    <script type="module" src="/watch.js?v=1"></script>` : ''}${watchPage || video ? `
+    <link rel="stylesheet" href="/watch.css?v=2">
+    <script type="module" src="/watch.js?v=2"></script>` : ''}${watchPage || video ? `
     <link rel="stylesheet" href="/station-panel.css?v=11">
     <script type="module" src="/weather-guide.js?v=11"></script>` : ''}
     <script type="application/ld+json">${json}</script>

@@ -1,5 +1,5 @@
 import {t} from './language.js?v=5'
-import {illustrations} from './illustrations.js?v=15'
+import {illustrations} from './illustrations.js?v=19'
 // The overview fans previews out from their actual WGS84 locations. Nearby
 // points are ordered by latitude to avoid crossing leader lines.
 const west=['shihmen-reservoir','ita-thao-pier','anping-sunset-platform','ogasawara-lookout']
@@ -46,14 +46,14 @@ export function composeViews(cams,{left,h,w,bottom,space},point,page,previewCard
       const startX=x-dir*(width/2-2),startY=y
       const cx=(p.x+startX)*.5,cy=(p.y+startY)*.5-Math.min(72,Math.abs(startX-p.x)*.19)
       const route='M'+p.x+' '+p.y+'Q'+cx+' '+cy+' '+startX+' '+startY
-      paths+='<path class="thread" d="'+route+'"/>'
+      paths+='<path class="thread" data-route-id="'+c.id+'" d="'+route+'"/>'
       pics+='<div class="floatingView" data-preview="'+c.id+'" style="--angle:'+(dir*(narrow?.55:1)*[1.4,-.9,1.1][i])+'deg;width:'+width+'px;height:'+height+'px;left:'+x+'px;top:'+y+'px">'+previewCard(c)+'</div>'
     })
   }
-  for(const c of visible){
+  for(const [i,c] of visible.entries()){
     const {x,y}=point(c)
     const active=chosen.has(c.id)
-    dots+='<button type="button" tabindex="-1" title="'+c.name+'" aria-label="'+t('預覽') + c.name+'" class="lightPoint '+(active?'beacon':'')+'" data-point="'+c.id+'" style="left:'+x+'px;top:'+y+'px"></button>'
+    dots+='<button type="button" tabindex="'+(i?-1:0)+'" data-caption="'+c.name+'" aria-label="'+t('預覽') + c.name+'" class="lightPoint '+(active?'beacon':'')+'" data-point="'+c.id+'" style="left:'+x+'px;top:'+y+'px"></button>'
   }
   const html=illustrations({left,h,w,bottom,space,top,span,height,n})+'<svg class="routes" aria-hidden="true">'+paths+'</svg>'+dots+pics
   return {html,ids:chosen}

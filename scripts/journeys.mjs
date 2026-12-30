@@ -18,9 +18,10 @@ function destinations(cameras,id,prefix){
     <div class="journeyHead"><h2 id="stopsHeading">${t('精選景點','Places to explore','おすすめの旅先')}</h2>
       <a href="${prefix}/places/">${t('所有縣市','All places','全エリア')} ${icon('arrow-right')}</a>
     </div>
-    <div class="stops">${list.map(c=>`<a class="stop" href="${prefix}/camera/${c.slug}/">
+    <div class="stops">${list.map(c=>`<div class="stopTile"><a class="stop" href="${prefix}/camera/${c.slug}/">
       <img src="/${c.photo}" loading="lazy" alt="" width="76" height="56">
-      <span><small>${esc(c.city)} · ${esc(c.district)}</small><strong>${esc(c.name)}</strong></span>${icon('chevron-right')}</a>`).join('\n')}</div>
+      <span><small>${esc(c.city)} · ${esc(c.district)}</small><strong>${esc(c.name)}</strong></span>${icon('chevron-right')}</a>
+      <button type="button" hidden data-stop="${c.slug}" aria-haspopup="dialog" aria-label="${t('播放','Watch','ライブ再生')} · ${esc(c.name)}">${icon('play')}</button></div>`).join('\n')}</div>
   </section>`
 }
 export function journeys(cameras,id,prefix){
@@ -31,14 +32,17 @@ export function journeys(cameras,id,prefix){
         <h2 id="journeyHeading">${t('跟著天色去旅行','Follow the light','空の色をたどる旅')}</h2></div>
         <a class="returnMap" href="#top">${icon('map')}${t('回地圖','Back to map','地図へ')}${icon('chevron-up')}</a>
       </div>
-      <div class="mobileHorizon" aria-hidden="true"></div>
+      <div class="mobileHorizon"></div>
       <div class="journeyGrid">
         ${themed.map(([key,slug,...strings])=>{
           const c=cameras.find(c=>c.slug===slug)
-          return `<a class="journey" href="${prefix}/${key}/">
+          return `<div class="journeyTile"><a class="journey" href="${prefix}/${key}/">
             <img src="/${c.photo}" loading="lazy" alt="" width="640" height="360">
             <span><strong>${t(...strings)}</strong><small>${t(...strings.slice(3))}</small></span>${icon('arrow-right')}
-          </a>`
+          </a>
+          <button type="button" hidden data-journey="${key}" aria-haspopup="dialog" aria-label="${t('預覽','Preview','プレビュー')} · ${t(...strings)}">
+            ${icon('list-video')}${t('預覽','Preview','プレビュー')}
+          </button></div>`
         }).join('\n')}
       </div>
       ${destinations(cameras,id,prefix)}
