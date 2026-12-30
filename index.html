@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="max-image-preview:large">
+  <meta name="robots" content="max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#fbf8ef">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://taiwan-view.sectools.tw/">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://taiwan-view.sectools.tw/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"島嶼此刻","url":"https://taiwan-view.sectools.tw/","inLanguage":"zh-Hant"}</script>
   <title>島嶼此刻｜台灣即時影像地圖、風景直播與雷達回波</title>
-  <meta name="description" content="台灣哪裡在下雨？用島嶼此刻的台灣即時影像地圖看中央氣象署雷達回波，按天氣挑選全台 22 縣市的 63 處風景直播。從象山、日月潭到墾丁，開啟電影模式跟著雨走。">
+  <meta name="description" content="台灣哪裡在下雨？用島嶼此刻的台灣即時影像地圖看中央氣象署雷達回波，按天氣挑選全台 22 縣市的 60 處風景直播。從象山、日月潭到墾丁，開啟電影模式跟著雨走。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="島嶼此刻｜台灣即時影像地圖、風景直播與雷達回波">
@@ -24,33 +24,36 @@
   <link rel="icon" href="/assets/crest.svg">
   <link rel="preload" as="font" type="font/woff2" href="/assets/work-sans.woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/island.webp">
-  <link rel="modulepreload" href="/geo.js?v=15">
-  <link rel="modulepreload" href="/views.js?v=15">
+  <link rel="modulepreload" href="/geo.js?v=16">
+  <link rel="modulepreload" href="/views.js?v=16">
   <link rel="modulepreload" href="/illustrations.js?v=15">
   <link rel="modulepreload" href="/sea-art.js?v=15">
   <link rel="modulepreload" href="/coastline.js?v=15">
-  <link rel="preload" as="fetch" href="cameras.json?v=5" crossorigin>
+  <link rel="preload" as="fetch" href="cameras.json?v=c6d3dffa71" crossorigin>
   <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="/base.css?v=6">
-  <link rel="stylesheet" href="/style.css?v=11">
-  <link rel="stylesheet" href="/daylight.css?v=7">
+  <link rel="stylesheet" href="/base.css?v=16">
+  <link rel="stylesheet" href="/style.css?v=16">
+  <link rel="stylesheet" href="/daylight.css?v=16">
   <link rel="stylesheet" href="/weather.css?v=8">
   <link rel="stylesheet" href="/weather-filter.css?v=9">
   <link rel="stylesheet" href="/radar.css?v=10">
   <link rel="stylesheet" href="/movie.css?v=9">
   <link rel="stylesheet" href="/station-panel.css?v=11">
-  <link rel="stylesheet" href="/atlas.css?v=15">
+  <link rel="stylesheet" href="/atlas.css?v=16">
+  <link rel="stylesheet" href="/journeys.css?v=16">
+  <link rel="stylesheet" href="/folio.css?v=18">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/app.js?v=15"></script>
+  <script type="module" src="/app.js?v=18"></script>
 </head>
-<body class="closed island">
+<body class="closed island" id="top">
   <header>
-    <a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>島嶼此刻</strong></a>
+    <h1 class="masthead"><a href="./" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><span><strong>島嶼此刻</strong><small>台灣即時影像地圖</small></span></a></h1>
     <nav aria-label="主要功能">
       <button data-mode="map" aria-pressed="true">風景地圖</button>
+      <a class="journeyLink" href="#journeys">主題旅行<i data-icon="chevron-down"></i></a>
       <a href="./nearby/" data-find="nearby">附近鏡頭</a>
       <a href="./traffic/" data-find="traffic">即時路況</a>
-      <a href="./places/">景點故事</a>
+      <a class="storiesLink" href="./places/">景點故事</a>
       <button data-mode="wall" aria-pressed="false">電視牆</button>
       <button data-mode="favorites" aria-pressed="false">收藏</button>
     </nav>
@@ -114,8 +117,8 @@
     <div id="floats" aria-label="浮動直播視窗"></div>
     <aside id="storyRail">
       <div class="intro">
-        <h1>此刻的台灣</h1>
-        <p>從山到海，看全台 63 處風景直播。</p>
+        <h2>此刻的台灣</h2>
+        <p>從山到海，看全台 60 處風景直播。</p>
       </div>
       <div id="horizon" aria-hidden="true"></div>
       <div class="railActions">
@@ -146,6 +149,7 @@
         <button id="out" title="縮小" aria-label="縮小"><i data-icon="minus"></i></button>
       </div>
     </div>
+    <a href="#journeys" class="discoverCue"><i data-icon="compass"></i>主題旅行<i data-icon="chevron-down"></i></a>
     <div class="islands surface" aria-label="快速前往">
       <button data-area="台灣" aria-pressed="true">本島</button><button data-area="澎湖">澎湖</button><button data-area="金門">金門</button><button data-area="馬祖">馬祖</button>
     </div>
@@ -177,6 +181,92 @@
     <button id="collapse" aria-label="收起清單" aria-expanded="true" title="收起清單"><i data-icon="chevron-left"></i></button>
     <section id="wall" hidden aria-label="多畫面直播電視牆"></section>
   </main>
+  <section id="journeys" aria-labelledby="journeyHeading" tabindex="-1">
+    <div class="journeyBook">
+      <div class="journeyHead"><div><p>TAIWAN &nbsp; / &nbsp; 主題旅行</p>
+        <h2 id="journeyHeading">跟著天色去旅行</h2></div>
+        <a class="returnMap" href="#top"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#map"></use></svg>回地圖<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-up"></use></svg></a>
+      </div>
+      <div class="mobileHorizon" aria-hidden="true"></div>
+      <div class="journeyGrid">
+        <a class="journey" href="/sunrise/">
+            <img src="/assets/photos/6Y97q9KrhwA.webp" loading="lazy" alt="" width="640" height="360">
+            <span><strong>日出</strong><small>在山稜等第一道光</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+          </a>
+<a class="journey" href="/sunset/">
+            <img src="/assets/photos/V89we9N3ZuU.webp" loading="lazy" alt="" width="640" height="360">
+            <span><strong>夕陽</strong><small>從西岸看日落</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+          </a>
+<a class="journey" href="/night-view/">
+            <img src="/assets/photos/z_fY1pj1VBw.webp" loading="lazy" alt="" width="640" height="360">
+            <span><strong>夜景</strong><small>從街燈看到星空</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+          </a>
+<a class="journey" href="/sea-of-clouds/">
+            <img src="/assets/photos/j2L_559nCjc.webp" loading="lazy" alt="" width="640" height="360">
+            <span><strong>雲海</strong><small>沿著稜線看雲流動</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+          </a>
+<a class="journey" href="/rain/">
+            <img src="/assets/photos/HirBQsQEUeA.webp" loading="lazy" alt="" width="640" height="360">
+            <span><strong>雨景</strong><small>現在台灣哪裡在下雨？</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+          </a>
+<a class="journey" href="/snow/">
+            <img src="/assets/photos/2lVMTs_Fj0M.webp" loading="lazy" alt="" width="640" height="360">
+            <span><strong>雪景</strong><small>看看合歡山有沒有下雪</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+          </a>
+<a class="journey" href="/weather/">
+            <img src="/assets/photos/6kUEK3LVrro.webp" loading="lazy" alt="" width="640" height="360">
+            <span><strong>各地天氣</strong><small>比一比山海之間的天氣</small></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+          </a>
+      </div>
+      <section class="destinations" aria-labelledby="stopsHeading">
+    <div class="journeyHead"><h2 id="stopsHeading">精選景點</h2>
+      <a href="/places/">所有縣市 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+    </div>
+    <div class="stops"><a class="stop" href="/camera/taipingshan/">
+      <img src="/assets/photos/YcazXhwRf4g.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>宜蘭縣 · 大同鄉</small><strong>太平山景觀平台</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/xiangshan/">
+      <img src="/assets/photos/z_fY1pj1VBw.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>臺北市 · 信義區</small><strong>象山看台北</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/jiufen/">
+      <img src="/assets/photos/XSD5ptYisw8.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>新北市 · 瑞芳區</small><strong>九份山城</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/ita-thao-pier/">
+      <img src="/assets/photos/wb09WnVbSJs.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>南投縣 · 魚池鄉</small><strong>日月潭伊達邵碼頭</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/duoliang-station/">
+      <img src="/assets/photos/UCG1aXVO8H8.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>臺東縣 · 太麻里鄉</small><strong>多良車站</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/sanxiantai/">
+      <img src="/assets/photos/X_fchztvqI0.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>臺東縣 · 成功鎮</small><strong>三仙台</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/ogasawara-lookout/">
+      <img src="/assets/photos/6Y97q9KrhwA.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>嘉義縣 · 阿里山鄉</small><strong>阿里山小笠原觀景台</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/anping-sunset-platform/">
+      <img src="/assets/photos/V89we9N3ZuU.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>臺南市 · 安平區</small><strong>安平觀夕平台</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/keelung-plaza/">
+      <img src="/assets/photos/TUYZ7-9-rWw.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>基隆市 · 仁愛區</small><strong>基隆海洋廣場</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/nanliao-coast/">
+      <img src="/assets/photos/87vhu6N_AMg.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>新竹市 · 北區</small><strong>南寮海岸</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/shihmen-reservoir/">
+      <img src="/assets/photos/GUCaVR88ZFU.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>桃園市 · 大溪區</small><strong>石門水庫</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a>
+<a class="stop" href="/camera/lala-mountain/">
+      <img src="/assets/photos/YkIUZjVlhv4.webp" loading="lazy" alt="" width="76" height="56">
+      <span><small>桃園市 · 復興區</small><strong>拉拉山遊客中心</strong></span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg></a></div>
+  </section>
+      <div class="journeyFoot">
+        <span>照片為景點示意，實景請看直播。</span>
+        <a href="/#about">資料來源</a>
+        <a href="https://sectools.tw/?utm_source=taiwan-view&amp;utm_medium=referral&amp;utm_campaign=journeys_zh" rel="noopener" target="_blank">SecTools.tw</a>
+        <a href="#top">回到地圖 <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-up"></use></svg></a>
+      </div>
+    </div>
+  </section>
   <dialog id="weatherPicker" class="paper" aria-labelledby="weatherTitle" aria-describedby="weatherNote">
     <div class="titleBar"><h2 id="weatherTitle">依天氣找風景</h2><button data-close class="iconBtn" aria-label="關閉"><i data-icon="x"></i></button></div>
     <p id="weatherNote">選一種天氣，電影模式就只走訪符合的景點。</p>

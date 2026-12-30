@@ -15,7 +15,7 @@ export function composeViews(cams,{left,h,w,bottom,space},point,page,previewCard
   const n=H<305?2:3
   const top=mobile?(narrow?14:44):64
   const span=Math.max(100,H-top-6)
-  const width=Math.round(narrow?clamp(space*.257,80,120):clamp(Math.min(space*.184,span*.316),98,220))
+  const width=Math.round(narrow?clamp(space*.257,80,120):clamp(Math.min(space*.193,span*.336),98,228))
   const height=Math.round(Math.min(width*(narrow?.79:.68),span/(n+.5)))
   const mid=left+space/2
   const visible=cams.filter(c=>{
@@ -24,7 +24,7 @@ export function composeViews(cams,{left,h,w,bottom,space},point,page,previewCard
   })
   const chosen=new Set()
   let paths='',pics='',dots=''
-  const sorted=visible.filter(c=>!c.maintenance).sort((a,b)=>b.lat-a.lat)
+  const sorted=visible.filter(c=>!c.maintenance&&!c.offline).sort((a,b)=>b.lat-a.lat)
   for(const dir of [-1,1]){
     const first=(dir<0?west:east).map(slug=>sorted.find(c=>c.slug===slug)).filter(Boolean)
     const rest=sorted.filter(c=>(dir<0)===split(c)&&!first.includes(c)&&!chosen.has(c.id))
@@ -47,7 +47,7 @@ export function composeViews(cams,{left,h,w,bottom,space},point,page,previewCard
       const cx=(p.x+startX)*.5,cy=(p.y+startY)*.5-Math.min(72,Math.abs(startX-p.x)*.19)
       const route='M'+p.x+' '+p.y+'Q'+cx+' '+cy+' '+startX+' '+startY
       paths+='<path class="thread" d="'+route+'"/>'
-      pics+='<button class="floatingView" data-preview="'+c.id+'" style="--angle:'+(dir*(narrow?.55:1)*[1.4,-.9,1.1][i])+'deg;width:'+width+'px;height:'+height+'px;left:'+x+'px;top:'+y+'px" aria-label="'+t('浮動播放') + c.name+'">'+previewCard(c)+'</button>'
+      pics+='<div class="floatingView" data-preview="'+c.id+'" style="--angle:'+(dir*(narrow?.55:1)*[1.4,-.9,1.1][i])+'deg;width:'+width+'px;height:'+height+'px;left:'+x+'px;top:'+y+'px">'+previewCard(c)+'</div>'
     })
   }
   for(const c of visible){

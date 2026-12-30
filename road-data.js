@@ -20,7 +20,7 @@ export function makeFeed(changed){
     pending.add(key)
     const cancel=new AbortController(),timer=setTimeout(()=>cancel.abort(),20000)
     const remote=key!=='scenic'
-    const path=remote?base+key+'.json':'../cameras.json?v=5'
+    const path=remote?base+key+'.json':'../cameras.json?v=16'
     fetch(path,{credentials:'omit',signal:cancel.signal,referrerPolicy:'no-referrer',cache:'no-cache'}).then(r=>{
       if(!r.ok)throw Error(r.status)
       return r.json()

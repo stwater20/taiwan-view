@@ -3,14 +3,12 @@ const offset = 8 * 60
 const minuteMs = 60_000
 const dayMs = 1440 * minuteMs
 const radians = Math.PI / 180
-const latitude = 23.7 * radians
-const longitude = 120.96
 const transition = 45
 
 // NOAA solar equations evaluated at local noon, with a standard horizon.
 // Mountains, elevation and actual weather can shift observed times.
 // https://gml.noaa.gov/grad/solcalc/solareqns.PDF
-function sunTimes(localMidnight) {
+function sunTimes(localMidnight, latitude, longitude) {
   const year = new Date(localMidnight).getUTCFullYear()
   const start = Date.UTC(year, 0, 1)
   const yearMs = Date.UTC(year + 1, 0, 1) - start
@@ -40,12 +38,14 @@ function smoothstep(value) {
 }
 
 /** Estimate local sunrise/sunset and continuous sky weights at an instant. */
-export function taiwanSky(date = new Date()) {
+export function taiwanSky(date = new Date(), lat = 23.7, lng = 120.96) {
   const local = date.getTime() + offset * minuteMs
   if (!Number.isFinite(local)) throw new RangeError('Expected a valid date')
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < 0 || lat > 45 || lng < 100 || lng > 140)
+    throw new RangeError('Expected coordinates near Taiwan')
   const midnight = Math.floor(local / dayMs) * dayMs
   const now = (local - midnight) / minuteMs
-  const [rise, set] = sunTimes(midnight)
+  const [rise, set] = sunTimes(midnight, lat * radians, lng)
   const sunrise = format(rise)
   const sunset = format(set)
   const clock = format(now)

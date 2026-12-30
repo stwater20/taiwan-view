@@ -1,4 +1,4 @@
-import {makeFeed,bulletins,category,located} from './road-data.js?v=11'
+import {makeFeed,bulletins,category,located} from './road-data.js?v=16'
 import {distance,heading,matches,parsePoint} from './locator.js?v=11'
 import {finderMap} from './finder-map.js?v=15'
 import {createViewer} from './road-viewer.js?v=12'
@@ -105,7 +105,7 @@ function render(fit=false,preserve=false){
   const q=query.value.trim(),way=route.value,dir=direction.value,km=Number(radius.value)
   const savedY=preserve?list.scrollTop:0
   if(!preserve)limit=40
-  const pool=reports?bulletins(feed.get('reports')?.items||[],roads):road?roads:feed.get('scenic')?.items||[]
+  const pool=reports?bulletins(feed.get('reports')?.items||[],roads):road?roads:feed.get('scenic')?.items.filter(c=>!c.offline)||[]
   rows=pool.filter(c=>{
     if(groupIds&&!groupIds.has(c.id))return false
     if(q&&!matches(c,q))return false

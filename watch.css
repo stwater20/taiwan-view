@@ -1,0 +1,185 @@
+/* Give the stream the widest column. The field notes sit beside the player,
+   never in front of it, even while weather observations are loading. */
+.watch-title { margin: 12px 0 22px; flex-wrap: nowrap; gap: 8px 28px }
+.watch-title h1 { font-size: clamp(30px, 3vw, 46px) }
+.watch-title h1:lang(en) { font-size: clamp(28px, 2.65vw, 39px) }
+.watch-title .is-paused::before { background: #87968b; box-shadow: 0 0 0 3px #87968b24 }
+.watch-title a {
+  display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--muted);
+  min-height: 38px; min-width: 0; max-width: 36%;
+}
+.watch-title a .ic:last-child { width: 13px; height: 13px }
+.watch { gap: clamp(24px, 2.3vw, 38px) }
+.screen iframe, .quiet { box-shadow: 0 1px 4px #1a382621, 0 15px 36px -16px #1a38264f }
+.watch-actions {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px clamp(18px, 2.4vw, 36px);
+  border-bottom: 1px solid var(--line); padding: 16px 0 12px;
+}
+.watch-actions :is(a, button) { font-weight: 580; min-height: 44px; gap: 7px }
+.watch-actions .primary { padding: 9px 20px }
+.watch-actions button { margin-left: auto; color: var(--blue) }
+.watch-actions button:hover { text-decoration: underline; text-underline-offset: 4px }
+.screen .source { padding: 10px 0 15px; font-size: 13px }
+.screen .source a { padding-block: 2px }
+.screen .source > a { font-weight: 560 }
+.screen .wx-attribution { color: var(--muted); font-size: 12px; margin-top: 7px; text-align: end }
+#guideWeather[hidden] + .wx-attribution { display: none }
+.screen #guideWeather .spGrid { background: #fffcf599; padding-block: 16px }
+.quiet {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 230px; aspect-ratio: 16/9; background: #17473e; color: #fffdf6;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; gap: 10px; padding: 22px; border-radius: var(--photo-radius);
+}
+.quiet img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: .19 }
+.quiet p { max-width: 42ch; text-wrap: balance }
+.quiet a {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  margin-top: 8px; padding: 10px 18px; border-radius: 99px; color: #163e38; background: #fff0c8;
+  font-weight: 590; outline-color: white;
+}
+
+/* A pocket almanac, illustrated for the location and lit by Taiwan time. */
+.watch aside { padding-top: 0 }
+.almanac {
+  --zenith: #b9e1ee; --rim: #ffefc5; --sun: #ffc052; --light: #fffbdd;
+  --mist: #a4c8bc; --ridge: #70a699; --slope: #498379; --pine: #25584f; --water: #5bada9;
+  --digits: #153e38; --luminous: 0;
+  color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.almanac[data-period=dawn] {
+  --zenith: #efd5c5; --rim: #ffe0ab; --sun: #ff9d54;
+  --mist: #d1b6a9; --ridge: #9f9385; --slope: #657d73; --pine: #33585b; --water: #719a9b;
+}
+.almanac[data-period=dusk] {
+  --zenith: #efc3ab; --rim: #ffbd77; --sun: #fff3ad; --luminous: .56;
+  --mist: #d59572; --ridge: #a86f5f; --slope: #655865; --pine: #3c4053; --water: #8e7470;
+}
+.almanac[data-period=night] {
+  --zenith: #112c42; --rim: #56788a; --sun: #ffebb0; --light: #cddce6;
+  --mist: #31566b; --ridge: #274658; --slope: #193948; --pine: #102934; --water: #305772;
+  --digits: #fff4d7; --luminous: 1;
+}
+.local-sky {
+  position: relative; isolation: isolate; border-radius: var(--photo-radius); overflow: hidden;
+  background: linear-gradient(169deg, var(--zenith), var(--rim) 80%); color: var(--digits);
+  aspect-ratio: 360/130; min-height: 112px;
+}
+.sky-art, .sky-art svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+.sky-art .lit { opacity: var(--luminous) }
+.sky-art .high-cloud { opacity: .62 }
+.sky-art .precipitation { opacity: 0 }
+.almanac[data-period=night] .high-cloud { opacity: .13 }
+.almanac:is([data-period=dawn], [data-period=dusk]) .sun-disc { transform: translate(245px, 66px) }
+.almanac:is([data-condition=rain], [data-condition=storm], [data-condition=snow]) .precipitation { opacity: .8 }
+.almanac[data-condition=snow] .precipitation { stroke-dasharray: 1 12; stroke-linecap: round; stroke-width: 3 }
+.almanac:is([data-condition=fog], [data-condition=cloudy], [data-condition=rain], [data-condition=storm], [data-condition=snow]) .sky-art {
+  filter: saturate(.54); opacity: .76;
+}
+.almanac:is([data-condition=fog], [data-condition=cloudy], [data-condition=rain], [data-condition=storm], [data-condition=snow]) .sun-disc { opacity: .16 }
+.local-clock {
+  position: absolute; top: 12%; left: 6%; font-size: 13px; font-weight: 530;
+  letter-spacing: .08em; line-height: 1.4;
+}
+.local-clock time { display: block; font: 560 clamp(27px, 2.4vw, 36px)/1.08 var(--font); letter-spacing: -.04em }
+.local-sun, .local-sun > span { display: flex; justify-content: space-between; gap: 6px; align-items: center }
+.local-sun { margin: 13px 0 3px; color: var(--muted); font-size: 14px }
+.local-sun time { color: var(--ink); font-size: 17px; font-weight: 600 }
+.local-sun .ic { color: var(--clay) }
+.local-sun span + span .ic { color: var(--blue) }
+.almanac small { display: block; font-size: 12px; color: var(--muted); line-height: 1.55; text-wrap: pretty }
+.watch .tip {
+  background: none; box-shadow: none; border: none; margin: 22px 0 0;
+  border-radius: 0; padding: 0;
+}
+.watch .tip::before { display: none }
+.watch .tip p { margin: 11px 0 0; line-height: 1.83 }
+.watch .tip > a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: 14px; font-weight: 600; margin-top: 4px;
+}
+.watch .tip > a[target]::after { content: '↗' }
+.watch-topics {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px clamp(20px, 2.5vw, 42px);
+  padding-block: 19px; margin-top: clamp(24px, 3vw, 50px); border-block: 1px solid var(--line);
+}
+.watch-topics strong { font: bold 18px/1.5 var(--serif); color: var(--clay) }
+.watch-topics a { min-height: 42px; font-size: 15px; font-weight: 540; gap: 5px }
+.watch-topics .ic { width: 15px; height: 15px }
+.field-story { border: 0; margin-top: 0; align-items: center }
+.field-story figure { position: relative; margin: 6px; transform: rotate(-1.3deg) }
+.field-story figure img { border-radius: 3px; border: 9px solid #fffef7; box-shadow: 0 6px 12px #122b2114, 0 1px 4px #122b2124 }
+.field-story figure::after {
+  content: ""; display: block; width: 95px; aspect-ratio: 104/70;
+  position: absolute; bottom: -3px; right: -10px; transform: rotate(-16deg);
+  background: var(--clay); opacity: .83;
+  mask: var(--postmark) no-repeat center/contain;
+  -webkit-mask: var(--postmark) no-repeat center/contain;
+}
+.field-story figcaption { margin-left: 5px; padding-right: 85px }
+.field-source { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; font-size: 14px }
+.field-source a { display: inline-flex; align-items: center; min-height: 36px; gap: 6px }
+.field-source a:last-child { color: var(--muted); font-variant-numeric: tabular-nums }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-art .high-cloud { animation: pass-over 23s ease-in-out infinite alternate }
+  .sky-art .sail { animation: small-boat 12s ease-in-out infinite alternate }
+  .almanac:is([data-condition=rain], [data-condition=storm], [data-condition=snow]) .precipitation { animation: falling 1.35s linear infinite }
+  .almanac[data-condition=snow] .precipitation { animation-duration: 3.2s }
+  @keyframes pass-over { from { transform: translateX(-30px) } to { transform: translateX(32px) } }
+  @keyframes small-boat { from { transform: translate(2px, -1px) } to { transform: translate(-36px, 1px) } }
+  @keyframes falling { from { opacity: 0; transform: translate(7px, -18px) } 38%, 65% { opacity: .8 } to { opacity: 0; transform: translate(-7px,18px) } }
+}
+
+@media (max-width: 960px) {
+  .watch-title { flex-wrap: wrap; gap: 5px 15px; margin: 10px 0 15px }
+  .watch-title a { max-width: none; font-size: 14px; min-height: 30px }
+  .watch .almanac { border: none; padding: 0 }
+  .watch .tip { margin: 0 }
+}
+@media (max-width: 740px) {
+  .watch-title h1:lang(en) { font-size: clamp(23px, 5.5vw, 30px); line-height: 1.2 }
+  .watch { gap: 21px }
+  .watch aside { display: grid; grid-template-columns: minmax(0,1fr); gap: 19px }
+  .watch .tip { grid-area: auto }
+  .watch .tip p { margin-top: 7px }
+  .watch .almanac { display: grid; grid-template-columns: minmax(0, 1.2fr) 1fr; gap: 10px 23px; align-items: center }
+  .local-sky { grid-row: 1/3; aspect-ratio: auto; height: 100%; min-height: 106px }
+  .local-sun { margin: 0; flex-wrap: wrap }
+  .watch-actions { padding: 9px 0; gap: 4px; justify-content: space-between; font-size: 14px }
+  .watch-actions button { margin-left: 0 }
+  .watch-actions :is(button, a) { gap: 5px; font-size: inherit }
+  .watch-actions .primary { padding: 8px 14px }
+  .watch-topics { gap: 0 22px; padding: 14px 0 9px; margin-top: 16px }
+  .watch-topics strong { width: 100%; font-size: 17px }
+  .watch-topics a { font-size: 14px }
+  .field-story { align-items: start }
+  .field-story figure { margin-inline: 4px }
+}
+@media (max-width: 580px) {
+  .heading.watch-title h1 span { display: inline-block; margin: 0 0 0 14px; font-size: 13px }
+  .watch-title { margin-block: 8px 12px; gap: 1px }
+  .watch-title h1 { width: 100%; font-size: clamp(24px, 5.7vw, 30px) }
+  .watch-title a { font-size: 13px; min-height: 27px }
+  .watch-title a .ic { width: 15px; height: 15px }
+  .watch-actions svg.ic { width: 16px; height: 16px }
+  .screen iframe { border-radius: 11px }
+  .screen .source { padding: 8px 0 11px }
+  .screen #guideWeather .spGrid { padding-block: 11px }
+  .watch .almanac { display: block }
+  .local-sky { aspect-ratio: 360/124; height: auto; min-height: 0 }
+  .local-sun { margin: 10px 0 3px }
+  .almanac small { font-size: 12px }
+  .quiet { aspect-ratio: auto; padding: 18px }
+  .quiet h2 { font-size: 20px }
+  .quiet p { font-size: 14px }
+}
+@media (max-width: 409px) {
+  .watch-actions { font-size: 13px }
+  .watch-actions :is(a, button) { flex-direction: column; gap: 3px; min-width: 57px; padding: 2px 6px }
+  .watch-actions .primary { border-radius: 12px; min-width: 70px; padding: 6px 8px }
+  .watch-actions button { min-width: 60px }
+  .watch-actions svg.ic { width: 18px; height: 18px }
+  .watch-topics { column-gap: 16px }
+}

@@ -2,6 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://taiwan-view.sectools.tw/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/places/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/weather/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/rain/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/sunrise/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/sunset/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/sea-of-clouds/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/snow/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/night-view/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/places/taipei/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/places/new-taipei/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/places/keelung/</loc></url>
@@ -91,6 +98,13 @@
   <url><loc>https://taiwan-view.sectools.tw/traffic/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/places/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/weather/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/rain/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/sunrise/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/sunset/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/sea-of-clouds/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/snow/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/en/night-view/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/places/taipei/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/places/new-taipei/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/en/places/keelung/</loc></url>
@@ -180,6 +194,13 @@
   <url><loc>https://taiwan-view.sectools.tw/en/traffic/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/places/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/weather/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/rain/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/sunrise/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/sunset/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/sea-of-clouds/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/snow/</loc></url>
+  <url><loc>https://taiwan-view.sectools.tw/ja/night-view/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/places/taipei/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/places/new-taipei/</loc></url>
   <url><loc>https://taiwan-view.sectools.tw/ja/places/keelung/</loc></url>

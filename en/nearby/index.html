@@ -23,22 +23,23 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Nearby webcams","description":"Use a map pin, coordinates or your location to find nearby Taiwan webcams. Compare distances, landmarks, local weather and live views.","inLanguage":"en","url":"https://taiwan-view.sectools.tw/en/nearby/","isPartOf":{"@type":"WebSite","name":"Taiwan View","url":"https://taiwan-view.sectools.tw/en/"}}</script>
   <link rel="icon" href="/assets/crest.svg">
   <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="/base.css?v=6">
-  <link rel="stylesheet" href="/style.css?v=11">
+  <link rel="stylesheet" href="/base.css?v=16">
+  <link rel="stylesheet" href="/style.css?v=16">
   <link rel="stylesheet" href="/station-panel.css?v=11">
-  <link rel="stylesheet" href="/finder.css?v=15">
+  <link rel="stylesheet" href="/finder.css?v=16">
   <link rel="stylesheet" href="/road-viewer.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/finder.js?v=15"></script>
+  <script type="module" src="/finder.js?v=16"></script>
 </head>
 <body data-section="nearby">
   <header>
-    <a href="/en/" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>Taiwan View</strong></a>
+    <div class="masthead"><a href="/en/" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><span><strong>Taiwan View</strong><small>Taiwan live webcams</small></span></a></div>
     <nav aria-label="Main navigation">
       <a href="/en/">Live map</a>
+      <a class="journeyLink" href="/en/#journeys">Themes<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg></a>
       <a href="/en/nearby/" data-find="nearby" aria-current="page">Nearby</a>
       <a href="/en/traffic/" data-find="traffic">Traffic</a>
-      <a href="/en/places/">Stories</a>
+      <a class="storiesLink" href="/en/places/">Stories</a>
       <a href="/en/?mode=wall">Wall</a>
       <a href="/en/?mode=favorites">Saved</a>
     </nav>

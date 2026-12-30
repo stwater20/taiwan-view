@@ -81,18 +81,18 @@
     top:50%;max-height:100%;padding:15px 8px 15px var(--edge);
     overscroll-behavior:contain;
   }
-  .island .intro h1 {
+  .island .intro h2 {
     font-size:clamp(37px,min(3.7vw,6.65cqh),64px);
     letter-spacing:.095em;line-height:1.28;
   }
-  .island .intro h1:after {
+  .island .intro h2:after {
     width:.65em;height:.86em;vertical-align:middle;margin:-.11em 0 0 .16em;
     background:#bb702f;transform:rotate(7deg);
     mask:url(/assets/island-seal.svg) no-repeat center/contain;
     -webkit-mask:url(/assets/island-seal.svg) no-repeat center/contain;
   }
-  html[data-period=night] .island .intro h1:after { background:#ffc57d;filter:none;opacity:1 }
-  html:lang(en) .island .intro h1 { font-size:clamp(31px,2.99vw,48px);letter-spacing:-.048em }
+  html[data-period=night] .island .intro h2:after { background:#ffc57d;filter:none;opacity:1 }
+  html:lang(en) .island .intro h2 { font-size:clamp(31px,2.99vw,48px);letter-spacing:-.048em }
   .island .intro p {
     margin-top:clamp(4px,.85cqh,12px);
     font-size:clamp(14px,1.13vw,18px);line-height:1.65;letter-spacing:.04em;
@@ -179,8 +179,8 @@
   .island { --edge:22px;--side:clamp(256px,29vw,295px) }
   .island #storyRail .railActions { gap:5px }
   .island #storyRail .railActions button { padding:0 4px;gap:3px;font-size:13px }
-  .island .intro h1 { font-size:36px;letter-spacing:.055em }
-  html:lang(en) .island .intro h1 { font-size:30px }
+  .island .intro h2 { font-size:36px;letter-spacing:.055em }
+  html:lang(en) .island .intro h2 { font-size:30px }
   html:lang(ja) .island #cinema svg { display:none }
 }
 @container scene (height < 680px) {
@@ -188,7 +188,7 @@
   .island #featureHeader { margin:15px 0 9px }
   .island #spotlight p { line-height:1.62;margin:4px 0 6px }
   #spotlight .weatherLine { margin-top:9px }
-  .island .intro h1 { font-size:clamp(32px,6.35cqh,42px) }
+  .island .intro h2 { font-size:clamp(32px,6.35cqh,42px) }
 }
 @container scene (height < 585px) {
   #storyRail #horizon { height:min(14cqh,10.8vw) }
@@ -200,7 +200,7 @@
   #storyRail #horizon { display:none }
   .island #sky { top:6px }
   .island #skyToggle .skyIcon,.island #skyToggle .skyName { display:none }
-  .island #storyRail .intro h1 { font-size:28px }
+  .island #storyRail .intro h2 { font-size:28px }
   .island #storyRail #featureHeader { margin:7px 0 }
 }
 

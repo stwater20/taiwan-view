@@ -200,3 +200,14 @@ html[data-period=night] #finder :is(#overview,.mapTip,.leaflet-control-zoom a) {
 html[data-period=night] #finder #atlas .atlasMark.count:not(.focused,:hover)>span {
   background:#19464b;border-color:#ffdea6;color:#fffbe8;
 }
+
+/* A compact tool panel keeps the map in view when a filter expands. */
+#panel{background:linear-gradient(164deg,#e7f2ea 0,#fffdf7 315px);box-shadow:5px 0 24px #2d443f1c}
+#panel .sections{background:#1f493812;border:1px solid #1b514914;border-radius:18px}
+#panel .sections a[aria-current]{background:#fffdf6;border:1px solid #ffffffdc;box-shadow:0 4px 12px #1b3f3714}
+#panel .coordinate,#panel .lookup label,#panel select{background:#ffffffaa;border-color:#1c504835}
+#panel :is(.coordinate,.lookup label):focus-within{outline:2px solid #397764;outline-offset:2px}
+#gps{box-shadow:inset 0 1px 1px #ffffff54,0 3px 9px #18453b26}
+#atlas .leaflet-control-zoom,#overview,.mapTip{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffffe0}
+.atlasMark>span{box-shadow:0 0 0 4px #fff9e929,0 3px 9px #0f342b4d}
+@media(max-width:800px){.masthead .brand{display:inline-flex}.masthead small{font-size:9px}}

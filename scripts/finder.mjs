@@ -9,6 +9,8 @@ export function buildFinders({prefix,id,lang,og}){
   const tr=(zh,en,ja)=>({zh,en,ja})[id]
   const root=new URL('..'+prefix+'/',import.meta.url)
   const header=readFileSync(new URL('index.html',root),'utf8').match(/<header>[\s\S]+?<\/header>/)[0]
+    .replace('<h1 class="masthead">','<div class="masthead">').replace('</h1>','</div>')
+    .replace('href="#journeys"','href="./#journeys"')
     .replaceAll('href="./','href="'+prefix+'/')
     .replace(/<button data-mode="(.*?)".*?>(.*?)<\/button>/g,(_,key,label)=>`<a href="${prefix}/${key==='map'?'':'?mode='+key}">${label}</a>`)
     .replace(/^[ \t]*<button class="iconBtn" id="about".*?<\/button>\n/m,'')
@@ -72,13 +74,13 @@ export function buildFinders({prefix,id,lang,og}){
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <link rel="icon" href="/assets/crest.svg">
   <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="/base.css?v=6">
-  <link rel="stylesheet" href="/style.css?v=11">
+  <link rel="stylesheet" href="/base.css?v=16">
+  <link rel="stylesheet" href="/style.css?v=16">
   <link rel="stylesheet" href="/station-panel.css?v=11">
-  <link rel="stylesheet" href="/finder.css?v=15">
+  <link rel="stylesheet" href="/finder.css?v=16">
   <link rel="stylesheet" href="/road-viewer.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/finder.js?v=15"></script>
+  <script type="module" src="/finder.js?v=16"></script>
 </head>
 <body data-section="${mode}">
   ${nav}

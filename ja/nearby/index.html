@@ -23,22 +23,23 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"周辺の風景カメラ","description":"現在地、緯度経度、地図のピンから台湾の観光ライブカメラを検索。距離や方角、目印、付近の天気を確認できます。","inLanguage":"ja","url":"https://taiwan-view.sectools.tw/ja/nearby/","isPartOf":{"@type":"WebSite","name":"Taiwan View","url":"https://taiwan-view.sectools.tw/ja/"}}</script>
   <link rel="icon" href="/assets/crest.svg">
   <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="/base.css?v=6">
-  <link rel="stylesheet" href="/style.css?v=11">
+  <link rel="stylesheet" href="/base.css?v=16">
+  <link rel="stylesheet" href="/style.css?v=16">
   <link rel="stylesheet" href="/station-panel.css?v=11">
-  <link rel="stylesheet" href="/finder.css?v=15">
+  <link rel="stylesheet" href="/finder.css?v=16">
   <link rel="stylesheet" href="/road-viewer.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/finder.js?v=15"></script>
+  <script type="module" src="/finder.js?v=16"></script>
 </head>
 <body data-section="nearby">
   <header>
-    <a href="/ja/" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>Taiwan View</strong></a>
+    <div class="masthead"><a href="/ja/" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><span><strong>Taiwan View</strong><small>台湾のライブカメラ</small></span></a></div>
     <nav aria-label="メインメニュー">
       <a href="/ja/">風景地図</a>
+      <a class="journeyLink" href="/ja/#journeys">テーマ<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg></a>
       <a href="/ja/nearby/" data-find="nearby" aria-current="page">周辺</a>
       <a href="/ja/traffic/" data-find="traffic">道路情報</a>
-      <a href="/ja/places/">旅の物語</a>
+      <a class="storiesLink" href="/ja/places/">旅の物語</a>
       <a href="/ja/?mode=wall">同時視聴</a>
       <a href="/ja/?mode=favorites">保存</a>
     </nav>

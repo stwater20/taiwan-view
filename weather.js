@@ -177,14 +177,14 @@ export function weatherOverview(cameras){
     area.style.top=pin.style.top
     pin.before(area)
     const drawRow=weatherRow(list,card.querySelector('.sceneTitle').textContent)
-    const uid='sky-'+(++serial),baseLabel=card.getAttribute('aria-label')
+    const uid='sky-'+(++serial),play=card.querySelector('button')||card,baseLabel=play.getAttribute('aria-label')
     detach.push(observe(cam.slug,(obs,pending)=>{
       render(badge,obs,pending,'stamp',uid+'-card')
       drawRow(obs,pending)
       paintArea(area,obs)
       const description=obs?info(obs).detail:pending?loading:missing
       card.title=description
-      card.setAttribute('aria-label',baseLabel+' · '+description)
+      play.setAttribute('aria-label',baseLabel+' · '+description)
     }))
   }
   // The illustrated boat follows the wind on the south coast.

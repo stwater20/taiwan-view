@@ -23,22 +23,23 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"省道與快速公路影像","description":"用行車方向、里程或目前位置，查台 9 線、台 61 線等省道與快速公路即時影像。國道影像可直接前往高速公路 1968 查看。","inLanguage":"zh-Hant","url":"https://taiwan-view.sectools.tw/traffic/","isPartOf":{"@type":"WebSite","name":"島嶼此刻","url":"https://taiwan-view.sectools.tw/"}}</script>
   <link rel="icon" href="/assets/crest.svg">
   <link rel="stylesheet" href="/vendor/leaflet.css">
-  <link rel="stylesheet" href="/base.css?v=6">
-  <link rel="stylesheet" href="/style.css?v=11">
+  <link rel="stylesheet" href="/base.css?v=16">
+  <link rel="stylesheet" href="/style.css?v=16">
   <link rel="stylesheet" href="/station-panel.css?v=11">
-  <link rel="stylesheet" href="/finder.css?v=15">
+  <link rel="stylesheet" href="/finder.css?v=16">
   <link rel="stylesheet" href="/road-viewer.css?v=11">
   <script defer src="/vendor/leaflet.js"></script>
-  <script type="module" src="/finder.js?v=15"></script>
+  <script type="module" src="/finder.js?v=16"></script>
 </head>
 <body data-section="traffic">
   <header>
-    <a href="/" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><strong>島嶼此刻</strong></a>
+    <div class="masthead"><a href="/" class="brand"><img src="/assets/crest.svg" width="46" height="42" alt=""><span><strong>島嶼此刻</strong><small>台灣即時影像地圖</small></span></a></div>
     <nav aria-label="主要功能">
       <a href="/">風景地圖</a>
+      <a class="journeyLink" href="/#journeys">主題旅行<svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg></a>
       <a href="/nearby/" data-find="nearby">附近鏡頭</a>
       <a href="/traffic/" data-find="traffic" aria-current="page">即時路況</a>
-      <a href="/places/">景點故事</a>
+      <a class="storiesLink" href="/places/">景點故事</a>
       <a href="/?mode=wall">電視牆</a>
       <a href="/?mode=favorites">收藏</a>
     </nav>

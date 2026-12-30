@@ -1,6 +1,6 @@
-import {weatherOnMap} from './weather.js?v=8'
+import {weatherOnMap} from './weather.js?v=16'
 import {lang,t} from './language.js?v=5'
-import {composeViews} from './views.js?v=15'
+import {composeViews} from './views.js?v=16'
 // The relief is a Web Mercator raster. Positions stay in WGS84 across layers.
 const $ = s => document.querySelector(s)
 const coords = c => [c.lat, c.lng]
@@ -24,8 +24,11 @@ const bounds = {
 const icon = '<svg viewBox="0 0 22 18" aria-hidden="true"><rect x="0.5" y="2" width="14" height="14" rx="3" fill="white"/><path d="M16 6 20.2 3Q21.6 2 21.6 4V14Q21.6 16 20.2 15L16 12Z" fill="white"/></svg>'
 
 export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, previewCard, toast}){
-  const map = L.map('map',{attributionControl:false,zoomControl:false,zoomSnap:0.05,zoomDelta:1,minZoom:6,maxZoom:17,
+  const map = L.map('map',{attributionControl:false,zoomControl:false,zoomSnap:0.05,zoomDelta:1,minZoom:6,maxZoom:17,scrollWheelZoom:false,
     maxBounds:[[16,100],[33,139]],maxBoundsViscosity:.92,zoomAnimation:false,fadeAnimation:true})
+  // Scrolling the overview reaches the travel guide. Explicit focus enables wheel zoom.
+  map.on('focus',()=>map.scrollWheelZoom.enable())
+  map.on('blur',()=>map.scrollWheelZoom.disable())
   const overlay=$('#placeLayer'), feature=$('#feature')
   const nearWeather=weatherOnMap(overlay)
   const base=L.layerGroup().addTo(map)

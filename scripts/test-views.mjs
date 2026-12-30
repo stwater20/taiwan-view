@@ -5,6 +5,8 @@ import {readFileSync} from 'node:fs'
 globalThis.document={documentElement:{lang:'zh-Hant'}}
 const {composeViews}=await import('../views.js')
 const {coastline}=await import('../coastline.js')
+const {highlands}=await import('../highlands.js')
+const {river}=await import('../river.js')
 const cameras=JSON.parse(readFileSync(new URL('../cameras.json',import.meta.url)))
 const preview=c=>c.name
 
@@ -40,8 +42,9 @@ for(const [w,H,left] of frames){
     assert.equal(html.match(/class="lightPoint beacon"/g)?.length,cards.length)
   }
 }
-for(const svg of [coastline(),coastline()]){
+for(const svg of [coastline(),coastline(),highlands(),river()]){
   for(const [,id] of svg.matchAll(/(?:url\(#|href="#)([\w-]+)/g))assert.ok(svg.includes('id="'+id+'"'))
-  assert.match(svg,/prefers-reduced-motion/)
+  assert.match(svg,/prefers-reduced-motion|class="river"/)
+  assert.doesNotMatch(svg,/undefined|NaN|Infinity/)
 }
-console.log('Overview passed for '+frames.length+' viewport sizes, four preview groups, and coastal illustration references.')
+console.log('Overview passed for '+frames.length+' viewport sizes, four preview groups, and illustration references.')

@@ -32,8 +32,8 @@ main:has(#map[data-basemap=street]) #credits{color:#14382e;background:#fbf8efdc;
 html[data-period=night] #storyRail{
   --ink:#fffae9;--muted:#c3d8d9;--line:#fce7c147;--blue:#b3e3d1;color:var(--ink)
 }
-html[data-period=night] .intro h1{color:#fff7dc}
-html[data-period=night] .intro h1:after{filter:brightness(0) invert(1);opacity:.78}
+html[data-period=night] .intro h2{color:#fff7dc}
+html[data-period=night] .intro h2:after{filter:brightness(0) invert(1);opacity:.78}
 html[data-period=night] :is(#featureHeader span,.railLinks button,.heroTitle .heart[aria-pressed=true]){color:#ffda9e}
 html[data-period=night] #spotlight p{color:#deebea}
 html[data-period=night] :is(#showList,#featureHeader button){background:#fffbed;color:#21463a}

@@ -1,5 +1,5 @@
 import {light} from './daylight.js?v=7'
-import {watchWeather} from './weather.js?v=8'
+import {watchWeather} from './weather.js?v=16'
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const circuits=['fly','orbit','wide']
 const en=document.documentElement.lang==='en'

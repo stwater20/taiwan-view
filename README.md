@@ -2,9 +2,12 @@
 
 [繁體中文](https://taiwan-view.sectools.tw/) · [English](https://taiwan-view.sectools.tw/en/) · [日本語](https://taiwan-view.sectools.tw/ja/) · [電影模式](https://taiwan-view.sectools.tw/?film=xiangshan) · [景點索引](https://taiwan-view.sectools.tw/places/) · [回報失效直播](https://github.com/stwater20/taiwan-view/issues)
 
-探索 22 縣市的 63 處公開 YouTube 風景鏡頭。從台北象山出發，在地圖上找一段山脊、一條鐵道或一座港口，再走進每個景點的故事。
+探索 22 縣市的 63 處公開 YouTube 風景鏡頭。在地圖上找一段山脊、一條鐵道或一座港口，再走進每個景點的故事。
 
 ## 看台灣
+
+- 在[主題旅行](https://taiwan-view.sectools.tw/#journeys)挑選[即時天氣](https://taiwan-view.sectools.tw/weather/)、[下雨地點](https://taiwan-view.sectools.tw/rain/)、[日出](https://taiwan-view.sectools.tw/sunrise/)、[夕陽](https://taiwan-view.sectools.tw/sunset/)、[雲海](https://taiwan-view.sectools.tw/sea-of-clouds/)、[雪況](https://taiwan-view.sectools.tw/snow/)或[夜景](https://taiwan-view.sectools.tw/night-view/)。主題電影只走訪該路線的可用鏡頭。日出、日落可查今天或明天的水平線估計值。山稜、地形和雲層會影響實際時間。
+- 點預覽圖播放，點地名進入故事。在[景點索引](https://taiwan-view.sectools.tw/places/)用地名搜尋或展開完整清單。照片和插畫作為景點示意。
 
 - 地圖、漁船插畫和電影模式預設跟隨台灣時間。點時間可預覽[晨曦](https://taiwan-view.sectools.tw/?sky=dawn)、[白天](https://taiwan-view.sectools.tw/?sky=day)、[黃昏](https://taiwan-view.sectools.tw/?sky=dusk)、[夜晚](https://taiwan-view.sectools.tw/?sky=night)。點電影模式左上角的站名即可回首頁。
 - 照片上的天氣插畫與溫度來自附近測站。點地圖上方的時間可查觀測時間、測站及與鏡頭的概略距離。日夜預覽不會改變氣象資料。
@@ -42,16 +45,29 @@ node scripts/test-radar-motion.mjs
 node scripts/test-weather-filter.mjs
 node scripts/test-movie-pool.mjs
 node scripts/build.mjs
+node scripts/test-pages.mjs
+node scripts/test-watch.mjs
+node scripts/test-themes.mjs
+python3 -B scripts/test_streams.py
 python3 -m http.server 8000
 ```
 
 主資料在 [cameras.json](cameras.json)，英文與日文的景點名稱、鄉鎮區、影片提供者、標題、故事與提示分別在 [en/cameras.json](en/cameras.json) 和 [ja/cameras.json](ja/cameras.json)。三種語言的 slug 一一對應。建置時自動同步影片編號、位置、維護狀態與來源。
 
-首頁模板是 `scripts/map.html`。每一組雙大括號裡依序放入繁體中文、英文、日文，以直線分隔。互動功能的文字在 `language.js` 與 `movie.js`。建置後一起提交三語的首頁、`camera/`、`places/`，以及全站 `sitemap.xml` 和 `robots.txt`。全站共 267 個獨立網址，三語以 hreflang 互連。
+首頁模板是 `scripts/map.html`。每一組雙大括號裡依序放入繁體中文、英文、日文，以直線分隔。互動功能的文字在 `language.js` 與 `movie.js`。建置後一起提交三語的首頁、`camera/`、`places/`，以及全站 `sitemap.xml` 和 `robots.txt`。主題頁的文案和路線由 scripts/themes.mjs 和 theme-pools.js 產生。全站共 288 個獨立網址，三語以 hreflang 互連。
 
-導覽、贊助與頁尾的 SecTools.tw 連結使用 `utm_source=taiwan-view`、`utm_medium=referral`。utm_campaign 區分地圖和景點頁及語系，utm_content 區分導覽、頁尾、關於和贊助。建置程式檢查必填欄位與相片，產出各頁的標題、描述、正式網址、分享資訊、麵包屑及結構化資料。每個鏡頭有固定 slug。更換頻道直播時請保留 slug、核對授權並更新 id、source、channelUrl 與 uploadDate，同時更新首頁預載與 app.js 取得資料的版本參數。
+導覽、贊助與頁尾的 SecTools.tw 連結使用 `utm_source=taiwan-view`、`utm_medium=referral`。utm_campaign 區分地圖和景點頁及語系，utm_content 區分導覽、頁尾、關於和贊助。建置程式檢查必填欄位與相片，產出各頁的標題、描述、正式網址、分享資訊、麵包屑及結構化資料。每個鏡頭有固定 slug。更換頻道直播時請保留 slug、核對授權並更新 id、source、channelUrl 與 uploadDate，並檢查 scripts/stream-rules.json 的頻道及地點條件。首頁會依各語言清單內容產生版本參數。
 
-地圖標示景點概略座標，三維模型為簡化並放大起伏的示意地形。直播來源可能受延遲、維護或地區限制影響。發現頻道維護時可設 `maintenance: true`，巡遊會跳過該站。恢復後移除此欄並重新建置。網站未持續監控頻道。
+地圖標示景點概略座標，三維模型為簡化並放大起伏的示意地形。直播來源可能受延遲、維護或地區限制影響。發現頻道維護時可設 `maintenance: true`，巡遊會跳過該站。恢復後移除此欄並重新建置。此標記適用於頻道播出維修圖卡等情況，與自動檢查的 offline 欄位分開。
+
+## 直播來源自動更新
+
+[GitHub Actions 直播檢查](https://github.com/stwater20/taiwan-view/actions/workflows/streams.yml)設定為每 3 小時的第 27 分執行，實際排程視 GitHub 佇列而定。每次檢查原頻道公開的直播分頁，輪流抽查播放器，並另外查核缺漏、已停播和待更新的來源。程式只讀公開狀態，不下載影像。
+
+- [來源規則](scripts/stream-rules.json)用固定頻道 ID 和景點詞配對。以等號開頭的條件要求完整標題一致。只有唯一符合的直播且通過嵌入與來源核對，才會替換。擬變更的鏡頭會在 45 秒後再檢查一次。
+- 確認停播且找不到相符來源時，自動標為 offline，保留故事、附近景點和網址。恢復直播或有可靠新來源時，重新開放。同一景點以 slug 儲存收藏。資料不足、連線遭阻擋或只從頻道清單消失時保留原狀。若全站可確認直播少於七成，這次不寫入。
+- 變動會自動重建三語頁面、檢查站內連結、影片與主題資料，提交 main 後主動要求 GitHub Pages 建置並確認版本。YouTube 未提供上傳日的直播先顯示播放器，查到日期後再加上 VideoObject。
+- 在本機執行 python3 -B scripts/streams.py 可以預覽檢查結果。手動執行 GitHub 工作流程時可勾選 rebuild，即使沒有變動也會重新發布。
 
 ## 氣象觀測
 

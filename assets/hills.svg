@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#accfce"/><stop offset=".5" stop-color="#ffe2b2"/><stop offset="1" stop-color="#fffaeb"/></linearGradient>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#fcf3ce" stop-opacity="0"/><stop offset="1" stop-color="#fff2cf"/></linearGradient>
+  <pattern id="trees" width="90" height="156" patternUnits="userSpaceOnUse">
+   <path fill="#153f38" d="M0 156V95l6 2-5-5 8-12-3 1 6-18 5 18-3-1 8 12-5 2 10 12 13-26-7 3 12-24-5 2L52 20l12 41-5-2 12 24-7-3 13 26 6-17-3 1 6-20 4 14v72"/>
+  </pattern>
+  <path id="bird" d="M0 0q18 1 25 11Q35 1 58 4 33 7 25 17 13 4 0 0" fill="#295953"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1200v600H0z"/>
+ <circle fill="#ffeec0" cx="793" cy="196" r="133" opacity=".32"/>
+ <circle fill="#f59f58" cx="793" cy="196" r="98"/>
+ <g fill="#fff8e0" opacity=".65">
+  <path d="M81 111q85 0 123-15t49-3q25-45 66-13 25-10 47 16 48 1 84 15zM500 194q168-9 189-24 23-12 59 10l177 14zM818 149l90-10 44-17 22 4q29-42 66-16l34 17 79 22z"/>
+ </g>
+ <path fill="#9daf9d" d="M0 340 158 159l78 52 21-4 125 57 102-42 41 9 38-22 129 41 52-14 55 19 179-69 38 6 77-39 107 28v419H0"/>
+ <path fill="#679891" d="M0 177l221 85 37-15 98 31 138-17 149 29 71-5 160 68 223-116 103 15v348H0"/>
+ <path fill="url(#mist)" d="M0 218h1200v177H0z"/>
+ <path fill="#46847c" d="m0 330 161-29 190 44 94-23 93 14 148-45 126 17 172-68 62-7 91-48 63-31v446H0"/>
+ <path fill="url(#mist)" d="M0 274h1200v179H0z"/>
+ <path fill="#326b63" d="M0 271q93 13 214 61l137 64 140 25 60-14 73 2 143-45 99-8 334-97v341H0"/>
+ <path fill="url(#mist)" d="M0 297h1200v235H0z"/>
+ <path fill="#265953" d="m0 340 190 38 145 60 194 22 105-8 238-53 76 3 252-91v289H0"/>
+ <path fill="#153f38" d="M0 427q316 91 491 77t328-44 381-89v229H0"/>
+ <path fill="url(#trees)" d="M0 338h1200v130H0z" transform="rotate(-4 600 470) translate(0 17)"/>
+ <use href="#bird" x="537" y="138"/><use href="#bird" transform="translate(458 164) scale(.65) rotate(-9)"/>
+ <use href="#bird" transform="translate(500 103) scale(.58) rotate(8)"/>
+</svg>

@@ -19,7 +19,7 @@
     "channelUrl": "https://www.youtube.com/@taipeitravelofficial"
   },
   {
-    "id": "wb09WnVbSJs",
+    "id": "5wfa6rThntk",
     "name": "日月潭伊達邵碼頭",
     "city": "南投縣",
     "district": "魚池鄉",
@@ -27,15 +27,16 @@
     "lng": 120.93028,
     "category": "湖泊",
     "channel": "Itathau Visitor Center",
-    "source": "https://www.youtube.com/watch?v=wb09WnVbSJs",
+    "source": "https://www.youtube.com/watch?v=5wfa6rThntk",
     "photo": "assets/photos/wb09WnVbSJs.webp",
     "slug": "ita-thao-pier",
     "landmark": "排成一列的九隻青蛙",
     "story": "日月潭的九隻青蛙，有一組是橫著排的。從伊達邵碼頭廣場走向登船浮排，沿途的引橋上就有這群小公仔。有的揹著東西，還有一隻騎著單車，跟水蛙頭步道旁層層往上疊的九蛙各有趣味。\n\n碼頭背後的伊達邵是邵族重要的聚落。從商圈走到湖邊，穿過八角亭旁的廣場，腳下的路便換成一段段水路。每逢遊艇靠岸，原本分散在湖面上的人，又從窄窄的引橋匯回街上。",
     "tip": "白天等一班遊艇離開碼頭，看看船尾兩道水紋向外推開，要過多久，岸邊的倒影才會重新連成一片。",
     "reference": "https://data.gov.tw/dataset/7777",
-    "uploadDate": "2026-12-10T15:23:19-08:00",
-    "channelUrl": "https://www.youtube.com/channel/UCqSwmN_PNRjWmvedMMN8SmQ"
+    "uploadDate": "2026-12-25T21:55:38-08:00",
+    "channelUrl": "https://www.youtube.com/channel/UCqSwmN_PNRjWmvedMMN8SmQ",
+    "previousId": "wb09WnVbSJs"
   },
   {
     "id": "6Y97q9KrhwA",
@@ -248,7 +249,7 @@
     "channelUrl": "https://www.youtube.com/channel/UC5FiBoG6GcB5QqsiOsGe22A"
   },
   {
-    "id": "TUYZ7-9-rWw",
+    "id": "KWRYACSqp-k",
     "name": "基隆海洋廣場",
     "city": "基隆市",
     "district": "仁愛區",
@@ -256,15 +257,16 @@
     "lng": 121.74079,
     "category": "城市",
     "channel": "中嘉新聞",
-    "source": "https://www.youtube.com/watch?v=TUYZ7-9-rWw",
+    "source": "https://www.youtube.com/watch?v=KWRYACSqp-k",
     "photo": "assets/photos/TUYZ7-9-rWw.webp",
     "slug": "keelung-plaza",
     "story": "從基隆火車站走到海洋廣場，只消一小段路就到了內港。這座廣場沿著港岸鋪開，一邊接著市區街道，另一邊是船隻往來的水面。沿海走與進城逛廟口，在這裡恰好是散步的兩個方向。\n\n認基隆有兩個好記的線索。山坡上的白色英文字母拼出城市的名字，天上還有一群更自在的常客。黑鳶有時在港灣上空盤旋，翅膀幾乎不動，繞了幾圈，已經換了一個高度。",
     "tip": "白天可以找找港灣上空盤旋的鳥影。傍晚就看岸邊的燈，留心船經過後倒影會晃動多久。",
     "landmark": "火車站前就是基隆的海",
     "reference": "https://data.gov.tw/dataset/7777",
-    "uploadDate": "2026-09-08T19:04:39-07:00",
-    "channelUrl": "https://www.youtube.com/@HOMEPLUSNEWS"
+    "uploadDate": "2026-12-29T00:22:26-08:00",
+    "channelUrl": "https://www.youtube.com/@HOMEPLUSNEWS",
+    "previousId": "TUYZ7-9-rWw"
   },
   {
     "id": "j2L_559nCjc",
@@ -377,7 +379,8 @@
     "landmark": "花崗岩裡藏著一座海堡",
     "reference": "https://data.gov.tw/dataset/7777",
     "uploadDate": "2025-11-21T23:31:39-08:00",
-    "channelUrl": "https://www.youtube.com/channel/UC-872EuZ5fJZvl0PJdJg3Mw"
+    "channelUrl": "https://www.youtube.com/channel/UC-872EuZ5fJZvl0PJdJg3Mw",
+    "offline": true
   },
   {
     "id": "91PfFoqvuUk",
@@ -418,7 +421,7 @@
     "channelUrl": "https://www.youtube.com/@ymsnpinfo"
   },
   {
-    "id": "JbYreNO6deY",
+    "id": "I8riVOVEb-4",
     "name": "外澳沙灘",
     "city": "宜蘭縣",
     "district": "頭城鎮",
@@ -426,15 +429,16 @@
     "lng": 121.8415,
     "category": "海岸",
     "channel": "東北角及宜蘭海岸國家風景區管理處",
-    "source": "https://www.youtube.com/watch?v=JbYreNO6deY",
+    "source": "https://www.youtube.com/watch?v=I8riVOVEb-4",
     "photo": "assets/photos/JbYreNO6deY.webp",
     "slug": "waiao-beach",
     "story": "外澳最鮮明的兩種顏色，在海水和沙灘交界的地方。烏石港旁這片海岸有一段細黑沙，白浪鋪上岸，退回去時留下一層水光，片刻之間，腳下的沙地也能映出天空。\n\n烏石港北邊的外澳服務區有一身醒目的黃，外形有人說像飛行傘，也有人覺得像艘船。坐在面海的窗邊，可以望向遠處的龜山島，再把目光往近處移，等著衝浪的人在下一道浪頭上站起來。",
     "tip": "挑光線斜照沙灘的時候看。前一道浪退下去，下一道還沒到，濕沙上有短短幾秒能映出天色。",
     "landmark": "外澳黑沙灘前的白色浪線",
     "reference": "https://www.necoast-nsa.gov.tw/Attraction-Content.aspx?a=277&area=160%2C166&cat=&fromCnt=0&l=1&listid=106&p=1&q=",
-    "uploadDate": "2026-12-15T02:49:56-08:00",
-    "channelUrl": "https://www.youtube.com/@necoastnsa2903"
+    "uploadDate": "2026-12-28T16:09:53-08:00",
+    "channelUrl": "https://www.youtube.com/@necoastnsa2903",
+    "previousId": "JbYreNO6deY"
   },
   {
     "id": "Bc6PX90YfrY",
@@ -475,7 +479,7 @@
     "channelUrl": "https://www.youtube.com/@TaoyuanTravel"
   },
   {
-    "id": "87vhu6N_AMg",
+    "id": "eSHDdLpJ44k",
     "name": "南寮海岸",
     "city": "新竹市",
     "district": "北區",
@@ -483,15 +487,16 @@
     "lng": 120.92806,
     "category": "海岸",
     "channel": "中央氣象署",
-    "source": "https://www.youtube.com/watch?v=87vhu6N_AMg",
+    "source": "https://www.youtube.com/watch?v=eSHDdLpJ44k",
     "photo": "assets/photos/87vhu6N_AMg.webp",
     "slug": "nanliao-coast",
     "story": "新竹市的海岸從北端的南寮一路往南，直到南港，長約十七公里。從南寮旅遊服務中心往海邊走，先經過放風箏的大草坪，再往前就是新竹漁港。這一小段路上，抬頭和低頭都找得到風的痕跡。\n\n草坪上，風箏線拉直了，手上的捲軸跟著轉。到了海邊，陣風吹過水面，把原本連成一片的天光揉成細碎的亮點。南寮還辦過風箏衝浪比賽，選手借著海風的力道，踩著板子躍出浪頭。",
     "tip": "午後試著找一片反光的海面，看看細碎的波紋從哪一頭開始變密，又往哪個方向移動。",
     "landmark": "從南寮出發的十七公里",
     "reference": "https://tourism.hccg.gov.tw/about-city",
-    "uploadDate": "2026-12-08T23:10:37-08:00",
-    "channelUrl": "https://www.youtube.com/@cwa-tw"
+    "uploadDate": "2026-12-29T08:35:23-08:00",
+    "channelUrl": "https://www.youtube.com/@cwa-tw",
+    "previousId": "87vhu6N_AMg"
   },
   {
     "id": "AE1wiaqDZjw",
@@ -703,7 +708,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCYf1qeOSJTj1h1h6xx9i2_A"
   },
   {
-    "id": "cVxpg5d_D58",
+    "id": "Gh58OyPDSHU",
     "name": "日月潭慈恩塔",
     "city": "南投縣",
     "district": "魚池鄉",
@@ -711,18 +716,19 @@
     "lng": 120.92081,
     "category": "湖泊",
     "channel": "慈恩塔",
-    "source": "https://www.youtube.com/watch?v=cVxpg5d_D58",
+    "source": "https://www.youtube.com/watch?v=Gh58OyPDSHU",
     "photo": "assets/photos/cVxpg5d_D58.webp",
     "slug": "cien-pagoda",
     "landmark": "在海拔一千公尺讀日月潭",
     "story": "日月潭畔的沙巴蘭山高九百五十四公尺，山頂再加一座約四十六公尺的慈恩塔，剛好湊成海拔一千公尺。這座一九七一年落成的塔，是蔣中正為了紀念母親王太夫人而建。\n\n通往塔前的石階約七百公尺長，每走一百公尺，就有刻在腳邊的數字提醒進度。到了高處，把目光沿著湖岸繞一圈，東北側的水域寬廣，西南側逐漸收成彎弧，正好用來辨認地名裡的日與月。",
     "tip": "晴天試著找伸入湖中的涵碧半島，再分辨遠近兩段岸線。山影落在水面時，岸邊的彎折會更有層次。",
     "reference": "https://data.gov.tw/dataset/7777",
-    "uploadDate": "2026-07-19T17:23:42-07:00",
-    "channelUrl": "https://www.youtube.com/channel/UC4IvKKR24o_DWD90-Z8D32A"
+    "uploadDate": "2026-12-25T21:47:24-08:00",
+    "channelUrl": "https://www.youtube.com/channel/UC4IvKKR24o_DWD90-Z8D32A",
+    "previousId": "cVxpg5d_D58"
   },
   {
-    "id": "WPyTRZKGgNk",
+    "id": "qKs4uMNFsq0",
     "name": "鳶峰星空",
     "city": "南投縣",
     "district": "仁愛鄉",
@@ -730,15 +736,16 @@
     "lng": 121.23709,
     "category": "山林",
     "channel": "臺北天文館YT",
-    "source": "https://www.youtube.com/watch?v=WPyTRZKGgNk",
+    "source": "https://www.youtube.com/watch?v=qKs4uMNFsq0",
     "photo": "assets/photos/WPyTRZKGgNk.webp",
     "slug": "yuanfeng-sky",
     "landmark": "把整片夜空收進一個圓",
     "story": "鳶峰坐落在海拔約二千七百五十公尺的合歡山區。這裡設有觀星平台，也是臺灣第一座獲國際認證的暗空公園的一部分。臺北天文館把全天域攝影機架在遊客中心，白天看雲，入夜後就能守著星光。\n\n看全天域影像時，可以先想像自己仰躺在山上。圓心對著頭頂，越接近圓周，視線就越靠近地平線。偶爾有一角星光漸暗，過一陣子又亮回來，值得看看有沒有一片薄雲正緩緩越過頭頂。",
     "tip": "挑月亮還沒升起的晴夜，認一組靠得很近的亮星。隔半小時回來，以圓周的山影為準，看看它們移了多遠。",
     "reference": "https://travel.nantou.gov.tw/attractions/yuanfeng-observation-deck/",
-    "uploadDate": "2026-12-12T18:04:08-08:00",
-    "channelUrl": "https://www.youtube.com/channel/UCEdZXvctNcZNikVP26UYucA"
+    "uploadDate": "2026-12-29T15:49:17-08:00",
+    "channelUrl": "https://www.youtube.com/channel/UCEdZXvctNcZNikVP26UYucA",
+    "previousId": "WPyTRZKGgNk"
   },
   {
     "id": "bsmxwRLdB3k",
@@ -831,7 +838,8 @@
     "tip": "四月若遇上花開，挑微風過後的幾分鐘，從枝葉的空隙往下看，一朵白花落到草地上要轉幾圈？",
     "reference": "https://romantichakka.hakka.gov.tw/attraction/Spot?a=928&cate=901&dist=&fromlist=1&id=1055&p=21&q=",
     "uploadDate": "2026-12-13T16:46:15-08:00",
-    "channelUrl": "https://www.youtube.com/channel/UCHU7zLbzKVDrVqTGP3X8ezg"
+    "channelUrl": "https://www.youtube.com/channel/UCHU7zLbzKVDrVqTGP3X8ezg",
+    "offline": true
   },
   {
     "id": "TrWoNJ-wcq8",

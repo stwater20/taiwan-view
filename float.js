@@ -1,4 +1,4 @@
-import {watchWeather} from './weather.js?v=8'
+import {watchWeather} from './weather.js?v=16'
 import {t} from './language.js?v=5'
 export function floatingPlayers({frame,icon,openPlayer,toast}){
   const root=document.querySelector('#floats')

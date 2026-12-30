@@ -1,14 +1,17 @@
 import {stationPanel} from './station-panel.js?v=11'
-import {weatherOverview,watchWeather} from './weather.js?v=8'
+import {weatherOverview,watchWeather} from './weather.js?v=16'
 import {observe} from './weather-source.js?v=8'
 import {createWeatherFilter} from './weather-filter.js?v=9'
-import {cinema} from './movie.js?v=10'
+import {cinema} from './movie.js?v=16'
 import {createRadar} from './radar.js?v=10'
-import {initDaylight} from './daylight.js?v=7'
+import {themePools} from './theme-pools.js?v=1'
+import {initDaylight,light} from './daylight.js?v=7'
 import {lang,t} from './language.js?v=5'
+import {river} from './river.js?v=1'
+import {highlands} from './highlands.js?v=1'
 import {coastline} from './coastline.js?v=15'
-import {createMap} from './geo.js?v=15'
-import {floatingPlayers} from './float.js?v=9'
+import {createMap} from './geo.js?v=16'
+import {floatingPlayers} from './float.js?v=16'
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const mobile=()=>matchMedia('(max-width: 800px)').matches
@@ -24,30 +27,49 @@ function toast(msg){
 }
 $$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
 initDaylight()
-$('#horizon').innerHTML=coastline()
-const cams=await fetch('cameras.json?v=5').then(r=>r.json()).catch(()=>{
+const horizon=$('#horizon')
+const landscapes={river,highlands,coastline}
+// Only one SVG is mounted. Shift it into the field guide on small screens.
+function dockPrint(){
+  if(mobile())$('.mobileHorizon').append(horizon)
+  else $('#storyRail .intro').after(horizon)
+}
+dockPrint()
+matchMedia('(max-width: 800px)').addEventListener('change',dockPrint)
+function illustrate(c){
+  const group=c.categoryZh||c.category
+  const scene=group==='山林'||group==='湖泊'?'highlands':group==='城市'?'river':'coastline'
+  if(scene===horizon.dataset.scene)return
+  horizon.dataset.scene=scene
+  horizon.innerHTML=landscapes[scene]()
+}
+const catalog=await fetch($('link[rel="preload"][as="fetch"]').href).then(r=>r.json()).catch(()=>{
   $('#list').innerHTML='<div class="empty">'+t('鏡頭資料暫時無法載入')+'<a href="./">'+t('重新整理')+'</a></div>'
   return []
 })
+const cams=catalog.filter(c=>!c.offline)
 const byId=id=>cams.find(c=>c.id===id)
-const saved=new Set(load('saved',[]).filter(byId))
-const slots=load('slots',[]).map(byId).filter(Boolean)
-for(const c of cams)if(slots.length<4&&!slots.includes(c))slots.push(c)
+const storedCamera=key=>catalog.find(c=>key && (c.slug===key || c.id===key || c.previousId===key))
+const saved=new Set(load('saved',[]).map(storedCamera).filter(Boolean).map(c=>c.slug))
+const slots=load('slots',[]).map(storedCamera).filter(c=>c&&!c.offline&&!c.maintenance)
+if(saved.size)store('saved',[...saved])
+if(slots.length)store('slots',slots.map(c=>c.slug))
+for(const c of cams)if(slots.length<4&&!c.maintenance&&!slots.includes(c))slots.push(c)
 let mode='map',topic='全部',city='',selection=null,results=cams,playing=null
 const view=$('#feature'),list=$('#list'),query=$('#query'),wall=$('#wall'),player=$('#player'),picker=$('#picker')
 const normalize=s=>s.replace(/臺/g,'台').replace(/[\s’'\-]+/g,'').toLowerCase()
-const matches=(c,q)=>normalize(c.city+c.district+c.name+c.category+c.channel+(c.cityZh||'')+(c.nameZh||'')+(c.slug||'')+(c.id==='z_fY1pj1VBw'?'台北101Taipei101':'')).includes(normalize(q))
+const matches=(c,q)=>normalize(c.city+c.district+c.name+c.category+c.channel+(c.cityZh||'')+(c.nameZh||'')+(c.slug||'')+(c.slug==='xiangshan'?'台北101Taipei101':'')).includes(normalize(q))
 const place=c=>'<span class="location">'+icon('map-pin')+c.city+' · '+c.district+'</span>'
 const label=c=>'<span class="name">'+c.name+'</span>'+place(c)
 const cover=(c,lazy=true)=>'<img class="cover" alt="" '+(lazy?'loading="lazy"':'')+' src="'+(c.photo?'/'+c.photo:'https://i.ytimg.com/vi/'+c.id+'/mqdefault.jpg')+'">'
-const heart=c=>'<button class="heart" data-save="'+c.id+'" aria-pressed="'+saved.has(c.id)+'" aria-label="'+t('收藏') + c.name+'">'+icon('heart')+'</button>'
+const heart=c=>'<button class="heart" data-save="'+c.id+'" aria-pressed="'+saved.has(c.slug)+'" aria-label="'+t('收藏') + c.name+'">'+icon('heart')+'</button>'
 const ext=c=>'<a href="'+c.source+'" target="_blank" rel="noopener">YouTube</a>'
 const row=c=>'<div class="row'+(c===selection?' active':'')+'" data-id="'+c.id+'"><button class="thumb" data-play="'+c.id+'" aria-label="'+t('播放') + c.name+'">'+cover(c)+live(c)+'</button><button class="caption" data-select="'+c.id+'" title="'+t('在地圖上看') + c.name+'">'+label(c)+'</button>'+heart(c)+'</div>'
 function previewCard(c){
   const short={xiangshan:'Taipei', 'ita-thao-pier':'Sun Moon Lake', 'ogasawara-lookout':'Alishan', 'duoliang-station':'Duoliang', 'shihmen-reservoir':'Shihmen', 'anping-sunset-platform':'Anping'}
   const ja={xiangshan:'象山と台北', 'ita-thao-pier':'日月潭', 'ogasawara-lookout':'阿里山','anping-sunset-platform':'安平の夕日'}
   const title=lang==='ja'?(ja[c.slug]||c.name):lang==='en'?(short[c.slug]||c.name):c.name.replace('日月潭伊達邵碼頭','日月潭').replace('阿里山小笠原觀景台','阿里山').replace('阿里山二延平步道','二延平步道').replace('奎壁山摩西分海','摩西分海')
-  return '<span class="pane">'+cover(c,false)+live(c)+'<span class="sceneTitle">'+title+'</span><span class="watchNow">'+icon('play')+'</span></span>'
+  return '<button class="pane" aria-label="'+t('浮動播放')+c.name+'">'+cover(c,false)+'<span class="watchNow">'+icon('play')+'</span></button><a class="sceneTitle" href="./camera/'+c.slug+'/" title="'+c.name+'">'+title+'</a>'
 }
 const weather=createWeatherFilter({cams,lang,observe,icon,choose:chooseWeather,changed:weatherChanged})
 const heading=$('#featureHeader span'),originalHeading=heading.textContent
@@ -61,21 +83,24 @@ function clearMap(reset){
     expand(false);refresh()
   }else select(null)
 }
-let spotlight=cams[0],sequence=[],stopSpot,stopPreview,stopPlayer
+const opening={day:'ita-thao-pier',night:'xiangshan',dusk:'anping-sunset-platform',dawn:'sanxiantai'}
+let spotlight=cams.find(c=>c.slug===opening[light.period])||cams[0],sequence=[],stopSpot,stopPreview,stopPlayer
 const link=c=>'./camera/'+c.slug+'/'
 function languageLinks(c){
   $$('.language').forEach(a=>{
     const next=new URL(a.href)
+    next.hash=location.hash==='#journeys'?'journeys':''
     next.searchParams.delete('place')
     if(weather.kind)next.searchParams.set('weather',weather.kind)
     else next.searchParams.delete('weather')
-    if(c&&(selection===c||(!weather.kind&&c!==cams[0])))next.searchParams.set('place',c.slug)
+    if(c&&selection===c&&next.hash!=='#journeys')next.searchParams.set('place',c.slug)
     a.href=next.href
   })
 }
 function featureSpot(c){
   if(!c||(weather.kind&&!results.includes(c)))return
   spotlight=c
+  illustrate(c)
   const preview=c.story.split(/(?<=[。!?]|\. )/)[0]
   const placeName=lang==='en'?c.district+', '+c.city:c.city+' · '+c.district
   $('#spotlight').innerHTML=`<div class="print">
@@ -92,8 +117,11 @@ function featureSpot(c){
   </div>`
   $('#spotlight p').textContent=preview
   stopSpot?.()
-  stopSpot=watchWeather(c,$('#spotlight .weatherLine'))
+  const stopLine=watchWeather(c,$('#spotlight .weatherLine'))
+  const stopSky=observe(c.slug,obs=>horizon.dataset.weather=obs?.kind||'')
+  stopSpot=()=>{stopLine();stopSky()}
   languageLinks(c)
+  $$('#viewLayer .thread').forEach((el,i)=>el.classList.toggle('selected',c===sequence[i]))
   $$('#viewLayer [data-preview],#viewLayer [data-point]').forEach(el=>el.classList.toggle('current',(el.dataset.preview||el.dataset.point)===c.id))
 }
 function viewsChanged(ids){
@@ -109,7 +137,7 @@ function cueStep(delta){
 $('#prev').onclick=()=>cueStep(-1)
 $('#next').onclick=()=>cueStep(1)
 const map=createMap({mobile,previewCard,viewsChanged,onSelect:(c,open)=>open?openPlayer(c):select(c),onClose:clearMap,onGroup:group=>showPicker(group),toast})
-let chasing=false
+let chasing=false,activeRoute=null
 const radar=createRadar({map,icon,pool:()=>results,change:radarChanged,play:playRain,toggle:toggleRadar})
 function renderPreview(){
   stopPreview?.()
@@ -145,6 +173,7 @@ function weatherSpotlight(){
   $('#prev').disabled=$('#next').disabled=active&&results.length<2
   if(active&&!results.length){
     stopSpot?.()
+    horizon.removeAttribute('data-weather')
     spotlight=null
     $('#spotlight').textContent=weather.emptyText()
   }else if(!spotlight||(active&&!results.includes(spotlight))){
@@ -154,7 +183,7 @@ function weatherSpotlight(){
 }
 function refresh(action=''){
   const faves=mode==='favorites'
-  const scope=cams.filter(c=>(!faves||saved.has(c.id))&&(topic==='全部'||(c.categoryZh||c.category)===topic)&&(!city||city===c.city)&&matches(c,query.value))
+  const scope=cams.filter(c=>(!faves||saved.has(c.slug))&&(topic==='全部'||(c.categoryZh||c.category)===topic)&&(!city||city===c.city)&&matches(c,query.value))
   weather.setScope(scope)
   results=weather.kind?scope.filter(c=>weather.matches(c)):scope
   if(!results.includes(selection))selection=null
@@ -168,7 +197,7 @@ function refresh(action=''){
   $('#cityTag').innerHTML=city?'<button data-city="">'+city+icon('x')+'</button>':''
   $$('[data-city]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===city))
   $$('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.topic===topic))
-  const empty=faves&&!saved.size
+  const empty=faves&&!cams.some(c=>saved.has(c.slug))
   if(weather.kind&&!results.length&&!empty){
     weather.showEmpty(list,t('清除篩選'))
   }else if(results.length){
@@ -187,8 +216,8 @@ function filter(){
   if(results.length===1&&spotlight!==results[0])featureSpot(results[0])
 }
 function save(c){
-  const add=!saved.has(c.id)
-  if(add)saved.add(c.id);else saved.delete(c.id)
+  const add=!saved.has(c.slug)
+  if(add)saved.add(c.slug);else saved.delete(c.slug)
   store('saved',[...saved])
   $$('[data-save="'+c.id+'"]').forEach(el=>el.setAttribute('aria-pressed',add))
   if(mode==='favorites')refresh()
@@ -211,10 +240,11 @@ function collapse(closed){
 }
 function switchMode(next){
   floats.closeAll()
+  if(next==='wall'&&location.hash==='#journeys')history.replaceState(null,'',location.pathname+location.search)
   if(next==='wall'&&radar.enabled)toggleRadar(false)
   if(mode==='wall')wall.replaceChildren()
   mode=next
-  $$('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
+  $$('nav button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
   wall.hidden=mode!=='wall'
   document.body.classList.toggle('watch',!wall.hidden)
   for(const el of $('main').children)if(el!==wall)el.inert=!wall.hidden
@@ -261,12 +291,16 @@ function step(n){
   openPlayer(pool[(pool.indexOf(playing)+n+pool.length)%pool.length])
 }
 function checkHash(){
-  const c=byId(new URLSearchParams(location.hash.slice(1)).get('watch'))
+  const c=storedCamera(new URLSearchParams(location.hash.slice(1)).get('watch'))
+  if(c?.offline){location.replace(link(c));return}
   if(location.hash==='#about'&&!$('#info').open)$('#info').showModal()
   if(c){if(mode==='wall')switchMode('map');select(c);openPlayer(c,true)}
   else if(player.open)player.close()
 }
-window.addEventListener('hashchange',checkHash)
+window.addEventListener('hashchange',()=>{
+  if(['#journeys','#top'].includes(location.hash))languageLinks(spotlight)
+  checkHash()
+})
 async function share(button){
   const url=new URL(link(playing),location.href).href
   try{
@@ -301,7 +335,7 @@ function showPicker(items,index){
     const prev=slots.indexOf(c)
     if(prev===index)return
     if(prev>=0){slots[prev]=slots[index];$$('.tile')[prev].innerHTML=tile(prev)}
-    slots[index]=c;store('slots',slots.map(c=>c.id))
+    slots[index]=c;store('slots',slots.map(c=>c.slug))
     $$('.tile')[index].innerHTML=tile(index)
     $('#wallStop').disabled=!$('#wall iframe')
   }
@@ -334,7 +368,8 @@ document.addEventListener('click',e=>{
   }
   if(!b)return
   const d=b.dataset
-  if(d.preview){featureSpot(byId(d.preview));floats.launch(byId(d.preview),b)}
+  const preview=b.closest('[data-preview]')?.dataset.preview
+  if(preview){featureSpot(byId(preview));floats.launch(byId(preview),b)}
   else if(d.mode){switchMode(d.mode);if(d.mode==='map')$('#home').click()}
   else if(d.save)save(byId(d.save))
   else if(d.play)openPlayer(byId(d.play))
@@ -382,7 +417,7 @@ document.addEventListener('keydown',e=>{
   if(player.open&&['ArrowLeft','ArrowRight'].includes(e.key)){step(e.key==='ArrowLeft'?-1:1);return}
   if($('dialog[open]')||mode==='wall')return
   if(e.key==='Escape'){menu('filter',false);menu('layers',false);collapse(true);expand(false);select(null)}
-  if(e.key==='/'&&document.activeElement!==query){e.preventDefault();collapse(false);if(mobile())expand(true);query.focus()}
+  if(e.key==='/'&&document.activeElement!==query){e.preventDefault();window.scrollTo(0,0);collapse(false);if(mobile())expand(true);query.focus()}
 })
 matchMedia('(max-width: 800px)').addEventListener('change',()=>{if(mode!=='wall'){collapse(true);expand(false);select(null)}})
 function openResults(){
@@ -397,6 +432,7 @@ function setWeather(key){
   else url.searchParams.delete('weather')
   url.searchParams.delete('film')
   url.searchParams.delete('place')
+  url.searchParams.delete('theme')
   history.replaceState(null,'',url)
   pendingLink=null
 }
@@ -423,8 +459,9 @@ function weatherChanged(){
   if(room.open){
     if(chasing)film.updatePool(radar.route,radar.label)
     else{
-      film.updatePool(results)
-      if(!results.length)openResults()
+      const remaining=activeRoute?.length?results.filter(c=>activeRoute.includes(c.slug)):results
+      film.updatePool(remaining)
+      if(!remaining.length)openResults()
     }
   }
   if(picker.open&&moved&&$$('#picker [data-pick]').some(b=>!results.includes(byId(b.dataset.pick))))picker.close()
@@ -487,9 +524,18 @@ function playRain(){
   history.replaceState(null,'',url)
   film(radar.route[0],radar.route,radar.label,true,()=>radar.latestCanvas)
 }
-room.addEventListener('close',()=>{chasing=false})
-function launchFilm(first){
-  const pool=results.filter(c=>!c.maintenance)
+room.addEventListener('close',()=>{
+  chasing=false
+  activeRoute=null
+  const url=new URL(location.href)
+  url.searchParams.delete('film')
+  url.searchParams.delete('theme')
+  history.replaceState(null,'',url)
+})
+function launchFilm(first,theme){
+  const route=Object.hasOwn(themePools,theme)?themePools[theme]:null
+  const available=results.filter(c=>!c.maintenance)
+  const pool=route?.length?route.map(slug=>available.find(c=>c.slug===slug)).filter(Boolean):available
   if(!pool.length){
     openResults()
     const url=new URL(location.href)
@@ -499,7 +545,9 @@ function launchFilm(first){
   }
   floats.closeAll()
   if(first?.maintenance)toast(t('此景點近期維護中，將從其他景點開始巡遊'))
-  film(pool.includes(first)?first:pool[0],pool,weather.label)
+  activeRoute=route
+  const title=route?document.querySelector('.journey[href$="/'+theme+'/"] strong')?.textContent:''
+  film(pool.includes(first)?first:pool[0],pool,weather.label||title||'')
 }
 function followLink(){
   // The station index can finish before its debounced results reach the map.
@@ -511,20 +559,20 @@ function followLink(){
   }
   pendingLink=null
   const slug=params.get('film')
-  if(slug){launchFilm(cams.find(c=>c.slug===slug));return}
+  if(slug){launchFilm(cams.find(c=>c.slug===slug),params.get('theme'));return}
   if(['favorites','wall'].includes(params.get('mode'))){switchMode(params.get('mode'));return}
   checkHash()
   const requested=results.find(c=>c.slug===params.get('place'))
   if(requested)select(requested)
+  else if(catalog.some(c=>c.slug===params.get('place')&&c.offline))location.replace(link({slug:params.get('place')}))
 }
 function playResults(){
   pendingLink=null
   launchFilm(spotlight)
 }
 $('#cinema').onclick=$('#listFilm').onclick=playResults
-if(!sequence.length)viewsChanged(cams.slice(0,6).map(c=>c.id))
 let pendingLink=new URLSearchParams(location.search)
-const requestedWeather=pendingLink.get('weather')
+const requestedWeather=pendingLink.get('theme')==='rain'?'rain':pendingLink.get('weather')
 if(requestedWeather)weather.set(requestedWeather)
 let fittingWeather=!weather.ready
 if(requestedWeather&&!weather.kind)pendingLink.delete('film')
