@@ -20,6 +20,35 @@ concurrency:
   group: traffic-feeds
   cancel-in-progress: false
 jobs:
+  stream-watchdog:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Check for an overdue live stream refresh
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/streams.yml/runs?branch=main&per_page=100")
+          age=$(jq -er '
+            .workflow_runs |
+            if type != "array" then error("Invalid workflow list")
+            elif any(.[]; .status != "completed") then "active"
+            else map(select(.conclusion == "success") | .updated_at | fromdateiso8601) | max |
+              if . == null then "none" else (now - . | floor) end
+            end' <<< "$runs")
+          if [[ "$age" == active ]]; then
+            echo "Stream check already running or queued. Skipping dispatch."
+          elif [[ "$age" != none ]] && (( age <= 10800 )); then
+            echo "Last successful stream check was ${age}s ago. Skipping dispatch."
+          else
+            echo "Last successful stream check age in seconds: $age. Dispatching streams.yml on main."
+            gh workflow run streams.yml --repo "$GITHUB_REPOSITORY" --ref main -f rebuild=false
+          fi
   feeds:
     runs-on: ubuntu-latest
     timeout-minutes: 5

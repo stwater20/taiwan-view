@@ -64,6 +64,7 @@ python3 -m http.server 8000
 
 [GitHub Actions 直播檢查](https://github.com/stwater20/taiwan-view/actions/workflows/streams.yml)設定為每 3 小時的第 27 分執行，實際排程視 GitHub 佇列而定。每次檢查原頻道公開的直播分頁，輪流抽查播放器，並另外查核缺漏、已停播和待更新的來源。程式只讀公開狀態，不下載影像。
 
+- [路況資料工作流程](https://github.com/stwater20/taiwan-view/actions/workflows/live-data.yml)在 main 分支排程或手動執行時，會另外檢查直播巡檢紀錄。若距上次成功已超過 3 小時或查無成功紀錄，且沒有巡檢正在執行或排隊，就自動補跑一次。查詢失敗時不觸發補跑。補跑會在直播檢查紀錄中顯示為 `workflow_dispatch`，可從 `stream-watchdog` 工作日誌確認觸發原因。兩個排程都由 GitHub 執行，實際間隔可能超過 3 小時。
 - [來源規則](scripts/stream-rules.json)用固定頻道 ID 和景點詞配對。以等號開頭的條件要求完整標題一致。只有唯一符合的直播且通過嵌入與來源核對，才會替換。擬變更的鏡頭會在 45 秒後再檢查一次。
 - 確認停播且找不到相符來源時，自動標為 offline，保留故事、附近景點和網址。恢復直播或有可靠新來源時，重新開放。同一景點以 slug 儲存收藏。資料不足、連線遭阻擋或只從頻道清單消失時保留原狀。若全站可確認直播少於七成，這次不寫入。
 - 變動會自動重建三語頁面、檢查站內連結、影片與主題資料，提交 main 後主動要求 GitHub Pages 建置並確認版本。YouTube 未提供上傳日的直播先顯示播放器，查到日期後再加上 VideoObject。
