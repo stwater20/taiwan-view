@@ -1,6 +1,7 @@
 import {weatherOnMap} from './weather.js?v=16'
 import {lang,t} from './language.js?v=5'
-import {composeViews} from './views.js?v=19'
+import {composeViews} from './views.js?v=20'
+import {installWater} from './water.js?v=1'
 // The relief is a Web Mercator raster. Positions stay in WGS84 across layers.
 const $ = s => document.querySelector(s)
 const coords = c => [c.lat, c.lng]
@@ -44,9 +45,28 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
   let layer='island',autoStreet='',browsing=true,page=0
   const viewLayer=$('#viewLayer')
   let lastLayout='', coast, borders
+  // The relief's alpha channel traces Taiwan. Offshore islands use the
+  // same projected borders as the terrain layer.
+  const water=installWater(map.getContainer(),viewLayer,(ctx,frame)=>{
+    const image=relief.getElement()
+    if(!image?.complete||!image.naturalWidth)return false
+    const box=image.getBoundingClientRect()
+    ctx.drawImage(image,box.left-frame.left,box.top-frame.top,box.width,box.height)
+    for(const poly of coast?.getLatLngs()||[]){
+      ctx.beginPath()
+      for(const ll of poly){
+        const p=map.latLngToContainerPoint(ll)
+        ctx.lineTo(p.x,p.y)
+      }
+      ctx.fill()
+    }
+    const left=size().left
+    if(left)ctx.fillRect(0,0,left,frame.height)
+  })
   fetch('/assets/borders.json').then(r=>r.json()).then(({isles,lines})=>{
     borders=L.polyline(lines,{color:'#fff',weight:1,opacity:.68,interactive:false})
     coast=L.polygon(isles,{fillColor:'#a9d899',color:'#f7fff0',weight:1,fillOpacity:1,interactive:false})
+    water.reset()
     updateBase()
   }).catch(()=>toast(t('縣市界線載入失敗，仍可使用地圖')))
   function updateBase(){
@@ -128,6 +148,7 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
   function renderViews(frame){
     const {html,ids}=composeViews(cams,frame,c=>map.latLngToContainerPoint(coords(c)),page,previewCard,mobile())
     if(lastLayout!==html){
+      water.reset()
       viewLayer.innerHTML=html
       lastLayout=html;viewsChanged(ids)
     }
@@ -195,6 +216,7 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
     const frame=size(), {w,h}=frame
     if(radar)locateRadar()
     const gallery=!radar&&layer==='island'&&browsing&&area==='台灣'&&overview&&!selected
+    if(!gallery&&!viewLayer.hidden)water.reset()
     viewLayer.hidden=!gallery
     document.body.classList.toggle('atlas',gallery)
     if(gallery){
@@ -322,5 +344,5 @@ export function createMap({mobile, onSelect, onClose, onGroup, viewsChanged, pre
     page++
     reset()
   }
-  return {set,hover,resize,cycle,setRadar}
+  return {set,hover,resize,cycle,setRadar,splash:water.splash}
 }

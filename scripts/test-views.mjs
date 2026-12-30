@@ -40,6 +40,15 @@ for(const [w,H,left] of frames){
     }
     assert.equal(html.match(/class="thread"/g)?.length,cards.length)
     assert.equal(html.match(/class="lightPoint beacon"/g)?.length,cards.length)
+    for(const kind of ['east','islands']){
+      if(!html.includes('data-map-art="'+kind+'"'))continue
+      const controls=[...html.matchAll(/<button [^>]*>/g)].map(match=>match[0])
+      const art=controls.find(tag=>tag.includes('data-map-art="'+kind+'"'))
+      const destination=controls.find(tag=>tag.includes('data-explore="'+kind+'"'))
+      assert.ok(art&&destination&&art!==destination)
+      assert.ok(!art.includes('aria-controls="feature"'))
+      assert.ok(destination.includes('aria-controls="feature"'))
+    }
   }
 }
 for(const svg of [coastline(),coastline(),highlands(),river()]){

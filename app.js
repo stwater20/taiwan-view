@@ -9,9 +9,10 @@ import {initDaylight,light} from './daylight.js?v=7'
 import {lang,t} from './language.js?v=5'
 import {river} from './river.js?v=1'
 import {highlands} from './highlands.js?v=1'
-import {coastline} from './coastline.js?v=15'
-import {createMap} from './geo.js?v=19'
-import {artChoices,installMapArt} from './map-art.js?v=1'
+import {coastline,installCoastPlay} from './coastline.js?v=20'
+import {printWater} from './water.js?v=1'
+import {createMap} from './geo.js?v=20'
+import {artChoices,installMapArt,installCrossing} from './map-art.js?v=2'
 import {installJourneys} from './explore.js?v=1'
 import {floatingPlayers} from './float.js?v=16'
 
@@ -60,12 +61,17 @@ function dockPrint(){
 }
 dockPrint()
 matchMedia('(max-width: 800px)').addEventListener('change',dockPrint)
+let stopScene
 function illustrate(c){
   const group=c.categoryZh||c.category
   const scene=group==='山林'||group==='湖泊'?'highlands':group==='城市'?'river':'coastline'
   if(scene===horizon.dataset.scene)return
+  stopScene?.()
   horizon.dataset.scene=scene
   skyScene.innerHTML=landscapes[scene]()+'<span></span>'
+  const surface=printWater(scene,skyScene)
+  const stopRide=scene==='coastline'?installCoastPlay(horizon):installCrossing(horizon,surface)
+  stopScene=()=>{stopRide();surface?.destroy()}
   skyCue()
 }
 const catalog=await fetch($('link[rel="preload"][as="fetch"]').href).then(r=>r.json()).catch(()=>{
@@ -164,7 +170,7 @@ $('#prev').onclick=()=>cueStep(-1)
 $('#next').onclick=()=>cueStep(1)
 const map=createMap({mobile,previewCard,viewsChanged,onSelect:(c,open)=>open?openPlayer(c):select(c),onClose:clearMap,onGroup:group=>showPicker(group),toast})
 let artOrigin=null
-installMapArt({pick(kind){
+installMapArt({splash:map.splash,pick(kind){
   const choices=artChoices(kind,results,spotlight)
   if(!choices.length){toast(t('找不到符合的鏡頭'));return false}
   select(choices[Math.floor(Math.random()*choices.length)])
@@ -199,7 +205,7 @@ function select(c){
   }
   renderPreview()
   map.set(results,c,c?'focus':origin?'reset':'')
-  if(!c&&restoreFocus)$('#viewLayer [data-map-art="'+origin+'"]')?.focus({preventScroll:true})
+  if(!c&&restoreFocus)$('#viewLayer [data-explore="'+origin+'"]')?.focus({preventScroll:true})
 }
 const cityOrder='臺北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗栗縣 臺中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 臺南市 高雄市 屏東縣 宜蘭縣 花蓮縣 臺東縣 澎湖縣 金門縣 連江縣'.split(' ')
 const cities=cityOrder.map(city=>cams.find(c=>(c.cityZh||c.city)===city)?.city).filter(Boolean)

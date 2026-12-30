@@ -22,6 +22,66 @@ function ripples() {
 }
 const cuts = ripples()
 
+// Keep the hit target outside the sky button so both have native keyboard
+// controls. Position the boat and its control from the same viewBox points.
+export function installCoastPlay(horizon) {
+  const boat = horizon.querySelector('.coastline .cs-boat')
+  if (!boat) return () => {}
+  const wake = boat.querySelector('.cs-wake')
+  const sail = document.createElement('button')
+  const label = {
+    en: 'Send the fishing boat out to sea',
+    ja: '漁船を出航させる'
+  }[document.documentElement.lang.split('-')[0]] || '讓漁船出海'
+  sail.type = 'button'
+  sail.className = 'cs-sail'
+  sail.title = label
+  sail.setAttribute('aria-label', label)
+  horizon.querySelector('.skyScene').after(sail)
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let animations = []
+  function stop() {
+    for (const animation of animations) animation.cancel()
+    animations = []
+    sail.removeAttribute('aria-disabled')
+  }
+
+  function launch() {
+    if (animations.length) return
+    sail.setAttribute('aria-disabled', 'true')
+    const still = reduced.matches
+    // Turn around behind the headland. The bow faces forward on both legs.
+    // [progress, horizontal position, waterline, scale, heading, opacity]
+    const course = still ? [
+      [0,184,145,1,1,1], [.22,184,145,1,1,0], [.78,184,145,1,1,0], [1,184,145,1,1,1]
+    ] : [
+      [0,184,145,1,1,1], [.08,210,144,1,1,1], [.35,427,132,.73,1,1],
+      [.41,458,128,.66,1,0], [.46,458,127,.66,-1,0], [.53,415,126,.65,-1,1],
+      [.8,137,141,.91,-1,1], [.855,116,146,.97,-1,1], [.89,111,148,1,1,1],
+      [.95,151,146,1,1,1], [1,184,145,1,1,1]
+    ]
+    const timing = {duration: still ? 1350 : 9300}
+    animations = [
+      boat.animate(course.map(([offset,x,y,k,dir,opacity]) => ({
+        offset, opacity, transform:`translate(${x-184}px,${y-145}px) scale(${dir*k},${k})`
+      })), timing),
+      sail.animate(course.map(([offset,x,y,k]) => ({
+        offset, left:x/6+'%', top:(y-15*k)/1.9+'%'
+      })), timing),
+      wake.animate([{opacity:0},{opacity:1,offset:.1},{opacity:.85,offset:.79},{opacity:0}], timing)
+    ]
+    animations[0].onfinish = stop
+  }
+  sail.addEventListener('click', launch)
+  reduced.addEventListener('change', stop)
+  return () => {
+    stop()
+    reduced.removeEventListener('change', stop)
+    sail.remove()
+  }
+}
+
 export function coastline() {
   const id = 'tv-coast-' + ++printNumber
   const url = name => `url(#${id}-${name})`
@@ -32,9 +92,18 @@ export function coastline() {
   .coastline .cs-lights{opacity:calc(var(--night,0) + .68 * var(--dusk,0) + .37 * var(--dawn,0))}
   .coastline .cs-sun{opacity:calc(1 - var(--night,0));transform:translateY(calc(24px * var(--dusk,0) + 16px * var(--dawn,0)))}
   .coastline .cs-cloud{opacity:calc(.38 + .54 * var(--day,1) + .36 * var(--dawn,0))}
+  .coastline .cs-boat{transform-origin:184px 145px}
+  #horizon .cs-sail{
+    position:absolute;left:30.6667%;top:68.421%;transform:translate(-50%,-50%);z-index:1;
+    width:16.667%;height:31.58%;min-height:36px;min-width:44px;border:0;border-radius:50%;
+    padding:0;background:transparent;cursor:pointer;touch-action:manipulation
+  }
+  #horizon .cs-sail:focus-visible{outline:2px solid #174a40;box-shadow:0 0 0 4px #fffae2}
+  #horizon .cs-sail[aria-disabled]{cursor:default}
+  #horizon:has(.cs-sail:is(:hover,:focus-visible)) .cs-hull{filter:drop-shadow(0 0 3px #fff3ac)}
   @media (prefers-reduced-motion:no-preference){
     .coastline .cs-gulls{animation:tvCoastSoar 15s ease-in-out infinite alternate}
-    .coastline .cs-boat{animation:tvCoastDrift 38s ease-in-out infinite alternate}
+    .coastline .cs-drift{animation:tvCoastDrift 9s ease-in-out infinite alternate}
     .coastline .cs-hull{transform-origin:184px 145px;animation:tvCoastPitch 4.8s ease-in-out infinite alternate}
     .coastline .cs-glint{animation:tvCoastGlitter 3.4s ease-in-out infinite alternate}
     .coastline .cs-late{animation-delay:-3.4s}
@@ -42,7 +111,7 @@ export function coastline() {
     .coastline .cs-cloud{animation:tvCoastMist 32s ease-in-out infinite alternate}
   }
   @keyframes tvCoastSoar{0%{transform:translate(-6px,2px)}46%{transform:translate(6px,-5px)}100%{transform:translate(17px,2px)}}
-  @keyframes tvCoastDrift{from{transform:translateX(-50px)}to{transform:translateX(94px)}}
+  @keyframes tvCoastDrift{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
   @keyframes tvCoastPitch{from{transform:rotate(-1.5deg)}to{transform:translateY(1.6px) rotate(1deg)}}
   @keyframes tvCoastGlitter{from{opacity:.42;transform:translateX(-4px)}to{opacity:1;transform:translateX(5px)}}
   @keyframes tvCoastFlare{0%,48%,100%{opacity:.27}72%{opacity:1}}
@@ -133,6 +202,8 @@ export function coastline() {
   </g>
   <!-- Squid boat -->
   <g class="cs-boat">
+    <g class="cs-drift">
+    <path class="cs-wake" opacity="0" ${paint('fffce4','b1d9df')} d="M148 146Q94 147-7 161l94-7-36 5 89-11Zm8 1q-58 7-97 20l62-12-27 8 74-15ZM44 149l66-3-38 5Zm-23 10 50-5-14 4Zm186-13q15-11 21-7l-8 3 16-1-15 4Z"/>
     <path ${paint('377c72','142f41')} d="M129 149q45-5 85-2l15 1-72 3Zm35 6 50-3-19 3Z" opacity=".78"/>
     <g class="cs-hull">
       <path stroke="#25534e" stroke-width="1.4" fill="none" d="M186 135v-24m-7 8h17m-44 18v-10m26 4-10-12m18-2 26 18m-26-15-20 14m-13-1 17-7"/>
@@ -145,6 +216,7 @@ export function coastline() {
       <path class="cs-lights" fill="#ffe69e" d="M174 127h5v5h-5Zm7 0h4v5h-4Zm6 0h3l2 5h-5Z"/>
     </g>
     <path ${paint('fcffec','c0d8d6')} d="M58 148q30-4 69-3l-16-3 42 4 47 1-42 1-17 3-12-2 7-2Zm121 1q24-2 35-6l9 1-4 2 17 2-30-1-10 3Z"/>
+    </g>
   </g>
   <!-- Wind-shaped trees and lighthouse -->
   <g ${paint('417a61','163843')}>

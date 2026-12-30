@@ -1,5 +1,5 @@
-import {oceanWhale} from './sea-art.js?v=19'
-import {lang,t} from './language.js?v=5'
+import {oceanWhale} from './sea-art.js?v=20'
+import {lang} from './language.js?v=5'
 
 // All positions use the same available map rectangle as the postcard layer.
 const round = n => Math.round(n * 100) / 100
@@ -78,6 +78,11 @@ function lowSun(morning) {
 }
 
 const boat = `<g class="tv-sail">
+  <g class="chartFoam" fill="none" stroke-linecap="round" stroke-width="2">
+    <path stroke="#fdfbe2" d="M-22 1Q-61-3-105 6M-20 3Q-63 5-92 17M-35 5l-24 4m-23 4-23 6"/>
+    <path stroke="#55979a" d="M-41 4l-30 2m-6 2-14 4m-9 2-6 1M-25 1l-17-2m-7 0-39 2"/>
+    <path stroke="#fff" stroke-width="3" d="M-30 1l-25 1m-5 6-12 2m-12-5-7 2m14 6-2 1"/>
+  </g>
   <g class="tv-lanterns">
     <ellipse cx="-5" cy="11" rx="37" ry="18" fill="url(#tv-halo)" opacity=".58"/>
     <g fill="none" stroke-linecap="round">
@@ -136,8 +141,14 @@ function artButton(kind,x,y,width,art,hint=false){
   const i={en:1,ja:2}[lang]??0
   const label=destinations[kind][i]
   const action={islands:['離島','Islands','離島'],east:['東海岸','East coast','東海岸'],all:['隨機','Shuffle','おまかせ']}[kind][i]
-  return `<button type="button" data-map-art="${kind}" aria-label="${label}" aria-controls="feature"${kind==='east'?' class="cetacean"':''}
-    style="left:${round(x)}px;top:${round(y)}px;--art-width:${round(width)}px">${art}${hint?'<span aria-hidden="true">'+action+' ↗</span>':''}</button>`
+  const style=`left:${round(x)}px;top:${round(y)}px;--art-width:${round(width)}px`
+  if(kind==='all')return `<button type="button" data-map-art="all" data-explore="all" aria-label="${label}" aria-controls="feature"
+    style="${style}">${art}${hint?'<span aria-hidden="true">'+action+' ↗</span>':''}</button>`
+  const play=kind==='east'?['讓鯨魚噴水','Make the whale spout','クジラの潮吹き'][i]:['讓小船出航','Set the boat sailing','小船を出航させる'][i]
+  return `<div class="seaFigure${hint?'':' compactSea'}" style="${style}">
+    <button type="button" data-map-art="${kind}" aria-label="${play}">${art}</button>
+    <button type="button" data-explore="${kind}" aria-controls="feature" aria-label="${label}">${action} <span aria-hidden="true">↗</span></button>
+  </div>`
 }
 
 // Place the boat and the whale in the water between successive rows of
@@ -153,17 +164,15 @@ export function illustrations({left,h,w,bottom,space,top,span,height,n}) {
   const wx=round(left+space*(small?.817:.738))
   const wy=round(top+span*.5+(n===3?(gap+height)*.5:0))
   const whaleSize=round(Math.min(space*.182,140,gap*1.53))
-  const markNames=gap>116 && space>810
-  const legend=(x,y,name)=>markNames?`<text class="chart-name" x="${x}" y="${y}" text-anchor="middle">${t(name)}</text>`:''
-  const lift=markNames?11:0
-  const hint=small&&gap>=112
+  const hint=gap>=(small?96:106)
+  const lift=hint?9:0
   const whale=whaleSize>=44?artButton('east',wx,wy-lift,whaleSize,oceanWhale(),hint):''
   const vessel=gap>=28?artButton('islands',cx,cy-lift-12*scale,88*scale,
     `<svg aria-hidden="true" focusable="false" viewBox="-44 -46 88 68">${boat}</svg>`,hint):''
   const above=left && space>740 && H>410
   const size=above?Math.min(1,space/1090):.6
   const north=above || (n===3 && gap>=62)?artButton('all',above?bx:cx,above?by-6*size:wy,68*size,
-    `<svg aria-hidden="true" focusable="false" viewBox="-34 -46 68 80">${compass}</svg>`,hint):''
+    `<svg aria-hidden="true" focusable="false" viewBox="-34 -46 68 80">${compass}</svg>`,small&&hint):''
   const skyScale=round(Math.min(scale*1.32,space/650,H/410,1.4))
   return `<div class="tv-coast-sketch">
   <svg aria-hidden="true" focusable="false" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
@@ -199,8 +208,6 @@ export function illustrations({left,h,w,bottom,space,top,span,height,n}) {
       @keyframes tv-other-wing{0%,36%,100%{transform:rotate(0)}17%{transform:rotate(31deg)}}
     </style>
     ${pigments}
-    ${legend(cx,cy+24*scale,'台灣海峽')}
-    ${legend(wx,wy+whaleSize*.27,'太平洋')}
     <g class="map-sun" transform="translate(${bx} ${by}) scale(${skyScale})">
       ${lowSun(true)}
       ${lowSun(false)}

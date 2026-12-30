@@ -1,5 +1,29 @@
-/* The paper chart and its washes stay transparent to Leaflet. Only the
-   three small printed figures have hit areas, including a 44px touch target. */
+/* Keep water transparent to Leaflet. The actors and their destinations
+   are independent controls, even when the boat is away from its mooring. */
+.seaRipples{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.skyScene .seaRipples{z-index:1}
+#horizon .skyScene span{z-index:2}
+.seaFigure{position:absolute;pointer-events:none}
+.seaFigure [data-map-art]{top:0;left:0}
+.seaFigure [data-explore]{
+  position:absolute;top:max(22px,calc(var(--art-width) * .205));left:0;transform:translateX(-50%);
+  background:#fffdf0c9;backdrop-filter:blur(9px);color:#164039;pointer-events:auto;
+  border-radius:18px;padding:3px 10px;gap:5px;font:560 12px/1.4 var(--font);box-shadow:0 2px 9px #102b2a1c
+}
+.seaFigure [data-explore]::before{content:"";position:absolute;inset:-2px -4px -7px}
+.seaFigure [data-explore] span{font-size:11px}
+[data-period=night] .seaFigure [data-explore]{background:#102d39dc;color:#fff2ce}
+.seaFigure [data-explore]:is(:hover,:focus-visible){background:#fffdf2;color:#134b42;outline:1px solid #396250}
+.seaFigure.compactSea [data-explore]{opacity:0;pointer-events:none;top:17px}
+.seaFigure.compactSea:is(:hover,:focus-within,.played) {z-index:5}
+.seaFigure.compactSea:is(:hover,:focus-within,.played) [data-explore]{opacity:1;pointer-events:auto}
+.seaFigure:has(.tw-spouting),.seaFigure:has([aria-disabled]){z-index:5}
+.seaFigure .chartFoam{opacity:var(--wake-alpha,0)}
+.seaFigure [aria-disabled]{cursor:default;animation-play-state:paused}
+#viewLayer [data-map-art]:is(:has(.tw-spouting),[aria-disabled])::after{opacity:0}
+@media(max-width:800px){
+  .seaFigure [data-explore]{font-size:11px;padding:3px 8px;gap:3px}
+}
 .tv-coast-sketch, .tv-coast-sketch svg, .map-art-echo { pointer-events:none }
 .tv-coast-sketch [data-map-art] {
   position:absolute; transform:translate(-50%,-50%); pointer-events:auto;
@@ -9,7 +33,7 @@
 [data-map-art] svg, .map-art-echo svg {
   display:block; width:var(--art-width,100%); height:auto; flex:none; overflow:visible;
 }
-.tv-coast-sketch .tv-whale, .map-art-echo .tv-whale { width:100% }
+.tv-coast-sketch .tv-whale{width:100%}
 #viewLayer [data-map-art] .north{opacity:1;filter:drop-shadow(0 1px 1px #fcfff0a0)}
 [data-period=night] #viewLayer [data-map-art] .north{filter:drop-shadow(0 1px 1px #032733)}
 [data-map-art] span {
@@ -36,7 +60,7 @@
 @media(hover:hover) {
   [data-map-art]:hover span { visibility:hidden }
   [data-map-art]:hover { z-index:4 }
-  [data-map-art]:hover::after { opacity:1 }
+  [data-map-art]:hover::after { opacity:1;transition-delay:.48s }
   [data-map-art]:hover svg { filter:drop-shadow(0 3px 4px #0d434448) }
 }
 [data-map-art]:active svg { filter:brightness(1.23) }
@@ -54,8 +78,7 @@
     [data-map-art]:hover svg { scale:1.09 }
   }
   [data-map-art]:active svg { scale:.91 }
-  .map-art-echo .tv-whale .tw-breath { animation:chart-spout .76s ease-out forwards }
-  .map-art-echo .tv-hull { animation:chart-cast-off .81s ease-in forwards }
+
   .map-art-echo .north-needle { transform-box:fill-box; transform-origin:center; animation:chart-turn .71s cubic-bezier(.25,.5,.25,1.1) }
 }
 @keyframes chart-sail {
@@ -63,14 +86,21 @@
   to { translate:calc(var(--art-width) * .2) 0 }
 }
 @keyframes chart-fade { 0%,48% { opacity:1 } 100% { opacity:0 } }
-@keyframes chart-spout {
-  0% { transform:scale(.22); opacity:0 }
-  32% { transform:scale(1.5); opacity:1 }
-  100% { transform:translate(-19px,-12px) scale(1.7); opacity:0 }
-}
-@keyframes chart-cast-off {
-  0% { transform:rotate(-2deg) }
-  35% { transform:translate(6px,-4px) rotate(-8deg) }
-  100% { transform:translateX(58px) rotate(3deg) }
-}
 @keyframes chart-turn { to { transform:rotate(360deg) } }
+
+/* Place a separate keyboard target over each illustrated crossing. Match
+   the ferry's 600-unit viewBox so the hit area travels with the hull. */
+.printTrack{position:absolute;inset:0;pointer-events:none}
+.printTrack button{
+  position:absolute;top:78%;left:41.6667%;translate:-50% -50%;
+  width:13%;min-width:44px;height:34px;border-radius:30px;pointer-events:auto
+}
+[data-scene="highlands"] .printTrack button{left:50%;top:61%;width:54%}
+.printTrack button:focus-visible{outline:2px solid #fff8cd;box-shadow:0 0 0 4px #153944}
+#horizon:has(.printTrack:is(:hover,:focus-within,.riding)) :is(.rFerry,.hl-engine){
+  filter:brightness(1.21) drop-shadow(0 0 3px #ffeaa0)
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-scene="river"] .printTrack{animation:ferryTarget 32s linear infinite alternate}
+}
+@keyframes ferryTarget{from{transform:translateX(-18.33333%)}to{transform:translateX(23.83333%)}}

@@ -2,7 +2,7 @@
 // the interactive shortcuts usable across all three locales.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {artChoices} from '../map-art.js'
+import {artChoices,crossing} from '../map-art.js'
 import {themePools} from '../theme-pools.js'
 import {journeys} from './journeys.mjs'
 
@@ -44,4 +44,19 @@ for(const lang of ['zh','en','ja']){
 assert.ok(!pools.east.includes('xiangshan'))
 assert.ok(!pools.islands.includes('anping-sunset-platform'))
 assert.deepEqual(artChoices('all',[]),[])
+// The fishing boat recedes, changes sides only while invisible, and docks
+// at the same coordinates so repeated trips don't drift across the chart.
+for(let i=0;i<=100;i++){
+  const {x,y,scale,alpha}=crossing(i/100)
+  assert.ok(Math.abs(x)<=1&&Math.abs(y)<=1)
+  assert.ok(scale>0&&scale<=1&&alpha>=0&&alpha<=1)
+}
+assert.ok(crossing(.36).x>0&&crossing(.64).x<0)
+assert.equal(crossing(.54).alpha,0)
+for(const t of [0,1]){
+  const {x,y,alpha,scale}=crossing(t)
+  assert.ok(Math.abs(x)+Math.abs(y)<1e-6)
+  assert.equal(alpha,1)
+  assert.equal(scale,1)
+}
 console.log('Interactive guides and art choices passed for three locales, including unavailable streams.')

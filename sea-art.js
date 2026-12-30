@@ -3,8 +3,10 @@ export function oceanWhale() {
   return `<svg xmlns="http://www.w3.org/2000/svg" class="tv-whale" aria-hidden="true" focusable="false"
     width="110" viewBox="0 0 180 85" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <style>
-      .tv-whale{display:block;max-width:100%;height:auto;pointer-events:none}
+      .tv-whale{display:block;max-width:100%;height:auto;pointer-events:none;overflow:visible}
       .tv-whale .tw-moon{opacity:var(--night,0)}
+      .tv-whale.tw-spouting .tw-breath{visibility:hidden}
+      .tv-whale .tw-spray{color:#fffdf0;color:color-mix(in srgb,#fffdf0,#bcf7ff calc(100% * var(--night,0)))}
       @media(prefers-reduced-motion:no-preference){
         .tv-whale .tw-back{transform-origin:96px 53px;animation:tw-surface 8s -.7s ease-in-out infinite}
         .tv-whale .tw-flukes{transform-origin:140px 36px;animation:tw-lift 8s -.7s ease-in-out infinite}
@@ -63,4 +65,116 @@ export function oceanWhale() {
       <path stroke="#eebd72" d="M28 68h7m55 5 7-.5m47-10 8-1"/>
     </g>
   </svg>`
+}
+
+const activeSpouts = new WeakMap()
+const clamp = t => Math.min(1,Math.max(0,t))
+
+// Local coordinates follow the moving blowhole. The broad strokes run ahead
+// of the mist, then break into individual drops on the way back to the sea.
+export function spout(whale, splash) {
+  if (!whale?.isConnected) return
+  activeSpouts.get(whale)?.()
+  const back = whale.querySelector('.tw-back')
+  const width = whale.getBoundingClientRect().width
+  if (!back || !width) return
+  const scale = Math.min(1.85,Math.max(1,128 / width))
+  // Keep the fountain upright in the narrow channel beside the island.
+  const spread = Math.min(.82, .5 + (width - 44) / 290)
+  const spray = document.createElementNS(whale.namespaceURI,'g')
+  spray.setAttribute('class','tw-spray')
+  spray.setAttribute('transform',`translate(36 29) scale(${scale*spread} ${scale})`)
+  spray.innerHTML = `
+    <g class="tw-jets">
+      <path stroke="#438f9d" opacity=".68" stroke-width="9" pathLength="1" d="M0 0Q-31-129-85-85"/>
+      <path stroke="currentColor" stroke-width="6" pathLength="1" d="M0 0Q-27-130-90-84"/>
+      <path stroke="#79cace" stroke-width="4" pathLength="1" d="M1-1Q-16-126-54-106"/>
+      <path stroke="currentColor" stroke-width="3.3" pathLength="1" d="M1-4Q-14-128-56-108"/>
+      <path stroke="currentColor" stroke-width="3" pathLength="1" d="M-3-5Q-42-106-101-64"/>
+      <path stroke="#fff2be" stroke-width="1.7" pathLength="1" d="M-8-31Q-48-127-97-78"/>
+    </g>
+    <g fill="currentColor" class="tw-mist">
+      <path opacity=".34" d="M6 0Q-29-37-72-24Q-71-44-55-42Q-60-60-37-57Q-39-78-18-74Q7-83 8-58Q24-45 6 0Z"/>
+      <circle cx="-61" cy="-49" r="9" opacity=".44"/>
+      <circle cx="-39" cy="-71" r="13" opacity=".29"/>
+      <circle cx="4" cy="-65" r="8" opacity=".4"/>
+    </g>`
+  const jets = spray.querySelectorAll('.tw-jets path')
+  const mist = spray.querySelector('.tw-mist')
+  for (const jet of jets) jet.setAttribute('stroke-dasharray','1 1')
+  const sea = 29 / scale
+  const drops = Array.from({length:19}, (_,i) => {
+    const major = i < 3
+    const node = document.createElementNS(whale.namespaceURI,'ellipse')
+    node.setAttribute('fill',i%5===3?'#ffebaf':'currentColor')
+    node.setAttribute('stroke','#4090a1')
+    node.setAttribute('stroke-width',major?1.2:.55)
+    const radius = major?3.6:1+Math.random()*1.5
+    node.setAttribute('rx',radius)
+    node.setAttribute('ry',radius*1.45)
+    spray.append(node)
+    const height = major?[89,125,104][i]:60+Math.random()*73
+    return {
+      node, height, major, distance:major?[168,118,68][i]:50+Math.random()*135,
+      delay:major?i*155:Math.random()*355,
+      duration:102*Math.sqrt(height)
+    }
+  })
+  const lights = [[-31,-111],[-96,-78],[-75,-96],[-119,-62]].map(([x,y]) => {
+    const star = document.createElementNS(whale.namespaceURI,'path')
+    star.setAttribute('fill','#fff6c8')
+    star.setAttribute('d','M0-9Q1-1 6 0Q1 1 0 9Q-1 1-6 0Q-1-1 0-9')
+    spray.append(star)
+    return {star,x,y}
+  })
+
+  let frame, timer
+  function clear() {
+    cancelAnimationFrame(frame)
+    clearTimeout(timer)
+    spray.remove()
+    whale.classList.remove('tw-spouting')
+    activeSpouts.delete(whale)
+  }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const start = performance.now()
+  function draw(now) {
+    if (!whale.isConnected || whale.closest('[hidden]')) return clear()
+    const elapsed = reduced.matches?510:now-start
+    jets.forEach((jet,i) => {
+      const t = elapsed - i*27
+      jet.setAttribute('stroke-dashoffset',1-clamp(t/460)-clamp((t-450)/350))
+    })
+    const haze = clamp((elapsed-225)/930)
+    mist.setAttribute('transform',`translate(${-25-36*haze} ${-48-28*haze}) scale(${.35+haze})`)
+    mist.setAttribute('opacity',Math.sin(Math.PI*haze))
+    lights.forEach(({star,x,y},i) => {
+      const glow = Math.sin(Math.PI * clamp((elapsed-305-i*90)/465))
+      star.setAttribute('transform',`translate(${x} ${y}) scale(${glow})`)
+    })
+    for (const drop of drops) {
+      const {node,delay,duration,distance,height,major} = drop
+      if (drop.landed) continue
+      const t = clamp((elapsed-delay)/duration)
+      const x = -distance*t, y = sea*t - 4*height*t*(1-t)
+      const angle = Math.atan2(distance,sea-4*height*(1-2*t))*180/Math.PI
+      node.setAttribute('transform',`translate(${x} ${y}) rotate(${angle})`)
+      node.setAttribute('opacity',clamp(t*8))
+      if (t===1) {
+        drop.landed = true
+        node.remove()
+        if (major && splash) {
+          const m = spray.getScreenCTM()
+          if (m) splash(m.a*x + m.c*y + m.e,m.b*x + m.d*y + m.f,.72)
+        }
+      }
+    }
+    if (reduced.matches) timer = setTimeout(clear,650)
+    else if (elapsed<1570) frame = requestAnimationFrame(draw)
+    else clear()
+  }
+  activeSpouts.set(whale,clear)
+  whale.classList.add('tw-spouting')
+  back.append(spray)
+  draw(start)
 }

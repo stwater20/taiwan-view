@@ -1,3 +1,4 @@
+import { installWater } from './water.js?v=1'
 import { taiwanSky } from './solar.js?v=12'
 import { observeStations } from './station-data.js?v=11'
 
@@ -57,10 +58,66 @@ const camera = document.getElementById('guideWeather').dataset
 const [clock, rise, set] = panel.querySelectorAll('time')
 panel.querySelector('.sky-art').innerHTML = landscape(panel.dataset.scene)
 const sky = panel.querySelector('.local-sky')
+// The launch button is exactly the size of the boat's patch of water.
+// Its SVG uses the same scale as the scene, including on narrow screens.
+function sailing(scene) {
+  const launch = document.createElement('button')
+  launch.type = 'button'
+  launch.className = 'sail-button'
+  launch.title = tr('讓小船出航', 'Send the sailboat out', '帆船を出航させる')
+  launch.setAttribute('aria-label', launch.title)
+  launch.innerHTML = '<svg viewBox="248 74 44 44" preserveAspectRatio="none" aria-hidden="true"></svg>'
+  launch.querySelector('svg').append(sky.querySelector('.sail'))
+  sky.append(launch)
+
+  const bank = new Path2D('M0 118Q40 113 82 120T152 127V130H0Z')
+  const hills = new Path2D('M0 89Q20 93 53 94L145 104H0ZM360 70L321 85L289 97H360Z')
+  const waves = installWater(sky, sky, (ctx, bounds) => {
+    ctx.scale(bounds.width / 360, bounds.height / 130)
+    ctx.fillRect(0, 0, 360, 95)
+    ctx.fill(bank)
+    if (scene === 'lake') ctx.fill(hills)
+  }, { small: true })
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  let wake, returnTimer
+  function dock() {
+    clearInterval(wake)
+    clearTimeout(returnTimer)
+    launch.classList.remove('underway')
+  }
+  function trail() {
+    const box = launch.getBoundingClientRect()
+    waves.splash(box.left + box.width * .5, box.top + box.height * .84, .55)
+  }
+  launch.addEventListener('click', () => {
+    if (launch.classList.contains('underway')) return
+    launch.classList.add('underway')
+    if (!reduce.matches) {
+      trail()
+      wake = setInterval(trail, 245)
+    }
+    // Reduced motion uses a brief change of sail color instead of a trip.
+    returnTimer = setTimeout(dock, reduce.matches ? 1100 : 6500)
+  })
+  launch.addEventListener('animationend', event => {
+    if (event.animationName === 'watch-crossing') dock()
+  })
+  reduce.addEventListener?.('change', dock)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) dock()
+  })
+  window.addEventListener('pagehide', dock)
+}
+const byWater = panel.dataset.scene === 'lake' || panel.dataset.scene === 'shore'
+if (byWater) sailing(panel.dataset.scene)
+
 const clockLabel = clock.previousSibling
 const liveLabel = clockLabel.textContent
 const previewLabel = tr('天色預覽', 'Sky preview', '空色プレビュー')
-const actionHint = tr('拖曳插畫或點選日出、日落', 'Drag the sky or tap sunrise or sunset', '空をスライド、または日の出・日の入りをタップ')
+const actionHint = byWater
+  ? tr('滑過水面、點小船，或拖曳看天色', 'Touch the water, tap the boat or drag the sky', '水面をなぞる・船をタップ・空をスライド')
+  : tr('拖曳插畫或點選日出、日落', 'Drag the sky or tap sunrise or sunset', '空をスライド、または日の出・日の入りをタップ')
 const previewHint = tr('僅預覽天色，直播與觀測照常', 'Video and weather stay live.', '映像と観測値は現在のままです')
 const periods = {
   dawn: tr('黎明', 'Dawn', '夜明け'), day: tr('白天', 'Day', '昼'),
@@ -150,7 +207,7 @@ function scrub(event) {
   preview(Math.round(Math.max(0, Math.min(1, x)) * 1439))
 }
 sky.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return
+  if (!event.isPrimary || event.button !== 0 || (byWater && event.target.closest('.sail-button'))) return
   const { left, width } = sky.getBoundingClientRect()
   press = { left, width, x: event.clientX, y: event.clientY, id: event.pointerId }
   sky.setPointerCapture(event.pointerId)
