@@ -842,7 +842,7 @@
     "nameZh": "日月潭慈恩塔"
   },
   {
-    "id": "qKs4uMNFsq0",
+    "id": "DRPsp73eSeE",
     "name": "鳶峰の星空",
     "city": "南投県",
     "district": "仁愛郷",
@@ -850,16 +850,15 @@
     "lng": 121.23709,
     "category": "山と森",
     "channel": "台北市立天文科学教育館",
-    "source": "https://www.youtube.com/watch?v=qKs4uMNFsq0",
+    "source": "https://www.youtube.com/watch?v=DRPsp73eSeE",
     "photo": "assets/photos/WPyTRZKGgNk.webp",
     "slug": "yuanfeng-sky",
     "landmark": "一つの円に収まる満天の星",
     "story": "合歓山の標高約2,750メートルに位置する鳶峰には、星空を観察する展望台があります。一帯は台湾で初めて国際認定を受けたダークスカイ・パークの一部。台北市立天文科学教育館がビジターセンターに設置した全天カメラで、昼は雲の流れを、夜は星の光を楽しめます。\n\n全天映像を見るときは、山の上であおむけになったところを思い浮かべてください。円の中心が頭の真上で、縁に向かうほど地平線に近づきます。星の光が一角だけ弱まり、しばらくして戻ったら、薄雲が頭上を横切っていないか確かめてみましょう。",
     "tip": "よく晴れた月の出前の夜に、近くに並ぶ明るい星をいくつか選びましょう。30分後、円の縁の山影を目印にどれだけ動いたか見比べてください。",
     "reference": "https://travel.nantou.gov.tw/attractions/yuanfeng-observation-deck/",
-    "uploadDate": "2026-12-29T15:49:17-08:00",
     "channelUrl": "https://www.youtube.com/channel/UCEdZXvctNcZNikVP26UYucA",
-    "previousId": "WPyTRZKGgNk",
+    "previousId": "qKs4uMNFsq0",
     "cityZh": "南投縣",
     "categoryZh": "山林",
     "nameZh": "鳶峰星空"

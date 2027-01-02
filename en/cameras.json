@@ -842,7 +842,7 @@
     "nameZh": "日月潭慈恩塔"
   },
   {
-    "id": "qKs4uMNFsq0",
+    "id": "DRPsp73eSeE",
     "name": "Yuanfeng Night Sky",
     "city": "Nantou County",
     "district": "Ren’ai Township",
@@ -850,16 +850,15 @@
     "lng": 121.23709,
     "category": "Mountains",
     "channel": "Taipei Astronomical Museum",
-    "source": "https://www.youtube.com/watch?v=qKs4uMNFsq0",
+    "source": "https://www.youtube.com/watch?v=DRPsp73eSeE",
     "photo": "assets/photos/WPyTRZKGgNk.webp",
     "slug": "yuanfeng-sky",
     "landmark": "The whole sky in a single circle",
     "story": "Yuanfeng’s stargazing platform sits at about 2,750 meters on Hehuanshan, in Taiwan’s first internationally certified dark sky park. The Taipei Astronomical Museum installed an all-sky camera at the visitor center to watch clouds by day and stars after dark.\n\nImagine lying on your back on the mountain. The center of the circle is directly overhead, and the closer you look to the rim, the nearer you are to the horizon. When a patch of stars dims and brightens again, see if a veil of cloud is drifting across the sky.",
     "tip": "On a clear night before moonrise, pick out a tight group of bright stars. Come back half an hour later and use the mountains at the rim to judge how far they’ve moved.",
     "reference": "https://travel.nantou.gov.tw/attractions/yuanfeng-observation-deck/",
-    "uploadDate": "2026-12-29T15:49:17-08:00",
     "channelUrl": "https://www.youtube.com/channel/UCEdZXvctNcZNikVP26UYucA",
-    "previousId": "WPyTRZKGgNk",
+    "previousId": "qKs4uMNFsq0",
     "cityZh": "南投縣",
     "categoryZh": "山林",
     "nameZh": "鳶峰星空"
